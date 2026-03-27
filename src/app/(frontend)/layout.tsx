@@ -12,7 +12,7 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
 
   return (
     <html lang="es">
-      <body>
+      <body className="bg-zinc-950 text-zinc-100 antialiased min-h-screen">
         <Header />
         <main>{children}</main>
       </body>
