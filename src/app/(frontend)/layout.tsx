@@ -1,17 +1,19 @@
 import React from 'react'
+import { Header } from '@/components/Header'
 import './styles.css'
 
 export const metadata = {
-  description: 'A blank template using Payload in a Next.js app.',
-  title: 'Payload Blank Template',
+  description: 'Digyto — Soluciones digitales para transformar tu negocio.',
+  title: 'Digyto',
 }
 
 export default async function RootLayout(props: { children: React.ReactNode }) {
   const { children } = props
 
   return (
-    <html lang="en">
+    <html lang="es">
       <body>
+        <Header />
         <main>{children}</main>
       </body>
     </html>
