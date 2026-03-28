@@ -1,21 +1,41 @@
 import React from 'react'
+import { Plus_Jakarta_Sans, Nunito } from 'next/font/google'
 import { Header } from '@/components/Header'
+import { ThemeProvider } from '@/components/ThemeProvider'
 import './styles.css'
 
+const jakarta = Plus_Jakarta_Sans({
+    subsets: ['latin'],
+    variable: '--font-jakarta',
+    display: 'swap',
+})
+
+const nunito = Nunito({
+    subsets: ['latin'],
+    variable: '--font-nunito',
+    display: 'swap',
+})
+
 export const metadata = {
-  description: 'Digyto — Soluciones digitales para transformar tu negocio.',
-  title: 'Digyto',
+    description: 'Digyto — Soluciones digitales para transformar tu negocio.',
+    title: 'Digyto',
 }
 
 export default async function RootLayout(props: { children: React.ReactNode }) {
-  const { children } = props
+    const { children } = props
 
-  return (
-    <html lang="es">
-      <body className="bg-zinc-950 text-zinc-100 antialiased min-h-screen">
-        <Header />
-        <main>{children}</main>
-      </body>
-    </html>
-  )
+    return (
+        <html
+            lang="es"
+            suppressHydrationWarning
+            className={`${jakarta.variable} ${nunito.variable}`}
+        >
+            <body className="font-jakarta bg-white text-zinc-900 antialiased min-h-screen dark:bg-zinc-950 dark:text-zinc-100 transition-colors duration-300">
+                <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+                    <Header />
+                    <main>{children}</main>
+                </ThemeProvider>
+            </body>
+        </html>
+    )
 }

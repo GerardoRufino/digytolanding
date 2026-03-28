@@ -1,0 +1,112 @@
+/* -----------------------------------------------
+   Interactive Map – GSAP animated grid map
+----------------------------------------------- */
+
+.map {
+  position: relative;
+  width: 100%;
+  background: #080d1a;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+}
+
+/* ---- Inner (collapsed/expanded) ---- */
+.mapInner {
+  overflow: hidden;
+}
+
+/* ---- Hero: SVG + points ---- */
+.mapHero {
+  position: relative;
+  width: 100%;
+  overflow: visible;
+}
+
+/* SVG fills full width, auto height */
+.mapRoads {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---- Clickable points ---- */
+.mapPoint {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.mapBall {
+  width: 14px;
+  height: 14px;
+  background: #ffba00;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 0 10px rgba(255, 186, 0, 0.8),
+    0 0 28px rgba(255, 186, 0, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mapPoint:hover .mapBall {
+  transform: scale(1.5);
+  box-shadow:
+    0 0 16px rgba(255, 186, 0, 1),
+    0 0 40px rgba(255, 186, 0, 0.5);
+}
+
+/* ---- Popup holder ---- */
+.mapHolder {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 186, 0, 0.25);
+  pointer-events: none;
+}
+
+/* Points near the top: show popup below */
+.mapPoint.below .mapHolder {
+  bottom: auto;
+  top: calc(100% + 14px);
+}
+
+.mapImage {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---- Toggle button ---- */
+.mapToggle {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  background: rgba(255, 186, 0, 0.12);
+  border: 1px solid rgba(255, 186, 0, 0.35);
+  border-radius: 50%;
+  color: #ffba00;
+  font-size: 14px;
+  cursor: pointer;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+  line-height: 1;
+  padding: 0;
+}
+
+.mapToggle:hover {
+  background: rgba(255, 186, 0, 0.28);
+}

@@ -1,1 +1,8 @@
 @import "tailwindcss";
+
+@variant dark (&:is(.dark *));
+
+@theme {
+  --font-jakarta: var(--font-jakarta), sans-serif;
+  --font-nunito: var(--font-nunito), sans-serif;
+}
