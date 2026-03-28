@@ -7,26 +7,11 @@ export const metadata = {
     description: 'Conoce al equipo detrás de Digyto y nuestra misión.',
 }
 
-const valores = [
-    { icon: '🤝', title: 'Confianza', desc: 'Construimos relaciones transparentes y honestas.' },
-    {
-        icon: '💡',
-        title: 'Innovación',
-        desc: 'Exploramos nuevas tecnologías para resolver viejos problemas.',
-    },
-    {
-        icon: '🎯',
-        title: 'Resultados',
-        desc: 'Nos enfocamos en el impacto real, no solo en el proceso.',
-    },
-    { icon: '🌱', title: 'Crecimiento', desc: 'Aprendemos y mejoramos continuamente.' },
-]
-
 export default function NosotrosPage() {
     return (
         <>
             {/* Page hero */}
-            <section className="py-20 border-b border-zinc-800 text-center px-6 mt-20 mx-20">
+            <section className="text-center px-6 mt-40 mx-20">
                 <div className="w-full mx-auto">
                     <p className="uppercase font-extrabold font-nunito text-xl tracking-[0.5em] bg-linear-to-r from-[#0ACE9E] to-[#079ACD] bg-clip-text text-transparent">
                         Nosotros
@@ -43,7 +28,6 @@ export default function NosotrosPage() {
                                 sus finanzas y aprovechan la transformación digital ayudándoles
                                 mediante tecnologías disruptivas e innovadoras.
                             </p>
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
                                 src="/img/nosotros/image.png"
                                 alt="10+ Años de experiencia"
@@ -55,7 +39,7 @@ export default function NosotrosPage() {
                         </div>
                     </div>
                     <div className="mt-16">
-                        <p className="text-center text-sm uppercase tracking-widest text-zinc-500 font-nunito mb-8 underline">
+                        <p className="text-center text-sm uppercase tracking-widest text-zinc-500 font-nunito mb-8 underline underline-offset-8 decoration-teal-400">
                             Empresas que confían en nosotros
                         </p>
                         <ClientLogos />
@@ -63,30 +47,77 @@ export default function NosotrosPage() {
                 </div>
             </section>
 
-            {/* Misión y visión */}
-            <section className="max-w-5xl mx-auto px-6 py-20">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+            {/* Team */}
+            <section className="text-center px-6 mx-20 mt-32">
+                <div className="flex flex-col w-full text-center mx-auto">
                     <div>
-                        <h2 className="text-2xl md:text-3xl font-bold text-zinc-100 mb-3 font-jakarta">
-                            Nuestra misión
-                        </h2>
-                        <p className="text-zinc-400 leading-relaxed">
-                            Diseñamos, desarrollamos e integramos soluciones tecnológicas
-                            financieras y de atención al cliente. Con más de una década de
-                            experiencia internacional, somos el aliado estratégico que necesitas
-                            para aprovechar la transformación digital y revolucionar la forma en que
-                            interactúas con tu mercado
+                        <p className="uppercase font-extrabold font-nunito text-xl tracking-[0.5em] bg-linear-to-r from-[#0ACE9E] to-[#079ACD] bg-clip-text text-transparent">
+                            Nuestro Equipo
+                        </p>
+                        <h1 className="text-5xl md:text-6xl font-extrabold text-slate-800 dark:text-zinc-100 mb-4 font-nunito">
+                            El talento detrás de la innovación
+                        </h1>
+                        <p className="text-3xl text-slate-900 dark:text-zinc-400 max-w-5xl mx-auto text-center font-nunito mt-8 mb-12">
+                            El <b className="underline">éxito</b> de nuestras soluciones
+                            tecnológicas está respaldado por un equipo de expertos y fundamentado en
+                            principios sólidos. Conoce a quienes lideran nuestra visión y los
+                            valores que rigen nuestra forma de trabajar.
                         </p>
                     </div>
-                    <div>
-                        <h2 className="text-2xl md:text-3xl font-bold text-zinc-100 mb-3">
-                            Nuestra visión
-                        </h2>
-                        <p className="text-zinc-400 leading-relaxed">
-                            Ser el socio tecnológico de referencia en Latinoamérica, reconocido por
-                            entregar soluciones de alto impacto y relaciones de largo plazo con
-                            nuestros clientes.
-                        </p>
+                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 items-center my-20 pb-40">
+                        <div className="flex flex-col items-center transform -translate-y-12">
+                            <img
+                                src="/img/nosotros/team/adriana.png"
+                                alt="Adriana"
+                                className="w-96 object-cover rounded-lg"
+                            />
+                            <p className="text-xl font-bold font-nunito">Adriana Hernández</p>
+                            <p className="text-xl font-black font-nunito text-[#03B3DE]">CFO</p>
+                        </div>
+                        <div className="flex flex-col items-center transform translate-y-12">
+                            <img
+                                src="/img/nosotros/team/angel.png"
+                                alt="Angel"
+                                className="w-56 object-contain rounded-lg"
+                            />
+                            <p className="text-xl font-bold font-nunito">Angel de Jesus</p>
+                            <p className="text-xl font-black font-nunito text-[#03B3DE]">
+                                IT Manager
+                            </p>
+                        </div>
+                        <div className="flex flex-col items-center transform -translate-y-12">
+                            <img
+                                src="/img/nosotros/team/felipe.png"
+                                alt="Felipe"
+                                className="w-64 h-64 object-contain rounded-lg"
+                            />
+                            <p className="text-xl font-bold font-nunito">Felipe Ramírez</p>
+                            <p className="text-xl font-black font-nunito text-[#03B3DE]">
+                                CEO / CTO
+                            </p>
+                        </div>
+                        <div className="flex flex-col items-center transform translate-y-12">
+                            <img
+                                src="/img/nosotros/team/vera.png"
+                                alt="Vera"
+                                className="w-64 h-64 object-cover rounded-lg"
+                            />
+                            <p className="text-xl font-bold font-nunito">Miguel Angel Vera</p>
+                            <p className="text-xl font-black font-nunito text-[#03B3DE]">
+                                Head of Engineering
+                            </p>
+                        </div>
+                        <div className="flex flex-col items-center transform -translate-y-12">
+                            <img
+                                src="/img/nosotros/team/vania.png"
+                                alt="Vania"
+                                className="w-64 h-64 object-contain rounded-lg"
+                            />
+                            <p className="text-xl font-bold font-nunito">Vania Lidia Torres</p>
+                            <p className="text-xl font-black font-nunito text-[#03B3DE]">
+                                Sales Manager
+                            </p>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -97,18 +128,6 @@ export default function NosotrosPage() {
                     <h2 className="text-center text-3xl md:text-4xl font-bold text-zinc-100 mb-12">
                         Nuestros valores
                     </h2>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                        {valores.map((v) => (
-                            <div
-                                key={v.title}
-                                className="bg-zinc-950 border border-zinc-800 rounded-xl p-7 text-center"
-                            >
-                                <span className="text-3xl block mb-3">{v.icon}</span>
-                                <h3 className="text-zinc-100 font-bold text-lg mb-2">{v.title}</h3>
-                                <p className="text-zinc-400 text-sm">{v.desc}</p>
-                            </div>
-                        ))}
-                    </div>
                 </div>
             </section>
         </>
