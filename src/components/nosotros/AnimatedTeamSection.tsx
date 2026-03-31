@@ -15,7 +15,7 @@ const teamGrid = [
         imgWidth: 373,
         imgHeight: 313,
         topOffset: '-3rem',
-        imgClasses: 'w-96 object-cover rounded-lg',
+        imgClasses: 'w-52 h-52 object-cover object-top rounded-lg',
     },
     {
         id: 'angel',
@@ -25,7 +25,7 @@ const teamGrid = [
         imgWidth: 281,
         imgHeight: 313,
         topOffset: '3rem',
-        imgClasses: 'w-56 object-contain rounded-lg',
+        imgClasses: 'w-50 object-cover rounded-lg',
     },
     {
         id: 'felipe',
@@ -35,7 +35,7 @@ const teamGrid = [
         imgWidth: 301,
         imgHeight: 319,
         topOffset: '-3rem',
-        imgClasses: 'w-64 h-64 object-contain rounded-lg',
+        imgClasses: 'w-51 object-cover rounded-lg',
     },
     {
         id: 'miguel',
@@ -45,7 +45,7 @@ const teamGrid = [
         imgWidth: 310,
         imgHeight: 313,
         topOffset: '3rem',
-        imgClasses: 'w-56 object-contain rounded-lg',
+        imgClasses: 'w-52 h-52 object-cover object-top rounded-lg',
     },
     {
         id: 'vania',
@@ -55,14 +55,14 @@ const teamGrid = [
         imgWidth: 275,
         imgHeight: 319,
         topOffset: '-3rem',
-        imgClasses: 'w-80 object-cover rounded-lg',
+        imgClasses: 'w-45 h-52 object-cover rounded-lg',
     },
 ]
 
 const memberDescriptions = {
     adriana: {
-        title: 'Chief Financial Officer',
-        desc: 'Adriana lidera la estrategia financiera de Digyto, asegurando la salud económica y el crecimiento sostenible de la empresa.',
+        title: 'Directora Financiera',
+        desc: 'Con una mente <strong>analítica brillante</strong> y excepcional destreza estratégica, Adriana lidera nuestra planificación financiera. Su impecable atención al detalle y capacidad para anticipar escenarios son el pilar de nuestra solidez. Gracias a su visión experta, garantiza el crecimiento y éxito a largo plazo de cada proyecto.',
     },
     angel: {
         title: 'IT Manager',
@@ -77,14 +77,15 @@ const memberDescriptions = {
         desc: 'Miguel Angel dirige nuestro equipo de desarrollo. Su liderazgo técnico es fundamental para construir soluciones de alta calidad y fomentar una cultura de excelencia en ingeniería.',
     },
     vania: {
-        title: 'Sales Manager',
-        desc: 'Vania está al frente de nuestro equipo de ventas, construyendo relaciones sólidas con los clientes y asegurando que nuestras soluciones lleguen a quienes más las necesitan.',
+        title: 'Directora de Ventas',
+        desc: 'Estratega comercial por <strong>excelencia</strong> y líder orientada a resultados. Vania dirige nuestras ventas con una habilidad inigualable para identificar oportunidades y cerrar acuerdos clave. Su enfoque persuasivo y empatía aseguran no solo el cumplimiento de nuestras metas, sino la fidelidad y el éxito a largo plazo de nuestros clientes.',
     },
 }
 
 export default function AnimatedTeamSection() {
     const containerRef = useRef<HTMLElement>(null)
     const textContainerRef = useRef<HTMLDivElement>(null)
+    const panelWrapperRef = useRef<HTMLDivElement>(null)
 
     useLayoutEffect(() => {
         if (!containerRef.current) return
@@ -134,29 +135,66 @@ export default function AnimatedTeamSection() {
 
             const setText = (memberId: string) => {
                 const descData = (memberDescriptions as any)[memberId]
+                const memberData = teamGrid.find((m) => m.id === memberId)
                 if (!textPanel || !descData) return
 
                 textPanel.innerHTML = `
-                    <h3 class="text-4xl md:text-5xl font-extrabold text-slate-800 dark:text-zinc-100 font-nunito leading-tight mb-2">
-                        ${descData.title}
-                    </h3>
-                    <p class="text-xl md:text-2xl text-slate-600 dark:text-zinc-400 mt-4 max-w-3xl mx-auto">
-                        ${descData.desc}
-                    </p>
+                    <div class="flex flex-col justify-center h-full">
+                        <p class="text-3xl md:text-4xl font-extrabold text-slate-800 dark:text-zinc-100 font-nunito leading-tight">
+                            ${memberData?.name ?? ''}
+                        </p>
+                        <p class="text-2xl md:text-3xl font-black font-nunito text-[#03B3DE] mb-3">
+                            ${descData.title}
+                        </p>
+                        <p class="text-lg md:text-xl text-slate-600 dark:text-zinc-400 leading-relaxed">
+                            ${descData.desc}
+                        </p>
+                    </div>
                 `
             }
 
             const shadow = 'drop-shadow(0 20px 13px rgb(0 0 0 / 0.15))'
             const noShadow = 'drop-shadow(0 0 0 rgb(0 0 0 / 0))'
+            const getX = (id: string): string | number => {
+                if (id === 'adriana' || id === 'vania') return '0'
+                if (id === 'angel') {
+                    // Calcular el offset exacto para que el centro de Angel
+                    // quede alineado con el centro de Adriana (columna 1)
+                    const adrianaEl = document.querySelector<HTMLElement>('.grid-adriana')
+                    const angelEl = document.querySelector<HTMLElement>('.grid-angel')
+                    if (adrianaEl && angelEl) {
+                        const aRect = adrianaEl.getBoundingClientRect()
+                        const ngRect = angelEl.getBoundingClientRect()
+                        return aRect.left + aRect.width / 2 - (ngRect.left + ngRect.width / 2)
+                    }
+                    return -200
+                }
+                if (id === 'miguel') {
+                    // Calcular el offset exacto para que el centro de Miguel
+                    // quede alineado con el centro de Vania (columna 5)
+                    const vaniaEl = document.querySelector<HTMLElement>('.grid-vania')
+                    const miguelEl = document.querySelector<HTMLElement>('.grid-miguel')
+                    if (vaniaEl && miguelEl) {
+                        const vRect = vaniaEl.getBoundingClientRect()
+                        const mRect = miguelEl.getBoundingClientRect()
+                        return vRect.left + vRect.width / 2 - (mRect.left + mRect.width / 2)
+                    }
+                    return 200
+                }
+                return '-20vw'
+            }
+            const getLabelEl = (id: string) => document.querySelector(`.grid-${id} .grid-label`)
 
             const firstId = sequence[0]
             const firstEl = document.querySelector(`.grid-${firstId}`)
 
-            // Primer miembro entra (queda destacado abajo)
+            // Primer miembro entra (queda destacado a la izquierda)
             tl.call(() => setText(firstId))
+            tl.to(getLabelEl(firstId), { opacity: 0, duration: 0.3 }, '<')
             tl.to(firstEl, {
-                y: '35vh',
-                scale: 1.15,
+                y: '40vh',
+                x: getX(firstId),
+                scale: 1.4,
                 opacity: 1,
                 zIndex: 20,
                 filter: shadow,
@@ -181,10 +219,12 @@ export default function AnimatedTeamSection() {
                 if (noCross) {
                     // Fade out del texto y sube el actual
                     tl.to(textPanel, { opacity: 0, duration: 0.25 }, swapLabel)
+                    tl.to(getLabelEl(nextId), { opacity: 0, duration: 0.3 }, swapLabel)
                     tl.to(
                         currentEl,
                         {
                             y: 0,
+                            x: 0,
                             scale: 0.55,
                             opacity: 0.4,
                             zIndex: 1,
@@ -193,8 +233,7 @@ export default function AnimatedTeamSection() {
                         },
                         swapLabel,
                     )
-
-                    // Luego actualiza el texto y baja el siguiente
+                    tl.to(getLabelEl(currentId), { opacity: 1, duration: 0.3 }, swapLabel)
                     tl.call(() => setText(nextId), [], `${swapLabel}+=1`)
                     tl.to(textPanel, { opacity: 1, duration: 0.25 }, `${swapLabel}+=1`)
 
@@ -212,6 +251,7 @@ export default function AnimatedTeamSection() {
                         {
                             // Baja poquito y agranda más para destacar
                             y: '10vh',
+                            x: '-20vw',
                             scale: 1.35,
                             opacity: 1,
                             zIndex: 20,
@@ -223,7 +263,29 @@ export default function AnimatedTeamSection() {
                 } else {
                     // Crossfade del texto y update en el medio
                     tl.to(textPanel, { opacity: 0, duration: 0.25 }, swapLabel)
-                    tl.call(() => setText(nextId), [], `${swapLabel}+=0.25`)
+                    tl.to(getLabelEl(nextId), { opacity: 0, duration: 0.3 }, swapLabel)
+                    tl.call(
+                        () => {
+                            setText(nextId)
+                            if (panelWrapperRef.current && textContainerRef.current) {
+                                if (nextId === 'vania' || nextId === 'miguel') {
+                                    gsap.set(panelWrapperRef.current, {
+                                        left: '20%',
+                                        right: 'auto',
+                                        width: '49%',
+                                    })
+                                    gsap.set(textContainerRef.current, { width: '100%' })
+                                } else if (currentId === 'vania' || currentId === 'miguel') {
+                                    gsap.set(panelWrapperRef.current, {
+                                        clearProps: 'left,right,width',
+                                    })
+                                    gsap.set(textContainerRef.current, { clearProps: 'width' })
+                                }
+                            }
+                        },
+                        [],
+                        `${swapLabel}+=0.25`,
+                    )
                     tl.to(textPanel, { opacity: 1, duration: 0.25 }, `${swapLabel}+=0.25`)
 
                     // Solape: current sube al grid (estado base) y next baja al centro (destacado)
@@ -231,6 +293,7 @@ export default function AnimatedTeamSection() {
                         currentEl,
                         {
                             y: 0,
+                            x: 0,
                             scale: 0.55,
                             opacity: 0.4,
                             zIndex: 1,
@@ -239,11 +302,13 @@ export default function AnimatedTeamSection() {
                         },
                         swapLabel,
                     )
+                    tl.to(getLabelEl(currentId), { opacity: 1, duration: 0.3 }, swapLabel)
                     tl.to(
                         nextEl,
                         {
-                            y: '35vh',
-                            scale: 1.15,
+                            y: '38vh',
+                            x: getX(nextId),
+                            scale: 1.4,
                             opacity: 1,
                             zIndex: 20,
                             filter: shadow,
@@ -261,15 +326,17 @@ export default function AnimatedTeamSection() {
             const lastEl = document.querySelector(`.grid-${lastId}`)
             tl.to(lastEl, {
                 y: 0,
+                x: 0,
                 scale: 0.55,
                 opacity: 0.4,
                 zIndex: 1,
                 filter: noShadow,
                 duration: 1,
             })
+            tl.to(getLabelEl(lastId), { opacity: 1, duration: 0.3 }, '<')
 
             // Salida final global
-            tl.to(gridItems, { opacity: 1, scale: 1, y: 0, filter: noShadow, duration: 0.7 })
+            tl.to(gridItems, { opacity: 1, scale: 1, y: 0, x: 0, filter: noShadow, duration: 0.7 })
             gridItems.forEach((item, idx) => {
                 tl.to(item, { marginTop: teamGrid[idx]?.topOffset ?? 0, duration: 0.7 }, '<')
             })
@@ -325,7 +392,7 @@ export default function AnimatedTeamSection() {
                                 decoding="async"
                                 className={member.imgClasses}
                             />
-                            <div className="text-center mt-4">
+                            <div className="text-center mt-4 grid-label">
                                 <p className="text-xl font-bold font-nunito text-slate-800 dark:text-zinc-100">
                                     {member.name}
                                 </p>
@@ -338,14 +405,15 @@ export default function AnimatedTeamSection() {
                 </div>
             </div>
 
-            {/* CONTENEDOR DEL TEXTO DETALLADO (Para cuando la foto baje) */}
-            <div className="absolute bottom-[5vh] md:bottom-[10vh] w-full px-6 flex justify-center z-10 pointer-events-none">
+            {/* CONTENEDOR DEL TEXTO DETALLADO (aparece a la derecha de la imagen, o izquierda para Vania) */}
+            <div
+                ref={panelWrapperRef}
+                className="absolute top-[21%] left-[32%] right-[4%] flex items-start z-10 pointer-events-none"
+            >
                 <div
                     ref={textContainerRef}
-                    className="text-center w-full max-w-4xl opacity-0 bg-white/70 dark:bg-zinc-950/70 p-6 rounded-3xl"
-                >
-                    {/* El GSAP inyectará aquí los detalles de cada uno */}
-                </div>
+                    className="w-8/12 text-justify opacity-0 p-6 rounded-3xl font-nunito"
+                ></div>
             </div>
         </section>
     )
