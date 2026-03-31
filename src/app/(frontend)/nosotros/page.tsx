@@ -1,7 +1,7 @@
 import React from 'react'
-import WorldMap from '@/components/WorldMap'
-import ClientLogos from '@/components/ClientLogos'
-import AnimatedTeamSection from '@/components/AnimatedTeamSection'
+import WorldMapClientOnly from '@/components/nosotros/WorldMapClientOnly'
+import ClientLogos from '@/components/nosotros/ClientLogos'
+import AnimatedTeamSection from '@/components/nosotros/AnimatedTeamSection'
 
 export const metadata = {
     title: 'Nosotros — Digyto',
@@ -36,7 +36,7 @@ export default function NosotrosPage() {
                             />
                         </div>
                         <div className="w-7/12">
-                            <WorldMap />
+                            <WorldMapClientOnly />
                         </div>
                     </div>
                     <div className="mt-16 mb-40">
