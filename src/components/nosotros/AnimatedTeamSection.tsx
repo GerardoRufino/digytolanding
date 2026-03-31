@@ -12,6 +12,8 @@ const teamGrid = [
         name: 'Adriana Hernández',
         role: 'CFO',
         imgSrc: '/img/nosotros/team/adriana.png',
+        imgWidth: 373,
+        imgHeight: 313,
         topOffset: '-3rem',
         imgClasses: 'w-96 object-cover rounded-lg',
     },
@@ -20,6 +22,8 @@ const teamGrid = [
         name: 'Angel de Jesus',
         role: 'IT Manager',
         imgSrc: '/img/nosotros/team/angel.png',
+        imgWidth: 281,
+        imgHeight: 313,
         topOffset: '3rem',
         imgClasses: 'w-56 object-contain rounded-lg',
     },
@@ -28,6 +32,8 @@ const teamGrid = [
         name: 'Felipe Ramírez',
         role: 'CEO / CTO',
         imgSrc: '/img/nosotros/team/felipe.png',
+        imgWidth: 301,
+        imgHeight: 319,
         topOffset: '-3rem',
         imgClasses: 'w-64 h-64 object-contain rounded-lg',
     },
@@ -36,6 +42,8 @@ const teamGrid = [
         name: 'Miguel Angel Vera',
         role: 'Head of Engineering',
         imgSrc: '/img/nosotros/team/miguel.png',
+        imgWidth: 310,
+        imgHeight: 313,
         topOffset: '3rem',
         imgClasses: 'w-56 object-contain rounded-lg',
     },
@@ -44,8 +52,10 @@ const teamGrid = [
         name: 'Vania Lidia Torres',
         role: 'Sales Manager',
         imgSrc: '/img/nosotros/team/vania.png',
+        imgWidth: 275,
+        imgHeight: 319,
         topOffset: '-3rem',
-        imgClasses: 'w-96 object-cover rounded-lg',
+        imgClasses: 'w-80 object-cover rounded-lg',
     },
 ]
 
@@ -80,34 +90,44 @@ export default function AnimatedTeamSection() {
         if (!containerRef.current) return
 
         let ctx = gsap.context(() => {
-            const gridItems = gsap.utils.toArray('.grid-item') as HTMLElement[]
-            const introDiv = document.querySelector('.team-intro')
+            const q = gsap.utils.selector(containerRef)
+
+            const gridItems = gsap.utils.toArray(q('.grid-item')) as HTMLElement[]
+            const introDiv = (q('.team-intro')[0] as HTMLElement | undefined) ?? null
             const textPanel = textContainerRef.current
 
             const tl = gsap.timeline({
                 scrollTrigger: {
                     trigger: containerRef.current,
+                    // Evita que el pin “se meta” debajo del navbar y que parezca un brinco
+                    // cuando el usuario entra a la sección con un pequeño scroll.
                     start: 'top top',
                     end: '+=5000', // Duración para que dé tiempo de bajar y subir a cada uno
                     pin: true,
+                    pinSpacing: true,
+                    pinReparent: true,
                     scrub: 1,
+                    anticipatePin: 1,
+                    invalidateOnRefresh: true,
                 },
             })
 
             // 1. El título desaparece y el Grid principal se desplaza hacia la parte SUPERIOR
             // sin salir de la pantalla, dejando espacio abajo para la imagen y el texto.
-            tl.to(introDiv, { opacity: 0, scale: 0.9, y: -50, duration: 1 })
+            if (introDiv) {
+                tl.to(introDiv, { opacity: 0, scale: 0.95, duration: 1 })
+            }
             // Subimos el bloque "pegado" 40px extra
             tl.to(
                 '.team-grid-container',
-                { y: () => `-${Math.round(window.innerHeight * 0.15 + 60)}px`, duration: 1 },
+                { y: () => `-${Math.round(window.innerHeight * 0.29 + 75)}px`, duration: 1 },
                 '<',
             )
             tl.to(textPanel, { opacity: 1, duration: 0.5 })
 
             // A partir de aquí, el grid siempre queda visible arriba.
             // Bajamos en protagonismo todos, y luego destacamos al activo.
-            tl.to(gridItems, { opacity: 0.4, scale: 0.85, duration: 0.5 }, '<')
+            tl.to(gridItems, { opacity: 0.4, scale: 0.55, marginTop: 0, duration: 0.5 }, '<')
 
             // 2. Orden de presentación solicitado
             const sequence = ['adriana', 'vania', 'angel', 'miguel', 'felipe']
@@ -165,7 +185,7 @@ export default function AnimatedTeamSection() {
                         currentEl,
                         {
                             y: 0,
-                            scale: 0.85,
+                            scale: 0.55,
                             opacity: 0.4,
                             zIndex: 1,
                             filter: noShadow,
@@ -211,7 +231,7 @@ export default function AnimatedTeamSection() {
                         currentEl,
                         {
                             y: 0,
-                            scale: 0.85,
+                            scale: 0.55,
                             opacity: 0.4,
                             zIndex: 1,
                             filter: noShadow,
@@ -241,7 +261,7 @@ export default function AnimatedTeamSection() {
             const lastEl = document.querySelector(`.grid-${lastId}`)
             tl.to(lastEl, {
                 y: 0,
-                scale: 0.85,
+                scale: 0.55,
                 opacity: 0.4,
                 zIndex: 1,
                 filter: noShadow,
@@ -250,9 +270,14 @@ export default function AnimatedTeamSection() {
 
             // Salida final global
             tl.to(gridItems, { opacity: 1, scale: 1, y: 0, filter: noShadow, duration: 0.7 })
+            gridItems.forEach((item, idx) => {
+                tl.to(item, { marginTop: teamGrid[idx]?.topOffset ?? 0, duration: 0.7 }, '<')
+            })
             tl.to('.team-grid-container', { y: '0vh', duration: 1 })
             tl.to(textPanel, { opacity: 0, duration: 0.5 }, '<')
-            tl.to(introDiv, { opacity: 1, scale: 1, y: 0, duration: 1 }, '<')
+            if (introDiv) {
+                tl.to(introDiv, { opacity: 1, scale: 1, duration: 1 }, '<')
+            }
         }, containerRef)
 
         return () => ctx.revert()
@@ -261,10 +286,10 @@ export default function AnimatedTeamSection() {
     return (
         <section
             ref={containerRef}
-            className="relative w-full h-screen overflow-hidden flex flex-col items-center pt-[15vh]"
+            className="relative w-full h-screen flex flex-col items-center pt-[5vh]"
         >
             {/* TEXTO INTRODUCTORIO (Se difuminará, pero al terminar recuperará su lugar) */}
-            <div className="absolute top-[8vh] flex flex-col items-center w-full z-10 pointer-events-none px-6">
+            <div className="absolute -top-10.5 flex flex-col items-center w-full z-10 pointer-events-none px-6">
                 <div className="team-intro flex flex-col w-full text-center mx-auto max-w-5xl">
                     <p className="uppercase font-extrabold font-nunito text-xl tracking-[0.5em] bg-linear-to-r from-[#0ACE9E] to-[#079ACD] bg-clip-text text-transparent">
                         Nuestro Equipo
@@ -281,7 +306,7 @@ export default function AnimatedTeamSection() {
             </div>
 
             {/* CONTENEDOR DE LA CUADRÍCULA - NUNCA DESAPARECE */}
-            <div className="team-grid-container w-full max-w-7xl relative z-20 flex flex-col justify-center items-center pointer-events-auto mt-[14vh] md:mt-[16vh]">
+            <div className="team-grid-container w-full max-w-7xl relative z-20 flex flex-col justify-center items-center pointer-events-auto mt-[14vh] md:mt-[18vh]">
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 items-center w-full px-8">
                     {teamGrid.map((member) => (
                         <div
@@ -295,6 +320,9 @@ export default function AnimatedTeamSection() {
                             <img
                                 src={member.imgSrc}
                                 alt={member.name}
+                                width={member.imgWidth}
+                                height={member.imgHeight}
+                                decoding="async"
                                 className={member.imgClasses}
                             />
                             <div className="text-center mt-4">
