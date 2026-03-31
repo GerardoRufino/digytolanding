@@ -381,48 +381,73 @@ export default function SolucionesSection() {
                             {DOM_CARDS.map((sol, i) => (
                                 <li
                                     key={`deck-${i}`}
-                                    className={`deck-card-item absolute inset-0 w-full h-full rounded-3xl bg-white dark:bg-[#0c0c0e] border border-slate-200 dark:border-zinc-800 flex flex-col p-6 lg:p-8 opacity-0 invisible shadow-[0_20px_50px_rgba(0,0,0,0.1)] dark:shadow-[0_25px_60px_rgba(0,0,0,0.7)] overflow-hidden group`}
+                                    className="deck-card-item absolute inset-0 w-full h-full opacity-0 invisible"
+                                    style={{ filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.4))' }}
                                 >
-                                    {/* Línea Iluminada Superior (Edge Light) */}
                                     <div
-                                        className="absolute top-0 inset-x-0 h-[4px] md:h-[6px] opacity-90 group-hover:opacity-100 transition-opacity"
+                                        className="group w-full h-full flex flex-col items-center px-6 py-6 transition-all duration-500 overflow-hidden relative"
                                         style={{
-                                            backgroundColor: sol.color,
-                                            boxShadow: `0 0 20px ${sol.color}`,
+                                            clipPath: `polygon(
+                                                0 24px, 2px 10px, 10px 2px, 24px 0, 
+                                                calc(100% - 24px) 0, calc(100% - 10px) 2px, calc(100% - 2px) 10px, 100% 24px, 
+                                                
+                                                100% calc(100% - 80px),
+                                                calc(100% - 4px) calc(100% - 66px), calc(100% - 14px) calc(100% - 60px), calc(100% - 26px) calc(100% - 58px),
+                                                
+                                                calc(100% - 70px) calc(100% - 58px),
+                                                calc(100% - 84px) calc(100% - 56px), calc(100% - 94px) calc(100% - 50px), calc(100% - 98px) calc(100% - 38px),
+                                                
+                                                calc(100% - 98px) calc(100% - 20px),
+                                                calc(100% - 100px) calc(100% - 10px), calc(100% - 108px) calc(100% - 2px), calc(100% - 120px) 100%,
+                                                
+                                                24px 100%, 10px calc(100% - 2px), 2px calc(100% - 10px), 0 calc(100% - 24px)
+                                            )`,
+                                            backgroundColor: '#0d2238',
+                                            backgroundImage:
+                                                'linear-gradient(160deg, #10263c 0%, #06101c 100%)',
                                         }}
-                                    />
+                                    >
+                                        {/* Header Logo simulando DigyBot */}
+                                        <div className="flex w-full items-center justify-center gap-2 mb-8 mt-1 lg:mt-3">
+                                            <div className="relative w-8 h-8 flex items-center justify-center drop-shadow-md shrink-0">
+                                                <div className="absolute top-0 right-0 w-[18px] h-[18px] rounded-sm bg-[#3B82F6]" />
+                                                <div
+                                                    className="absolute bottom-0 left-0 w-[22px] h-[22px] rounded-bl-xl rounded-tr-lg rounded-tl-sm rounded-br-md opacity-90"
+                                                    style={{ backgroundColor: sol.color }}
+                                                />
+                                            </div>
+                                            <span className="text-2xl md:text-[1.65rem] font-bold font-nunito tracking-normal text-white">
+                                                {sol.title}
+                                            </span>
+                                        </div>
 
-                                    {/* Resplandor Inferior Atmosférico */}
-                                    <div
-                                        className="absolute -bottom-24 inset-x-0 w-full h-48 rounded-full blur-[60px] opacity-20 dark:opacity-30 group-hover:opacity-40 transition-opacity duration-700 pointer-events-none"
-                                        style={{ backgroundColor: sol.color }}
-                                    />
-
-                                    <div className="relative z-10 flex flex-col h-full items-center justify-between py-4">
-                                        {/* Imagen de la solución en la cabecera de la tarjeta */}
-                                        <div className="w-full flex justify-center mt-2 md:mt-4 opacity-80 dark:opacity-85 group-hover:opacity-100 transition-opacity duration-500">
+                                        {/* Avatar circular con el icono/robot y gradiente */}
+                                        <div className="relative w-[7.5rem] h-[7.5rem] md:w-[8.5rem] md:h-[8.5rem] rounded-full mt-2 mb-8 shrink-0 flex items-center justify-center">
+                                            <div
+                                                className="absolute inset-0 rounded-full opacity-[0.85]"
+                                                style={{
+                                                    background: `linear-gradient(135deg, #A7F3D0 0%, ${sol.color} 100%)`,
+                                                }}
+                                            />
+                                            <div className="absolute inset-[3px] rounded-full bg-[#E2E8F0] opacity-30 shadow-inner" />
                                             <img
                                                 src={sol.img}
                                                 alt={sol.title}
-                                                className="h-20 md:h-24 object-contain drop-shadow-[0_10px_30px_rgba(0,0,0,0.18)]"
+                                                className="relative z-10 w-[75%] h-[75%] object-contain drop-shadow-[0_8px_15px_rgba(0,0,0,0.3)] transform group-hover:scale-[1.07] transition-transform duration-500 ease-out"
                                                 draggable={false}
                                             />
                                         </div>
 
-                                        {/* Título Colosal Centralizado */}
-                                        <div className="flex-1 flex flex-col items-center justify-center w-full px-2">
-                                            <h2 className="mt-4 text-[1.8rem] md:text-4xl font-black font-nunito text-center tracking-tighter leading-tight text-slate-800 dark:text-white drop-shadow-md mb-6 transform group-hover:scale-105 transition-transform duration-500 ease-out">
-                                                {sol.title}
-                                            </h2>
-
-                                            {/* Píldora Luminosa de Acento */}
-                                            <div
-                                                className="w-16 h-1.5 rounded-full opacity-80 group-hover:w-24 transition-all duration-500"
+                                        {/* Botón flotante inferior izquierdo (angosto horizontalmente) */}
+                                        <div className="absolute bottom-5 left-5 flex">
+                                            <button
+                                                className="px-2.5 py-1.5 md:px-[0.8rem] md:py-[0.45rem] rounded-full font-extrabold text-[9px] md:text-[10px] uppercase tracking-wider text-[#041221] shadow-[0_8px_20px_rgba(0,0,0,0.3)] transition-transform duration-300 hover:scale-105 active:scale-95 whitespace-nowrap"
                                                 style={{
-                                                    backgroundColor: sol.color,
-                                                    boxShadow: `0 0 15px ${sol.color}`,
+                                                    background: `linear-gradient(110deg, #67E8F9 0%, ${sol.color} 100%)`,
                                                 }}
-                                            />
+                                            >
+                                                {sol.action || 'Deseo saber más'}
+                                            </button>
                                         </div>
                                     </div>
                                 </li>
@@ -430,11 +455,11 @@ export default function SolucionesSection() {
                         </ul>
                     </div>
 
-                    {/* Botones Acciones (Flechas Izq / Der) */}
-                    <div className="absolute bottom-12 lg:bottom-28 flex items-center justify-center gap-7 z-20">
+                    {/* Botones Acciones (Flechas Izq / Der) a los bordes */}
+                    <div className="absolute top-1/2 -translate-y-1/2 w-full flex items-center justify-between px-2 md:px-8 lg:px-12 z-20 pointer-events-none">
                         <button
                             ref={prevBtnRef}
-                            className="w-14 h-14 rounded-full border border-slate-300 dark:border-zinc-700 bg-white/90 dark:bg-zinc-900/80 shadow-[0_10px_30px_rgba(0,0,0,0.2)] backdrop-blur flex flex-col items-center justify-center text-slate-700 dark:text-zinc-200 hover:border-transparent hover:bg-gradient-to-r hover:from-[#0ACE3C] hover:to-[#079ACD] hover:text-white transition-all duration-300 ease-out active:scale-95"
+                            className="pointer-events-auto w-11 h-11 lg:w-14 lg:h-14 rounded-full border border-slate-300 dark:border-zinc-700 bg-white/90 dark:bg-zinc-900/80 shadow-[0_8px_20px_rgba(0,0,0,0.2)] lg:shadow-[0_10px_30px_rgba(0,0,0,0.2)] backdrop-blur flex flex-col items-center justify-center text-slate-700 dark:text-zinc-200 hover:border-transparent hover:bg-gradient-to-r hover:from-[#0ACE3C] hover:to-[#079ACD] hover:text-white transition-all duration-300 ease-out active:scale-95"
                             aria-label="Anterior"
                         >
                             <svg
@@ -453,7 +478,7 @@ export default function SolucionesSection() {
                         </button>
                         <button
                             ref={nextBtnRef}
-                            className="w-14 h-14 rounded-full border border-slate-300 dark:border-zinc-700 bg-white/90 dark:bg-zinc-900/80 shadow-[0_10px_30px_rgba(0,0,0,0.2)] backdrop-blur flex flex-col items-center justify-center text-slate-700 dark:text-zinc-200 hover:border-transparent hover:bg-gradient-to-r hover:from-[#0ACE3C] hover:to-[#079ACD] hover:text-white transition-all duration-300 ease-out active:scale-95"
+                            className="pointer-events-auto w-11 h-11 lg:w-14 lg:h-14 rounded-full border border-slate-300 dark:border-zinc-700 bg-white/90 dark:bg-zinc-900/80 shadow-[0_8px_20px_rgba(0,0,0,0.2)] lg:shadow-[0_10px_30px_rgba(0,0,0,0.2)] backdrop-blur flex flex-col items-center justify-center text-slate-700 dark:text-zinc-200 hover:border-transparent hover:bg-gradient-to-r hover:from-[#0ACE3C] hover:to-[#079ACD] hover:text-white transition-all duration-300 ease-out active:scale-95"
                             aria-label="Siguiente"
                         >
                             <svg

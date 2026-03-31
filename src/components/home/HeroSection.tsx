@@ -228,8 +228,8 @@ export default function HeroSection() {
                             {/* Imagen base */}
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
-                                src="/img/nosotros/team/felipe.png"
-                                alt="Felipe - Miembro del equipo Digyto"
+                                src="/logos/logo.png"
+                                alt="Digyto"
                                 className="absolute inset-0 m-auto w-[80%] h-[80%] object-contain select-none"
                                 draggable={false}
                             />
