@@ -1,10 +1,12 @@
 "use client"
 
 import { useEffect, useRef, useState, useCallback } from "react"
+import { usePathname } from "next/navigation"
 import gsap from "gsap"
 import { Moon, Sun, Globe, Menu, X, MessageCircle } from "lucide-react"
 import { useTheme } from "next-themes"
 import Image from "next/image"
+import Link from "next/link"
 
 const navItems = [
   { name: "Inicio", href: "/" },
@@ -20,10 +22,20 @@ const languages = [
 
 export function Header() {
   const { theme, setTheme } = useTheme()
+  const pathname = usePathname()
   const [mounted, setMounted] = useState(false)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [currentLang, setCurrentLang] = useState("es")
-  const [activeNav, setActiveNav] = useState(0)
+
+  // Determina el índice activo según la URL actual
+  const getActiveIndex = useCallback((path: string) => {
+    const idx = navItems.findIndex((item) =>
+      item.href === "/" ? path === "/" : path.startsWith(item.href)
+    )
+    return idx === -1 ? 0 : idx
+  }, [])
+
+  const [activeNav, setActiveNav] = useState(() => getActiveIndex(typeof window !== "undefined" ? window.location.pathname : "/"))
   
   const logoRef = useRef<HTMLDivElement>(null)
   const navContainerRef = useRef<HTMLDivElement>(null)
@@ -36,6 +48,11 @@ export function Header() {
   useEffect(() => {
     setMounted(true)
   }, [])
+
+  // Sincroniza activeNav cuando cambia la ruta (navegación client-side)
+  useEffect(() => {
+    setActiveNav(getActiveIndex(pathname))
+  }, [pathname, getActiveIndex])
 
   // Animaciones con GSAP al montar el componente
   useEffect(() => {
@@ -281,7 +298,7 @@ export function Header() {
       >
         <nav className="flex items-center gap-2">
           {navItems.map((item, index) => (
-            <a
+            <Link
               key={item.name}
               ref={(el) => { navItemsRef.current[index] = el }}
               href={item.href}
@@ -310,7 +327,7 @@ export function Header() {
                   opacity: activeNav === index ? 1 : 0
                 }}
               />
-            </a>
+            </Link>
           ))}
         </nav>
       </div>
@@ -437,7 +454,7 @@ export function Header() {
 
           <nav className="relative flex flex-col items-center gap-4 w-full px-8">
             {navItems.map((item, index) => (
-              <a
+              <Link
                 key={item.name}
                 href={item.href}
                 className="mobile-item w-full max-w-xs text-center py-4 px-8 text-xl font-bold text-foreground transition-all hover:scale-105"
@@ -458,7 +475,7 @@ export function Header() {
                 }}
               >
                 {item.name}
-              </a>
+              </Link>
             ))}
             
             {/* Mobile actions */}
