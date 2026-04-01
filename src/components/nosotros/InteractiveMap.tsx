@@ -4,10 +4,6 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import styles from './InteractiveMap.module.css'
 
-// ------------------------------------------------------------------
-// Map point positions as % of SVG viewBox (1226.52 × 796.25)
-// Aligned to the pulse circle centers in the SVG
-// ------------------------------------------------------------------
 const MAP_POINTS = [
     {
         id: 1,
@@ -31,7 +27,7 @@ const MAP_POINTS = [
         y: 25.51,
         image: 'https://picsum.photos/seed/digyto3/640/425',
         alt: 'Proyecto 3',
-        below: true, // near top → show popup below
+        below: true,
     },
     {
         id: 4,
@@ -39,18 +35,13 @@ const MAP_POINTS = [
         y: 24.26,
         image: 'https://picsum.photos/seed/digyto4/640/425',
         alt: 'Proyecto 4',
-        below: true, // near top → show popup below
+        below: true,
     },
 ]
 
-// Vertical grid lines (x positions)
 const VERTICAL_X = [139, 212, 285, 358, 431, 504, 577, 650, 723, 796, 869, 942, 1015, 1088]
-
-// Horizontal grid lines (y positions)
 const HORIZONTAL_Y = [154, 276, 398, 520, 642]
 
-// Pulse circles: [svgCenterX, svgCenterY, radius]
-// Center = transform(tx, ty) + (cx, cy) where cx=cy=r in the original
 const PULSES: [number, number, number][] = [
     [650.45, 306.02, 7.95],
     [615.78, 449.76, 9.54],
@@ -70,10 +61,8 @@ export default function InteractiveMap() {
 
     useEffect(() => {
         const ctx = gsap.context(() => {
-            // ----- Line draw-in animation -----
             const lines = mapRef.current!.querySelectorAll<SVGLineElement>('[data-draw]')
             lines.forEach((line, i) => {
-                // Vertical lines have y2="700", horizontal have x2="1149"
                 const length = line.getAttribute('y2') ? 700 : 1149
                 gsap.set(line, { strokeDasharray: length, strokeDashoffset: length })
                 gsap.to(line, {
@@ -84,7 +73,6 @@ export default function InteractiveMap() {
                 })
             })
 
-            // ----- Infinite pulse animation -----
             const pulses = mapRef.current!.querySelectorAll<SVGGElement>('[data-pulse]')
             pulses.forEach((g, i) => {
                 gsap.to(g, {
@@ -94,12 +82,11 @@ export default function InteractiveMap() {
                     repeat: -1,
                     yoyo: true,
                     ease: 'sine.inOut',
-                    transformOrigin: '0px 0px', // group origin = circle center
+                    transformOrigin: '0px 0px',
                     delay: i * 0.3,
                 })
             })
 
-            // ----- Set initial popup state -----
             holdersRef.current.forEach((h) => {
                 if (h) gsap.set(h, { opacity: 0, y: 8 })
             })
@@ -122,11 +109,9 @@ export default function InteractiveMap() {
         const el = innerRef.current!
 
         if (isOpenRef.current) {
-            // Collapse
             gsap.to(el, { height: 0, duration: 0.5, ease: 'power3.inOut' })
             if (toggleRef.current) toggleRef.current.textContent = '+'
         } else {
-            // Expand: measure natural height, animate from 0 → measured
             gsap.set(el, { height: 'auto' })
             const naturalHeight = el.offsetHeight
             gsap.set(el, { height: 0 })
@@ -148,7 +133,6 @@ export default function InteractiveMap() {
         <div ref={mapRef} className={styles.map}>
             <div ref={innerRef} className={styles.mapInner}>
                 <div className={styles.mapHero}>
-                    {/* ── Clickable points ── */}
                     {MAP_POINTS.map((pt, i) => (
                         <a
                             key={pt.id}
@@ -166,20 +150,17 @@ export default function InteractiveMap() {
                                 }}
                                 className={styles.mapHolder}
                             >
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
                                 <img className={styles.mapImage} src={pt.image} alt={pt.alt} />
                             </div>
                         </a>
                     ))}
 
-                    {/* ── SVG grid + pulses ── */}
                     <svg
                         className={styles.mapRoads}
                         xmlns="http://www.w3.org/2000/svg"
                         viewBox="0 0 1226.52 796.25"
                         aria-hidden="true"
                     >
-                        {/* Vertical lines */}
                         {VERTICAL_X.map((x, i) => (
                             <line
                                 key={`v${i}`}
@@ -192,7 +173,6 @@ export default function InteractiveMap() {
                             />
                         ))}
 
-                        {/* Horizontal lines */}
                         {HORIZONTAL_Y.map((y, i) => (
                             <line
                                 key={`h${i}`}
@@ -205,7 +185,6 @@ export default function InteractiveMap() {
                             />
                         ))}
 
-                        {/* Pulse markers – each <g> is centered at the circle position */}
                         {PULSES.map(([cx, cy, r], i) => (
                             <g key={`p${i}`} data-pulse="" transform={`translate(${cx} ${cy})`}>
                                 <circle r={r} fill="#ffba00" />
@@ -215,7 +194,6 @@ export default function InteractiveMap() {
                 </div>
             </div>
 
-            {/* Toggle open / close */}
             <button
                 ref={toggleRef}
                 className={styles.mapToggle}

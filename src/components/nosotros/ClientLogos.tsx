@@ -43,7 +43,6 @@ const SIZE_MAP: Record<string, { width: number; height: number }> = {
 
 const DEFAULT_SIZE = { width: 128, height: 48 }
 
-/** Fisher-Yates shuffle */
 function shuffle<T>(arr: T[]): T[] {
     const a = [...arr]
     for (let i = a.length - 1; i > 0; i--) {
@@ -55,7 +54,6 @@ function shuffle<T>(arr: T[]): T[] {
 
 export default function ClientLogos() {
     const wrapperRef = useRef<HTMLDivElement>(null)
-
     useEffect(() => {
         const imgs = Array.from(wrapperRef.current?.querySelectorAll<HTMLImageElement>('img') ?? [])
         if (!imgs.length) return
@@ -65,7 +63,6 @@ export default function ClientLogos() {
             const tl = gsap.timeline({
                 onComplete: pulseCycle,
             })
-
             order.forEach((img) => {
                 tl.to(
                     img,
@@ -78,7 +75,7 @@ export default function ClientLogos() {
                         repeat: 1,
                         repeatDelay: 1.5,
                     },
-                    '>', // empieza cuando el anterior termina
+                    '>',
                 )
             })
         }
@@ -100,7 +97,6 @@ export default function ClientLogos() {
                         className="flex items-center justify-center"
                         style={{ width: size.width, height: size.height }}
                     >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                             src={`/img/nosotros/clientes/${encodeURIComponent(logo)}`}
                             alt={logo.replace(/\.[^.]+$/, '')}
