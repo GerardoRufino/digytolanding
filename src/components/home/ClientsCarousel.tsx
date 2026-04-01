@@ -111,12 +111,12 @@ export default function ClientsCarousel() {
                             {CLIENT_LOGOS.map((client, i) => (
                                 <div
                                     key={`${blockIdx}-${i}`}
-                                    className="flex items-center justify-center shrink-0 px-8 lg:px-14"
+                                    className="flex items-center justify-center shrink-0 w-[140px] h-[60px] md:w-[180px] md:h-[80px] lg:w-[220px] lg:h-[100px] mx-6 lg:mx-10"
                                 >
                                     <img
                                         src={client.src}
                                         alt={client.name}
-                                        className="w-auto h-20 md:h-24 lg:h-32 object-contain filter grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-500"
+                                        className="w-full h-full object-contain filter grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-500"
                                         draggable={false}
                                     />
                                 </div>

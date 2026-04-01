@@ -96,7 +96,7 @@ export default function HeroSection() {
         }
     }, [])
 
-    // Magnetic buttons
+    // diseño de botones magneticos
     const btnRectsRef = useRef<WeakMap<HTMLElement, DOMRect>>(new WeakMap())
 
     const magEnter = (ref: React.RefObject<HTMLElement | null>) => {
