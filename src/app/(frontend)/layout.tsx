@@ -2,6 +2,7 @@ import React from 'react'
 import { Plus_Jakarta_Sans, Nunito } from 'next/font/google'
 import { Header } from '@/components/Header'
 import { ThemeProvider } from '@/components/ThemeProvider'
+import Footer from '@/components/Footer'
 import './styles.css'
 
 const jakarta = Plus_Jakarta_Sans({
@@ -34,6 +35,7 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
                 <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
                     <Header />
                     <main>{children}</main>
+                    <Footer />
                 </ThemeProvider>
             </body>
         </html>
