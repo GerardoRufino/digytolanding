@@ -10,28 +10,39 @@ gsap.registerPlugin(ScrollTrigger)
 const HISTORIAS = [
     {
         id: 'historia-telefonia',
-        clientName: 'Globex Corp',
+        clientName: 'BEPENSA',
         logoInitial: 'G',
-        title: 'Telefonía Global y VOIP',
-        tagline: 'Comunícate sin fronteras',
-        desc: 'Escala tu negocio a nivel nacional y global con nuestras soluciones avanzadas en telefonía corporativa en la nube. Aumenta tu productividad y asegura una comunicación fluida.',
-        features: [
-            { title: 'Números virtuales', desc: 'Presencia local en México, EE. UU. y el mundo.' },
-            {
-                title: 'Telefonía VOIP',
-                desc: 'Llamadas por internet simples, seguras y de bajo costo.',
-            },
-            {
-                title: 'Campañas SMS',
-                desc: 'Llega directo al bolsillo de tus clientes con envíos masivos.',
-            },
-        ],
+        title: 'El motor tecnológico detrás de $1.5 billones de dólares.',
+        tagline: 'SECTOR FINANCIERO',
+        desc: `**El Desafío: Coordinación Masiva en 20 Países**
+
+        Ascendancy Fund es un titán en el sector de servicios financieros, gestionando un portafolio superior a los US $1.5 billones de dólares. Su operación diaria implica supervisar el desempeño de administradores primarios y asegurar el cumplimiento de pautas operativas en toda la región de LATAM y el Caribe.
+
+        El reto era monumental: gestionar la recuperación de cartera de más de 600,000 clientes diarios distribuidos en más de 20 países. La complejidad radicaba en centralizar toda esa información dispersa y, simultáneamente, poseer la capacidad técnica para ejecutar estrategias de contacto masivo (llamadas, SMS y correos) respetando los parámetros legales y operativos de cada nación.
+
+        Nuestra Solución: El Ecosistema Digyto 3C
+
+        En Digyto, diseñamos e implementamos una arquitectura de alto rendimiento basada en nuestra solución en la nube Diyto 3C, soportada íntegramente por la infraestructura de Amazon Web Services (AWS). El objetivo fue crear un centro de mando unificado que ofreciera una visión 360° del cliente, permitiendo una gestión de información online en tiempo real.
+
+        Integramos un sistema de marcación predictiva de última generación para llamadas masivas, junto con motores de envío automatizado de SMS y correos electrónicos. Esta omnicanalidad permitió a Ascendancy no solo contactar a sus clientes, sino generar promesas de pago vinculadas directamente a su base de datos, optimizando la recuperación de activos de manera sin precedentes.
+
+        Arquitectura de Ingeniería y Resultados
+
+        Para garantizar una disponibilidad del 99.9% y una latencia mínima en las comunicaciones internacionales, desplegamos una infraestructura robusta utilizando:
+        • Cómputo y Lógica: Amazon EC2 y AWS Lambda para procesos sin servidor.
+        • Base de Datos y Almacenamiento: Amazon RDS y S3 para la gestión masiva de datos financieros.
+        • Redes y Seguridad: VPC, Route 53 y Amazon SES para el envío seguro de comunicaciones.
+
+        El Impacto
+
+        Gracias a esta transformación digital, Ascendancy Fund logró romper las barreras geográficas, centralizando la operación de 20 países en una sola plataforma. El resultado fue una mejora drástica en la eficiencia operativa, una visión clara del rendimiento de sus carteras y la capacidad técnica para escalar su comunicación al ritmo de un mercado global.`,
+        features: [],
         action: 'Ver historia completa',
         color: '#0ACE3C',
     },
     {
         id: 'historia-digybot',
-        clientName: 'Finnovo Bank',
+        clientName: 'ADAMANTINE',
         logoInitial: 'F',
         title: 'Resolución al Instante',
         tagline: 'Atención 24/7 automatizada',
@@ -52,7 +63,7 @@ const HISTORIAS = [
     },
     {
         id: 'historia-cloud',
-        clientName: 'Salud 360',
+        clientName: 'PRECCS',
         logoInitial: 'S',
         title: 'Central Telefónica Escalable',
         tagline: 'Gestión total de tu equipo',
@@ -72,7 +83,7 @@ const HISTORIAS = [
     },
     {
         id: 'historia-crm',
-        clientName: 'Auto Motors',
+        clientName: 'ZERO ACNE MEDICS',
         logoInitial: 'A',
         title: 'Ventas y Embudo Optimizados',
         tagline: 'El cliente en el centro',
@@ -91,23 +102,9 @@ const HISTORIAS = [
         action: 'Ver historia completa',
         color: '#10B981',
     },
-    {
-        id: 'historia-mineria',
-        clientName: 'Data Analytics MX',
-        logoInitial: 'D',
-        title: 'Minería y Big Data',
-        tagline: 'Decisiones basadas en datos',
-        desc: 'Convierte grandes volúmenes de datos en información procesable. Analiza patrones, predice tendencias y toma ventaja competitiva en tu industria.',
-        features: [
-            { title: 'Dashboard Interactivo', desc: 'Visualiza tus KPIs en gráficas modernas.' },
-            { title: 'Análisis Predictivo', desc: 'Anticípate al comportamiento de tu mercado.' },
-        ],
-        action: 'Ver historia completa',
-        color: '#3B82F6',
-    },
 ]
 
-export default function SolucionesClient() {
+export default function TimelineCasosExito() {
     const containerRef = useRef<HTMLDivElement>(null)
 
     useEffect(() => {
@@ -135,13 +132,11 @@ export default function SolucionesClient() {
                     scrollTrigger: {
                         trigger: '.pin-section',
                         start: 'top top',
-                        end: '+=' + listItems.length * 100 + '%', // Espacio suficiente para hacer pausas de lectura
+                        end: '+=' + listItems.length * 200 + '%', // Aumentado a 200% por slide para dar amplio espacio al teleprompter de lectura
                         pin: true,
-                        scrub: 1, // Suavidad en el scrub (1 segundo de inercia)
+                        scrub: 1,
                     },
                 })
-
-                // Valor inicial de la barra de progreso vertical
                 if (fill) {
                     gsap.set(fill, {
                         scaleY: 1 / listItems.length,
@@ -151,29 +146,54 @@ export default function SolucionesClient() {
 
                 listItems.forEach((item, i) => {
                     const previousItem = listItems[i - 1]
-                    const activeColor = HISTORIAS[i].color
 
-                    const title = item.querySelector('.nav-title') as HTMLElement
+                    const titleContainer = item.querySelector('.nav-title') as HTMLElement
+                    const titleInactive = item.querySelector('.title-inactive') as HTMLElement
+                    const titleActive = item.querySelector('.title-active') as HTMLElement
 
-                    let titlePrev: Element | null = null
+                    let prevTitleContainer: Element | null = null
+                    let prevTitleInactive: Element | null = null
+                    let prevTitleActive: Element | null = null
+
                     if (previousItem) {
-                        titlePrev = previousItem.querySelector('.nav-title')
+                        prevTitleContainer = previousItem.querySelector('.nav-title')
+                        prevTitleInactive = previousItem.querySelector('.title-inactive')
+                        prevTitleActive = previousItem.querySelector('.title-active')
                     }
 
                     if (previousItem) {
-                        tl.to(title, { color: activeColor, scale: 1.1, x: -10, duration: 0.5 }, i)
+                        tl.to(titleContainer, { scale: 1.1, x: -10, duration: 0.5 }, i)
+                            .to(titleActive, { autoAlpha: 1, duration: 0.5 }, '<')
+                            .to(titleInactive, { autoAlpha: 0, duration: 0.5 }, '<')
                             .to(slides[i], { autoAlpha: 1, y: 0, duration: 0.5 }, '<')
-                            .to(
-                                titlePrev,
-                                { clearProps: 'color', scale: 1, x: 0, duration: 0.5 },
-                                '<',
-                            )
-                            .to(slides[i - 1], { autoAlpha: 0, y: -40, duration: 0.5 }, '<')
+                            .to(prevTitleContainer, { scale: 1, x: 0, duration: 0.5 }, '<')
+                            .to(prevTitleActive, { autoAlpha: 0, duration: 0.5 }, '<')
+                            .to(prevTitleInactive, { autoAlpha: 1, duration: 0.5 }, '<')
+                            .to(slides[i - 1], { autoAlpha: 0, y: '-=40', duration: 0.5 }, '<')
                     } else {
-                        gsap.set(title, { color: activeColor, scale: 1.1, x: -10 })
+                        gsap.set(titleContainer, { scale: 1.1, x: -10 })
+                        gsap.set(titleActive, { autoAlpha: 1 })
+                        gsap.set(titleInactive, { autoAlpha: 0 })
                         gsap.set(slides[i], { autoAlpha: 1, y: 0 })
                         gsap.set(slides.slice(1), { autoAlpha: 0, y: 40 })
                     }
+
+                    tl.to(
+                        slides[i],
+                        {
+                            y: () => {
+                                const slideEl = slides[i]
+                                const contentHeight = slideEl.offsetHeight || slideEl.scrollHeight
+                                const offsetTop = slideEl.offsetTop
+                                const viewportHeight = window.innerHeight
+                                const maxDistance = contentHeight + offsetTop - viewportHeight + 100
+                                return maxDistance > 0 ? -maxDistance : 0
+                            },
+                            ease: 'none',
+                            duration: 0.5,
+                        },
+                        i + 0.5,
+                    )
 
                     item.addEventListener('click', () => {
                         const st = tl.scrollTrigger
@@ -218,7 +238,7 @@ export default function SolucionesClient() {
                         Historias que inspiran
                     </h1>
                 </div>
-                <p className="hero-desc text-lg md:text-xl text-slate-600 dark:text-zinc-400 max-w-2xl leading-relaxed inline-block">
+                <p className="hero-desc text-xl md:text-xl text-slate-600 dark:text-zinc-400 max-w-2xl leading-relaxed inline-block">
                     Más que software, construimos relaciones de éxito. Explora los proyectos donde
                     hemos transformado grandes visiones en realidades digitales escalables y
                     rentables.
@@ -237,8 +257,13 @@ export default function SolucionesClient() {
                                     key={`nav-${hist.id}`}
                                     className="nav-item relative flex flex-col justify-center cursor-pointer items-end transition-transform hover:scale-105 active:scale-95 duration-200"
                                 >
-                                    <div className="nav-title transition-all origin-right text-slate-400 dark:text-zinc-600">
-                                        <h4 className="font-extrabold font-nunito uppercase tracking-[0.2em] text-xs md:text-sm">
+                                    <div className="nav-title transition-all origin-right relative">
+                                        {/* Capa Inactiva: Gris Elegante */}
+                                        <h4 className="title-inactive font-extrabold font-nunito uppercase tracking-[0.2em] text-xs md:text-sm text-slate-400 dark:text-zinc-600">
+                                            {hist.clientName}
+                                        </h4>
+                                        {/* Capa Activa: Degradado Corporativo */}
+                                        <h4 className="title-active absolute top-0 right-0 font-extrabold font-nunito uppercase tracking-[0.2em] text-xs md:text-sm bg-gradient-to-r from-[#0ACE9E] to-[#079ACD] bg-clip-text text-transparent opacity-0 whitespace-nowrap">
                                             {hist.clientName}
                                         </h4>
                                     </div>
@@ -257,7 +282,7 @@ export default function SolucionesClient() {
                                 key={hist.id}
                                 className="historia-slide slide absolute w-full left-0 top-12 lg:top-[15%] invisible opacity-0"
                             >
-                                <div className="relative w-full flex flex-col items-center text-center z-10 px-4 xl:px-8">
+                                <div className="relative w-full flex flex-col items-center text-center z-10 w-full mb-0 md:mb-10">
                                     <img
                                         src="/logos/logo.png"
                                         alt={`Logo de ${hist.clientName}`}
@@ -265,19 +290,37 @@ export default function SolucionesClient() {
                                     />
 
                                     {/* SUBTITULO (Estilo de Impacto Solicitado) */}
-                                    <p className="hero-title-line uppercase font-extrabold font-nunito text-base md:text-xl tracking-[0.5em] bg-gradient-to-r from-[#0ACE9E] to-[#079ACD] bg-clip-text text-transparent">
+                                    <p className="hero-title-line uppercase font-extrabold font-nunito text-base md:text-xl tracking-[0.5em] bg-gradient-to-r from-[#0ACE9E] to-[#079ACD] bg-clip-text text-transparent w-full">
                                         {hist.tagline}
                                     </p>
 
                                     {/* TITULO */}
-                                    <h2 className="hero-title-line text-3xl md:text-5xl lg:text-6xl font-extrabold font-nunito tracking-tight text-slate-800 dark:text-zinc-100 leading-tight mt-3 mb-6 max-w-4xl">
+                                    <h2 className="hero-title-line text-3xl md:text-5xl lg:text-6xl font-extrabold font-nunito tracking-tight text-slate-800 dark:text-zinc-100 leading-tight mt-3 mb-6 w-full">
                                         {hist.title}
                                     </h2>
 
-                                    {/* TEXTO DESCRIPTIVO */}
-                                    <p className="text-base md:text-lg lg:text-xl text-slate-600 dark:text-zinc-400 font-medium leading-relaxed max-w-3xl">
-                                        {hist.desc}
-                                    </p>
+                                    {/* TEXTO DESCRIPTIVO CON PARRAFOS FORMATO MASIVO TOTAL JUSTIFICADO */}
+                                    <div className="text-base md:text-lg lg:text-xl text-slate-600 dark:text-zinc-400 font-medium leading-relaxed w-full text-justify flex flex-col gap-6">
+                                        {hist.desc.split('\n\n').map((paragraph, pIdx) => (
+                                            <p key={pIdx}>
+                                                {paragraph.startsWith('**') &&
+                                                paragraph.endsWith('**') ? (
+                                                    <strong className="block text-slate-800 dark:text-zinc-100 font-bold mb-2 text-lg lg:text-xl font-nunito tracking-tight">
+                                                        {paragraph.replace(/\*\*/g, '')}
+                                                    </strong>
+                                                ) : (
+                                                    paragraph.split('\n').map((line, lIdx) => (
+                                                        <React.Fragment key={lIdx}>
+                                                            {line}
+                                                            {lIdx <
+                                                                paragraph.split('\n').length -
+                                                                    1 && <br />}
+                                                        </React.Fragment>
+                                                    ))
+                                                )}
+                                            </p>
+                                        ))}
+                                    </div>
                                 </div>
                             </div>
                         ))}

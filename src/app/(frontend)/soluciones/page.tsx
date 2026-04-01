@@ -1,5 +1,4 @@
 import React from 'react'
-import SolucionesClient from './SolucionesClient'
 import DemoCTA from '@/components/home/DemoCTA'
 import AmbientBackground from '@/components/home/AmbientBackground'
 
@@ -13,9 +12,14 @@ export default function SolucionesPage() {
         <main className="relative bg-transparent min-h-screen">
             <AmbientBackground />
             
-            <SolucionesClient />
+            <section className="py-32 border-b border-zinc-800 text-center px-6 min-h-[50vh] flex flex-col items-center justify-center">
+                <h1 className="text-5xl md:text-6xl font-bold text-zinc-100 mb-4 font-nunito tracking-tight">Soluciones</h1>
+                <p className="text-lg text-zinc-400 max-w-xl mx-auto font-medium">
+                    Próximamente nuestras arquitecturas...
+                </p>
+            </section>
             
-            <div className="relative z-10 pt-16">
+            <div className="relative z-10">
                 <DemoCTA />
             </div>
         </main>
