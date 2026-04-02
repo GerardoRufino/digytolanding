@@ -48,6 +48,7 @@ export default function NosotrosPage() {
                     </div>
                 </div>
             </section>
+
             <AnimatedTeamSection />
 
             {/* Socios y Certificaciones */}
