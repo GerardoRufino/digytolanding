@@ -179,7 +179,7 @@ export default function PartnersSection() {
                 </div>
 
                 {/* Partners row */}
-                <div className="partners-row flex flex-wrap md:flex-nowrap items-center justify-center md:justify-between gap-y-20 md:gap-4">
+                <div className="partners-row flex flex-wrap md:flex-nowrap items-center justify-center md:justify-between gap-y-16 md:gap-4">
                     {PARTNERS.map((partner, i) => (
                         <div key={partner.id} className="contents">
                             {/* Divider entre logos */}
@@ -195,7 +195,9 @@ export default function PartnersSection() {
 
                             {/* Outer wrapper — ScrollTrigger entrance aquí */}
                             <div
-                                className={`partner-outer flex justify-center md:flex-1 ${i === 2 ? 'w-full md:w-auto' : 'w-1/2 md:w-auto'}`}
+                                className={`partner-outer flex justify-center md:flex-1 ${
+                                    i === 2 ? 'w-full md:w-auto pt-6 md:pt-0' : 'w-1/2 md:w-auto'
+                                }`}
                             >
                                 {/* Float target — HIJO separado del wrapper */}
                                 <div

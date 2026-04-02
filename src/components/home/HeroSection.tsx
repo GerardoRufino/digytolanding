@@ -6,7 +6,7 @@ import Link from 'next/link'
 
 const STATS = [
     { end: 10, suffix: '+', label: 'Años' },
-    { end: 200, suffix: '+', label: 'Proyectos' },
+    { end: 100, suffix: '+', label: 'Proyectos' },
     { end: 19, suffix: '', label: 'Países' },
 ]
 
@@ -75,6 +75,65 @@ export default function HeroSection() {
                     },
                     0.2,
                 )
+
+            const scrambleElements = [
+                {
+                    el: containerRef.current?.querySelector('.scramble-text-1') as HTMLElement,
+                    words: [
+                        'Transformando',
+                        'Evolucionando',
+                        'Impulsando',
+                        'Optimizando',
+                        'Escalando',
+                    ],
+                },
+                {
+                    el: containerRef.current?.querySelector('.scramble-text-2') as HTMLElement,
+                    words: ['negocios', 'procesos', 'el futuro', 'resultados', 'sistemas'],
+                },
+            ]
+            let curIndex = 0
+            const charSet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'
+
+            gsap.delayedCall(3.5, () => {
+                setInterval(() => {
+                    curIndex = (curIndex + 1) % scrambleElements[0].words.length
+
+                    scrambleElements.forEach((item, idx) => {
+                        if (!item.el) return
+                        const newText = item.words[curIndex]
+                        const oldText = item.el.innerText
+                        const maxLength = Math.max(oldText.length, newText.length)
+
+                        const obj = { p: 0 }
+                        gsap.to(obj, {
+                            p: 1,
+                            duration: 2.2,
+                            delay: idx * 2.3,
+                            ease: 'power2.inOut',
+                            onUpdate: () => {
+                                let str = ''
+                                // Hacemos que el "parpadeo" de las letras aleatorias sea sustancialmente más lento
+                                const slowTick = Math.floor(Date.now() / 160)
+
+                                for (let i = 0; i < maxLength; i++) {
+                                    const resolveRatio = (i / maxLength) * 0.7 + 0.3
+                                    if (obj.p >= resolveRatio) {
+                                        str += newText[i] || ''
+                                    } else if (obj.p < 0.1) {
+                                        str += oldText[i] || ''
+                                    } else {
+                                        // Genera un caracter falso ("scramble") pero con un ritmo de actualización más lento para que no tiemble tan agresivamente
+                                        str += charSet[(slowTick * (i * 3 + 7)) % charSet.length]
+                                    }
+                                }
+                                item.el.innerText = str
+                            },
+                        })
+                    })
+                }, 6500)
+            })
+
             STATS.forEach((stat, i) => {
                 const el = containerRef.current?.querySelector<HTMLElement>(`.sv-${i}`)
                 if (!el) return
@@ -165,14 +224,14 @@ export default function HeroSection() {
                     <div className="flex flex-col items-start max-w-xl lg:max-w-2xl">
                         {/* Título */}
                         <h1 className="font-nunito font-black leading-[0.92] tracking-tight mb-8">
-                            <div className="overflow-hidden pb-1">
-                                <div className="title-line text-5xl md:text-6xl xl:text-[6.5rem] tracking-tighter text-slate-800 dark:text-zinc-100">
+                            <div className="overflow-hidden pb-1 max-w-[100vw]">
+                                <div className="scramble-text-1 title-line text-5xl md:text-6xl xl:text-[6.5rem] tracking-tighter text-slate-800 dark:text-zinc-100 whitespace-nowrap">
                                     Transformando
                                 </div>
                             </div>
-                            <div className="overflow-hidden pb-2">
+                            <div className="overflow-hidden pb-2 max-w-[100vw]">
                                 <div
-                                    className="title-line text-5xl md:text-6xl xl:text-[6.5rem] tracking-tighter bg-clip-text text-transparent"
+                                    className="scramble-text-2 title-line text-5xl md:text-6xl xl:text-[6.5rem] tracking-tighter bg-clip-text text-transparent whitespace-nowrap"
                                     style={{
                                         backgroundImage:
                                             'linear-gradient(135deg, #0ACE3C 10%, #079ACD 100%)',
@@ -210,7 +269,7 @@ export default function HeroSection() {
 
                 {/* ══ CENTRO: Imagen */}
                 {/* Posicionado de forma absoluta para centrarse y ubicarse abajo en lg */}
-                <div className="lg:absolute lg:inset-0 lg:flex lg:items-end lg:justify-center z-10 my-16 lg:my-0 pointer-events-none">
+                <div className="lg:absolute lg:inset-0 lg:flex lg:items-end lg:justify-center z-10 my-16 lg:my-0 lg:-translate-x-12 xl:-translate-x-20 pointer-events-none">
                     <div className="pointer-events-auto relative flex items-end justify-center w-full max-w-sm md:max-w-md lg:max-w-xl mx-auto group z-50">
                         <div
                             ref={imageWrapperRef}
@@ -228,7 +287,7 @@ export default function HeroSection() {
                             {/* Imagen base */}
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
-                                src="/logos/logo.png"
+                                src="/logos/logoDigyto.png"
                                 alt="Digyto"
                                 className="absolute inset-0 m-auto w-[80%] h-[80%] object-contain select-none"
                                 draggable={false}

@@ -28,8 +28,8 @@ const SOLUCIONES = [
         action: 'Ver planes',
         href: '/soluciones/telefonia',
         color: '#0ACE3C',
-        img: '/soluciones/img-telefonia.png',
-        logo: '/soluciones/img-telefonia.png', // Temporary until specific logos are available
+        img: '/logos/digytoblue.webp',
+        logo: '/logos/digytoblue.webp', // Temporary until specific logos are available
     },
     {
         id: '02',
@@ -79,21 +79,21 @@ const SOLUCIONES = [
         action: 'Ver planes',
         href: '/soluciones/digybot',
         color: '#079ACD',
-        img: '/soluciones/img-digybot.png',
-        logo: '/soluciones/img-digybot.png',
+        img: '/logos/logodigyto2.png',
+        logo: '/logos/LogoDigybot.png',
     },
     {
         id: '03',
-        title: 'Contact Center Cloud',
+        title: 'Digyto 3C',
         desc: 'Acceso simple y completo de la Información de tu negocio desde cualquier lugar. Ahora es posible tener organizada tu fuerza de ventas y atención al clientes de forma ágil y sencilla.',
         detailSubtitle: 'Organiza tu fuerza de ventas y atención al cliente',
         shortDesc: 'Organiza tu fuerza de ventas y atención al cliente.',
         fullDescription: ``, // Espacio para futura info
         action: 'Ver planes',
-        href: '/soluciones/contact-center',
+        href: '/soluciones/digyto-3c',
         color: '#0ACE9E',
-        img: '/soluciones/AdminCallCenter.png',
-        logo: '/soluciones/AdminCallCenter.png',
+        img: '/logos/digytoblue.webp',
+        logo: '/logos/digytoblue.webp',
     },
     {
         id: '04',
@@ -105,8 +105,8 @@ const SOLUCIONES = [
         action: 'Ver planes',
         href: '/soluciones/crm',
         color: '#10B981',
-        img: '/soluciones/img-crmdigyto.png',
-        logo: '/soluciones/img-crmdigyto.png',
+        img: '/logos/digytoblue.webp',
+        logo: '/logos/digytoblue.webp',
     },
     {
         id: '05',
@@ -118,8 +118,8 @@ const SOLUCIONES = [
         action: 'Ver planes',
         href: '/soluciones/mineria-de-datos',
         color: '#3B82F6',
-        img: '/soluciones/img-mineria.png',
-        logo: '/soluciones/img-mineria.png',
+        img: '/logos/digytoblue.webp',
+        logo: '/logos/digytoblue.webp',
     },
 ]
 
