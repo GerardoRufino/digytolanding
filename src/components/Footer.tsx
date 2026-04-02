@@ -139,7 +139,7 @@ export default function Footer() {
                     scrollTrigger: {
                         trigger: footerRef.current,
                         start: 'top 90%',
-                        toggleActions: 'play none none reset',
+                        toggleActions: 'play none none none',
                     },
                 },
             )
@@ -157,7 +157,7 @@ export default function Footer() {
                     scrollTrigger: {
                         trigger: footerRef.current,
                         start: 'top 85%',
-                        toggleActions: 'play none none reset',
+                        toggleActions: 'play none none none',
                     },
                     delay: 0.3,
                 },
@@ -190,7 +190,7 @@ export default function Footer() {
                     scrollTrigger: {
                         trigger: footerRef.current,
                         start: 'top 80%',
-                        toggleActions: 'play none none reset',
+                        toggleActions: 'play none none none',
                     },
                     delay: 0.6,
                 },
@@ -209,7 +209,7 @@ export default function Footer() {
                     scrollTrigger: {
                         trigger: footerRef.current,
                         start: 'top 80%',
-                        toggleActions: 'play none none reset',
+                        toggleActions: 'play none none none',
                     },
                     delay: 0.45,
                 },
@@ -228,7 +228,7 @@ export default function Footer() {
                     scrollTrigger: {
                         trigger: footerRef.current,
                         start: 'top 95%',
-                        toggleActions: 'play none none reset',
+                        toggleActions: 'play none none none',
                     },
                     delay: 0.6,
                 },

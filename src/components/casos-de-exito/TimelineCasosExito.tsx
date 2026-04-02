@@ -11,6 +11,7 @@ const HISTORIAS = [
     {
         id: 'historia-telefonia',
         clientName: 'BEPENSA',
+        logo: '/img/nosotros/clientes/bepensa.png',
         logoInitial: 'G',
         title: 'El motor tecnológico detrás de $1.5 billones de dólares.',
         tagline: 'SECTOR FINANCIERO',
@@ -43,10 +44,25 @@ const HISTORIAS = [
     {
         id: 'historia-digybot',
         clientName: 'ADAMANTINE',
+        logo: '/img/nosotros/clientes/adamantine.png',
         logoInitial: 'F',
         title: 'Resolución al Instante',
         tagline: 'Atención 24/7 automatizada',
-        desc: 'Transforma la experiencia de tus clientes. Nuestro Chatbot impulsado por inteligencia artificial conversa como un experto y permite realizar transacciones y consultas al instante.',
+        desc: `**El Desafío de Atención Continua**
+
+        Transforma la experiencia de tus clientes. Nuestro Chatbot impulsado por inteligencia artificial conversa como un experto y permite realizar transacciones y consultas al instante independientemente del horario o complejidad.
+
+        Desarrollo de Solución Automatizada
+
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+        Procesamiento y Comprensión del Lenguaje
+
+        At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident.
+
+        Resultados en la Conversión y Soporte
+
+        Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed consequuntur.`,
         features: [
             { title: 'IA Conversacional', desc: 'Entiende contexto, intenciones y emociones.' },
             {
@@ -64,10 +80,25 @@ const HISTORIAS = [
     {
         id: 'historia-cloud',
         clientName: 'PRECCS',
+        logo: '/img/nosotros/clientes/preccs.png',
         logoInitial: 'S',
         title: 'Central Telefónica Escalable',
         tagline: 'Gestión total de tu equipo',
-        desc: 'Organiza tu fuerza de ventas y tu equipo de atención al cliente de forma ágil. Accede a las métricas e información completa de tu negocio desde cualquier lugar del mundo.',
+        desc: `**El Reto de la Comunicación Unificada**
+
+        Organiza tu fuerza de ventas y tu equipo de atención al cliente de forma ágil. Accede a las métricas e información completa de tu negocio desde cualquier lugar del mundo y con total transparencia en la gestión.
+
+        Arquitectura de Escalabilidad
+
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent commodo cursus magna, vel scelerisque nisl consectetur et. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor.
+
+        Despliegue y Monitoreo
+
+        Donec ullamcorper nulla non metus auctor fringilla. Nulla vitae elit libero, a pharetra augue. Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec elit.
+
+        El Impacto
+
+        Cras mattis consectetur purus sit amet fermentum. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Vivamus sagittis lacus vel augue laoreet rutrum faucibus auctor.`,
         features: [
             {
                 title: 'Monitoreo en vivo',
@@ -84,10 +115,25 @@ const HISTORIAS = [
     {
         id: 'historia-crm',
         clientName: 'ZERO ACNE MEDICS',
+        logo: '/img/nosotros/clientes/zero.png',
         logoInitial: 'A',
         title: 'Ventas y Embudo Optimizados',
         tagline: 'El cliente en el centro',
-        desc: 'Potencia tus ventas manteniendo la información de cada prospecto y cliente al alcance de un clic. Automatiza el seguimiento y no pierdas ninguna oportunidad de cierre.',
+        desc: `**El Desafío de Retención de Clientes**
+
+        Potencia tus ventas manteniendo la información de cada prospecto y cliente al alcance de un clic. Automatiza el seguimiento y no pierdas ninguna oportunidad de cierre en todo el proceso comercial.
+
+        Ecosistema y Automatización
+
+        Maecenas sed diam eget risus varius blandit sit amet non magna. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Morbi leo risus, porta ac consectetur ac, vestibulum at eros.
+
+        Métricas y Conversión
+
+        Donec id elit non mi porta gravida at eget metus. Sed posuere consectetur est at lobortis. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor.
+
+        Impacto Inmediato
+
+        Maecenas faucibus mollis interdum. Aenean lacinia bibendum nulla sed consectetur. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus.`,
         features: [
             {
                 title: 'Embudos de Venta',
@@ -132,7 +178,7 @@ export default function TimelineCasosExito() {
                     scrollTrigger: {
                         trigger: '.pin-section',
                         start: 'top top',
-                        end: '+=' + listItems.length * 200 + '%', // Aumentado a 200% por slide para dar amplio espacio al teleprompter de lectura
+                        end: '+=' + listItems.length * 150 + '%', // Ajustado a 150% por slide (equilibrado)
                         pin: true,
                         scrub: 1,
                     },
@@ -205,7 +251,9 @@ export default function TimelineCasosExito() {
                         }
                     })
                 })
-                tl.to({}, { duration: 1 })
+
+                // Reducimos el tiempo de "pausa" al final de la línea de tiempo para evitar el espacio vacío
+                tl.to({}, { duration: 0.15 })
 
                 if (fill) {
                     tl.to(
@@ -284,7 +332,7 @@ export default function TimelineCasosExito() {
                             >
                                 <div className="relative w-full flex flex-col items-center text-center z-10 w-full mb-0 md:mb-10">
                                     <img
-                                        src="/logos/logo.png"
+                                        src={hist.logo}
                                         alt={`Logo de ${hist.clientName}`}
                                         className="h-16 md:h-20 lg:h-24 w-auto object-contain mb-8 lg:mb-12 drop-shadow-sm transition-all"
                                     />
@@ -303,15 +351,15 @@ export default function TimelineCasosExito() {
                                     <div className="text-base md:text-lg lg:text-xl text-slate-600 dark:text-zinc-400 font-medium leading-relaxed w-full text-justify flex flex-col gap-6">
                                         {hist.desc.split('\n\n').map((paragraph, pIdx) => (
                                             <p key={pIdx}>
-                                                {paragraph.startsWith('**') &&
-                                                paragraph.endsWith('**') ? (
+                                                {paragraph.trim().startsWith('**') &&
+                                                paragraph.trim().endsWith('**') ? (
                                                     <strong className="block text-slate-800 dark:text-zinc-100 font-bold mb-2 text-lg lg:text-xl font-nunito tracking-tight">
-                                                        {paragraph.replace(/\*\*/g, '')}
+                                                        {paragraph.replace(/\*\*/g, '').trim()}
                                                     </strong>
                                                 ) : (
                                                     paragraph.split('\n').map((line, lIdx) => (
                                                         <React.Fragment key={lIdx}>
-                                                            {line}
+                                                            {line.trim()}
                                                             {lIdx <
                                                                 paragraph.split('\n').length -
                                                                     1 && <br />}
