@@ -17,35 +17,7 @@ const PILARES = [
         accent: '#0ACE3C',
         accentSoft: 'rgba(10,206,60,0.10)',
         accentBorder: 'rgba(10,206,60,0.25)',
-        icon: (
-            <svg
-                viewBox="0 0 64 64"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className="w-24 h-24"
-            >
-                <path
-                    d="M32 6L6 18v26l26 14 26-14V18L32 6z"
-                    stroke="url(#hgt)"
-                    strokeWidth="2"
-                    strokeLinejoin="round"
-                />
-                <path d="M32 6v38M6 18l26 14 26-14" stroke="url(#hgt)" strokeWidth="2" />
-                <defs>
-                    <linearGradient
-                        id="hgt"
-                        x1="6"
-                        y1="6"
-                        x2="58"
-                        y2="58"
-                        gradientUnits="userSpaceOnUse"
-                    >
-                        <stop stopColor="#0ACE3C" />
-                        <stop offset="1" stopColor="#079ACD" />
-                    </linearGradient>
-                </defs>
-            </svg>
-        ),
+        image: '/pilares/botia.png',
     },
     {
         id: 'innovacion',
@@ -57,63 +29,7 @@ const PILARES = [
         accent: '#079ACD',
         accentSoft: 'rgba(7,154,205,0.10)',
         accentBorder: 'rgba(7,154,205,0.25)',
-        icon: (
-            <svg
-                viewBox="0 0 64 64"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className="w-24 h-24"
-            >
-                <circle cx="32" cy="26" r="16" stroke="url(#hgi)" strokeWidth="2" />
-                <path
-                    d="M25 42v8a2 2 0 002 2h10a2 2 0 002-2v-8"
-                    stroke="url(#hgi)"
-                    strokeWidth="2"
-                    strokeLinejoin="round"
-                />
-                <line x1="27" y1="47" x2="37" y2="47" stroke="url(#hgi)" strokeWidth="2" />
-                <line
-                    x1="32"
-                    y1="6"
-                    x2="32"
-                    y2="2"
-                    stroke="url(#hgi)"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                />
-                <line
-                    x1="15"
-                    y1="12"
-                    x2="12"
-                    y2="9"
-                    stroke="url(#hgi)"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                />
-                <line
-                    x1="49"
-                    y1="12"
-                    x2="52"
-                    y2="9"
-                    stroke="url(#hgi)"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                />
-                <defs>
-                    <linearGradient
-                        id="hgi"
-                        x1="6"
-                        y1="6"
-                        x2="58"
-                        y2="58"
-                        gradientUnits="userSpaceOnUse"
-                    >
-                        <stop stopColor="#0ACE3C" />
-                        <stop offset="1" stopColor="#079ACD" />
-                    </linearGradient>
-                </defs>
-            </svg>
-        ),
+        image: '/pilares/persona2.png',
     },
     {
         id: 'conocimiento',
@@ -125,46 +41,7 @@ const PILARES = [
         accent: '#0ACE9E',
         accentSoft: 'rgba(10,206,158,0.10)',
         accentBorder: 'rgba(10,206,158,0.25)',
-        icon: (
-            <svg
-                viewBox="0 0 64 64"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className="w-24 h-24"
-            >
-                <path
-                    d="M8 14h48v36a2 2 0 01-2 2H10a2 2 0 01-2-2V14z"
-                    stroke="url(#hgc)"
-                    strokeWidth="2"
-                />
-                <path
-                    d="M8 14l24-8 24 8"
-                    stroke="url(#hgc)"
-                    strokeWidth="2"
-                    strokeLinejoin="round"
-                />
-                <path
-                    d="M24 32h16M24 40h10"
-                    stroke="url(#hgc)"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                />
-                <circle cx="32" cy="26" r="5" stroke="url(#hgc)" strokeWidth="2" />
-                <defs>
-                    <linearGradient
-                        id="hgc"
-                        x1="6"
-                        y1="6"
-                        x2="58"
-                        y2="58"
-                        gradientUnits="userSpaceOnUse"
-                    >
-                        <stop stopColor="#0ACE3C" />
-                        <stop offset="1" stopColor="#079ACD" />
-                    </linearGradient>
-                </defs>
-            </svg>
-        ),
+        image: '/pilares/persona3.png',
     },
 ]
 
@@ -391,51 +268,36 @@ export default function PilaresSection() {
                             </div>
 
                             {/* ── RIGHT: Visual */}
-                            <div className="hidden lg:flex w-1/2 h-full items-center justify-center relative">
-                                {/* Rings */}
+                            <div
+                                className={`hidden lg:flex w-1/2 h-full items-end relative ${
+                                    idx === 0
+                                        ? 'justify-end translate-x-0 pr-0'
+                                        : 'justify-start -translate-x-12 xl:-translate-x-20'
+                                }`}
+                            >
                                 <div
-                                    className="ring-cw absolute rounded-full border border-dashed"
-                                    style={{
-                                        width: 380,
-                                        height: 380,
-                                        borderColor: `${pilar.accent}20`,
-                                    }}
-                                />
-                                <div
-                                    className="ring-ccw absolute rounded-full border border-dotted"
-                                    style={{
-                                        width: 280,
-                                        height: 280,
-                                        borderColor: `${pilar.accent}30`,
-                                    }}
-                                />
-                                <div
-                                    className="ring-cw absolute rounded-full border"
-                                    style={{
-                                        width: 180,
-                                        height: 180,
-                                        borderColor: `${pilar.accent}15`,
-                                    }}
-                                />
-
-                                {/* Icon orb */}
-                                <div
-                                    className="panel-icon relative flex items-center justify-center rounded-full will-change-transform"
-                                    style={{
-                                        width: 180,
-                                        height: 180,
-                                        background: pilar.accentSoft,
-                                        border: `1px solid ${pilar.accentBorder}`,
-                                        boxShadow: `0 0 80px ${pilar.accentSoft}`,
-                                    }}
+                                    className={`panel-icon origin-bottom relative flex items-end max-w-none h-[95vh] will-change-transform ${
+                                        idx === 0
+                                            ? 'justify-end w-[100%] xl:translate-x-8'
+                                            : 'justify-start w-[120%]'
+                                    }`}
                                 >
+                                    {/* Ambient glow effect for the image */}
                                     <div
-                                        className="absolute inset-4 rounded-full blur-2xl opacity-40"
+                                        className="absolute inset-10 rounded-full blur-3xl opacity-30"
                                         style={{
                                             background: `linear-gradient(135deg, ${pilar.accent}, #079ACD)`,
                                         }}
                                     />
-                                    <div className="relative z-10">{pilar.icon}</div>
+
+                                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                                    <img
+                                        src={pilar.image}
+                                        alt={pilar.headline}
+                                        className={`relative z-10 w-full h-full object-contain filter drop-shadow-2xl ${
+                                            idx === 0 ? 'object-right-bottom' : 'object-left-bottom'
+                                        }`}
+                                    />
                                 </div>
                             </div>
 

@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import Link from 'next/link'
 
@@ -10,12 +10,63 @@ const STATS = [
     { end: 19, suffix: '', label: 'Países' },
 ]
 
+const HERO_SLIDES = [
+    {
+        image: '/logos/logoDigyto.png',
+        desc: (
+            <>
+                Amantes de la tecnología desde hace más de{' '}
+                <strong className="text-slate-800 dark:text-zinc-200">10 años</strong>, nuestra
+                misión es revolucionar la forma en que las empresas interactúan con sus clientes
+                mediante tecnologías disruptivas e innovadoras.
+            </>
+        ),
+    },
+    {
+        image: '/pilares/persona5.png',
+        desc: (
+            <>
+                Impulsamos estrategias de negocio a través de soluciones tecnológicas modernas y a
+                la medida de tu industria, generando resultados tangibles y comprobables.
+            </>
+        ),
+    },
+    {
+        image: '/pilares/persona1.png',
+        desc: (
+            <>
+                Más de 100 proyectos exitosos nos respaldan. Llevamos a nuestros clientes al
+                siguiente nivel de madurez digital con herramientas de clase mundial y asesoría
+                experta.
+            </>
+        ),
+    },
+    {
+        image: '/pilares/persona2.png',
+        desc: (
+            <>
+                Presencia en 19 países, entregando valor constante, escalabilidad y seguridad en
+                cada implementación para transformar el futuro de tu empresa y el de tus clientes.
+            </>
+        ),
+    },
+]
+
 export default function HeroSection() {
     const containerRef = useRef<HTMLDivElement>(null)
     const textRef = useRef<HTMLDivElement>(null)
     const imageWrapperRef = useRef<HTMLDivElement>(null)
     const btn1Ref = useRef<HTMLAnchorElement>(null)
     const btn2Ref = useRef<HTMLAnchorElement>(null)
+
+    const [imgIndex, setImgIndex] = useState(0)
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setImgIndex((prev) => (prev + 1) % HERO_SLIDES.length)
+        }, 4000)
+        return () => clearInterval(interval)
+    }, [])
 
     useEffect(() => {
         const ctx = gsap.context(() => {
@@ -186,7 +237,7 @@ export default function HeroSection() {
     return (
         <section
             ref={containerRef}
-            className="relative min-h-screen flex items-center pt-24 pb-12 px-6 lg:px-16 bg-transparent"
+            className="relative min-h-[100dvh] flex flex-col justify-center pt-28 pb-48 sm:pb-52 lg:pb-48 px-4 sm:px-6 lg:px-16 bg-transparent overflow-hidden"
         >
             {/* Grid sutil */}
             <svg
@@ -207,31 +258,36 @@ export default function HeroSection() {
             </svg>
 
             {/* Layout 3 partes: Superior-Izquierda, Centro, Inferior-Derecha */}
-            <div className="relative z-10 w-full max-w-screen-2xl mx-auto flex flex-col lg:flex-col justify-between min-h-[85vh] py-12 lg:pt-16 lg:pb-8">
-                {/* Logo posicionado a la altura del título */}
-                <div className="hero-logo absolute top-12 lg:top-16 right-0 z-50 pointer-events-none hidden md:block">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                        src="/logos/digytovert.png"
-                        alt="Digyto Logo"
-                        className="h-20 md:h-28 lg:h-32 w-auto object-contain select-none opacity-90"
-                        draggable={false}
-                    />
+            <div className="relative z-10 w-full max-w-screen-2xl mx-auto flex flex-col lg:flex-col justify-between min-h-max lg:h-[65vh] gap-4 sm:gap-6 lg:gap-0 my-4 lg:mb-12">
+                {/* Próxima imagen flotante (Reemplazo del Logo) */}
+                <div className="hero-logo absolute top-4 lg:top-16 right-0 z-50 pointer-events-none hidden md:flex items-center justify-end w-32 h-32 lg:w-44 lg:h-44">
+                    {HERO_SLIDES.map((slide, i) => (
+                        <img
+                            key={`next-${slide.image}`}
+                            src={slide.image}
+                            alt=""
+                            className={`absolute max-w-full max-h-full object-contain filter grayscale transition-all duration-1000 ease-[cubic-bezier(0.4,0,0.2,1)] ${
+                                i === (imgIndex + 1) % HERO_SLIDES.length
+                                    ? 'opacity-80 scale-100 translate-y-0'
+                                    : 'opacity-0 scale-50 translate-y-12'
+                            }`}
+                        />
+                    ))}
                 </div>
 
                 {/* ══ SUPERIOR IZQUIERDA: Título y Stats */}
                 <div ref={textRef} className="w-full flex justify-start z-20">
-                    <div className="flex flex-col items-start max-w-xl lg:max-w-2xl">
+                    <div className="flex flex-col items-start max-w-full lg:max-w-2xl">
                         {/* Título */}
-                        <h1 className="font-nunito font-black leading-[0.92] tracking-tight mb-8">
+                        <h1 className="font-nunito font-black leading-[0.92] tracking-tight mb-6 lg:mb-8">
                             <div className="overflow-hidden pb-1 max-w-[100vw]">
-                                <div className="scramble-text-1 title-line text-5xl md:text-6xl xl:text-[6.5rem] tracking-tighter text-slate-800 dark:text-zinc-100 whitespace-nowrap">
+                                <div className="scramble-text-1 title-line text-4xl sm:text-5xl md:text-6xl xl:text-[5.5rem] tracking-tighter text-slate-800 dark:text-zinc-100 whitespace-nowrap">
                                     Transformando
                                 </div>
                             </div>
                             <div className="overflow-hidden pb-2 max-w-[100vw]">
                                 <div
-                                    className="scramble-text-2 title-line text-5xl md:text-6xl xl:text-[6.5rem] tracking-tighter bg-clip-text text-transparent whitespace-nowrap"
+                                    className="scramble-text-2 title-line text-4xl sm:text-5xl md:text-6xl xl:text-[5.5rem] tracking-tighter bg-clip-text text-transparent whitespace-nowrap"
                                     style={{
                                         backgroundImage:
                                             'linear-gradient(135deg, #0ACE3C 10%, #079ACD 100%)',
@@ -243,14 +299,14 @@ export default function HeroSection() {
                         </h1>
 
                         {/* Stats */}
-                        <div className="flex items-center gap-10">
+                        <div className="flex items-center gap-6 sm:gap-10">
                             {STATS.map((stat, i) => (
                                 <div
                                     key={stat.label}
                                     className="hero-stat flex flex-col items-start"
                                 >
                                     <p
-                                        className="text-3xl font-black font-nunito bg-clip-text text-transparent"
+                                        className="text-2xl sm:text-3xl font-black font-nunito bg-clip-text text-transparent"
                                         style={{
                                             backgroundImage:
                                                 'linear-gradient(135deg, #0ACE3C, #079ACD)',
@@ -258,7 +314,7 @@ export default function HeroSection() {
                                     >
                                         <span className={`sv-${i}`}>0</span>
                                     </p>
-                                    <p className="text-xs text-slate-500 dark:text-zinc-500 uppercase tracking-widest font-semibold mt-0.5">
+                                    <p className="text-[10px] sm:text-xs text-slate-500 dark:text-zinc-500 uppercase tracking-widest font-semibold mt-0.5">
                                         {stat.label}
                                     </p>
                                 </div>
@@ -268,12 +324,18 @@ export default function HeroSection() {
                 </div>
 
                 {/* ══ CENTRO: Imagen */}
-                {/* Posicionado de forma absoluta para centrarse y ubicarse abajo en lg */}
-                <div className="lg:absolute lg:inset-0 lg:flex lg:items-end lg:justify-center z-10 my-16 lg:my-0 lg:-translate-x-12 xl:-translate-x-20 pointer-events-none">
-                    <div className="pointer-events-auto relative flex items-end justify-center w-full max-w-sm md:max-w-md lg:max-w-xl mx-auto group z-50">
+                {/* Posicionado de forma absoluta para centrarse y ubicarse en el medio */}
+                <div className="lg:absolute lg:inset-0 lg:flex lg:items-center lg:justify-center z-10 lg:my-0 lg:-translate-x-4 xl:-translate-x-8 pointer-events-none">
+                    <div className="pointer-events-auto relative flex items-center justify-center w-full max-w-sm md:max-w-md lg:max-w-xl mx-auto group z-50">
                         <div
                             ref={imageWrapperRef}
-                            className="relative w-full h-[400px] lg:h-[600px] overflow-hidden rounded-3xl"
+                            className="relative flex items-center justify-center w-full h-[280px] sm:h-[350px] lg:h-[500px] overflow-hidden rounded-3xl"
+                            style={{
+                                maskImage:
+                                    'linear-gradient(to bottom, black 65%, transparent 100%)',
+                                WebkitMaskImage:
+                                    'linear-gradient(to bottom, black 65%, transparent 100%)',
+                            }}
                         >
                             {/* Glow ambiental */}
                             <div
@@ -284,44 +346,76 @@ export default function HeroSection() {
                                 }}
                             />
 
-                            {/* Imagen base */}
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
-                                src="/logos/logoDigyto.png"
-                                alt="Digyto"
-                                className="absolute inset-0 m-auto w-[80%] h-[80%] object-contain select-none"
-                                draggable={false}
-                            />
+                            {/* Carrusel de imágenes con transiciones dinámicas */}
+                            {HERO_SLIDES.map((slide, i) => {
+                                const isActive = i === imgIndex
+                                const isPrev =
+                                    i === (imgIndex - 1 + HERO_SLIDES.length) % HERO_SLIDES.length
+                                const isNext = i === (imgIndex + 1) % HERO_SLIDES.length
+
+                                let classes = 'opacity-0 scale-75 blur-md translate-y-24' // default out bounds
+                                if (isActive) {
+                                    classes =
+                                        'opacity-100 scale-100 blur-0 -translate-y-6 sm:-translate-y-8 lg:-translate-y-10'
+                                } else if (isPrev) {
+                                    classes =
+                                        'opacity-0 scale-110 blur-xl -translate-y-32 lg:-translate-y-40'
+                                } else if (isNext) {
+                                    classes = 'opacity-0 scale-75 blur-md translate-y-24'
+                                }
+
+                                return (
+                                    <img
+                                        key={slide.image}
+                                        src={slide.image}
+                                        alt="Digyto Showcase"
+                                        className={`absolute max-w-[85%] sm:max-w-[80%] max-h-[85%] sm:max-h-[80%] object-contain select-none transition-all duration-[1200ms] ease-[cubic-bezier(0.8,0,0.2,1)] ${classes}`}
+                                        draggable={false}
+                                        style={{
+                                            WebkitBoxReflect:
+                                                'below -8px linear-gradient(to bottom, transparent 60%, rgba(255,255,255,0.2) 100%)',
+                                        }}
+                                    />
+                                )
+                            })}
                         </div>
                     </div>
                 </div>
 
                 {/* ══ INFERIOR DERECHA: Descripción y Botones */}
-                <div className="w-full flex justify-end z-20">
-                    <div className="flex flex-col items-end max-w-md lg:max-w-lg text-right">
+                <div className="w-full flex justify-start lg:justify-end z-20 -mt-2 lg:mt-0">
+                    <div className="flex flex-col items-start lg:items-end max-w-full lg:max-w-lg text-left lg:text-right">
                         {/* Línea decorativa */}
                         <div
-                            className="deco-line h-[3px] w-28 mb-8 rounded-full origin-right"
+                            className="deco-line h-[3px] w-20 lg:w-28 mb-4 lg:mb-8 rounded-full origin-left lg:origin-right"
                             style={{ background: 'linear-gradient(to right, #0ACE3C, #079ACD)' }}
                         />
 
-                        {/* Descripción */}
-                        <p className="hero-desc text-lg md:text-xl text-slate-600 dark:text-zinc-400 mb-10 leading-relaxed inline-block">
-                            Amantes de la tecnología desde hace más de{' '}
-                            <strong className="text-slate-800 dark:text-zinc-200">10 años</strong>,
-                            nuestra misión es revolucionar la forma en que las empresas interactúan
-                            con sus clientes mediante tecnologías disruptivas e innovadoras.
-                        </p>
+                        {/* Descripción cambiante dinámica */}
+                        <div className="hero-desc relative w-full min-h-[140px] md:min-h-[100px] mb-8 lg:mb-10 text-left lg:text-right">
+                            {HERO_SLIDES.map((slide, i) => (
+                                <p
+                                    key={`desc-${i}`}
+                                    className={`text-sm sm:text-base lg:text-lg text-slate-600 dark:text-zinc-400 leading-relaxed inline-block absolute top-0 left-0 w-full transition-all duration-700 ease-[cubic-bezier(0.4,0,0.2,1)] ${
+                                        i === imgIndex
+                                            ? 'opacity-100 translate-y-0'
+                                            : 'opacity-0 translate-y-4 pointer-events-none'
+                                    }`}
+                                >
+                                    {slide.desc}
+                                </p>
+                            ))}
+                        </div>
 
                         {/* Botones magnéticos */}
-                        <div className="flex flex-wrap justify-end gap-4">
+                        <div className="flex flex-col sm:flex-row flex-wrap justify-start lg:justify-end gap-3 sm:gap-4 w-full">
                             <Link
                                 ref={btn1Ref}
                                 href="/soluciones"
-                                className="hero-btn inline-block px-9 py-4 rounded-2xl font-bold text-white text-sm will-change-transform"
+                                className="hero-btn w-full sm:w-auto inline-flex justify-center items-center px-6 lg:px-8 py-3.5 rounded-xl font-bold text-white text-sm will-change-transform"
                                 style={{
                                     background: 'linear-gradient(135deg, #0ACE3C 0%, #079ACD 100%)',
-                                    boxShadow: '0 14px 40px -8px rgba(10,206,60,0.45)',
+                                    boxShadow: '0 12px 35px -8px rgba(10,206,60,0.45)',
                                 }}
                                 onMouseEnter={() => magEnter(btn1Ref)}
                                 onMouseMove={(e) => magMove(e, btn1Ref)}
@@ -332,7 +426,7 @@ export default function HeroSection() {
                             <Link
                                 ref={btn2Ref}
                                 href="/nosotros"
-                                className="hero-btn inline-block px-9 py-4 rounded-2xl font-bold text-sm text-slate-800 dark:text-zinc-100 border-2 border-zinc-200 dark:border-zinc-700 will-change-transform hover:border-[#0ACE3C] transition-colors duration-300"
+                                className="hero-btn w-full sm:w-auto inline-flex justify-center items-center px-6 lg:px-8 py-3.5 rounded-xl font-bold text-sm text-slate-800 dark:text-zinc-100 border-2 border-zinc-200 dark:border-zinc-700 will-change-transform hover:border-[#0ACE3C] transition-colors duration-300"
                                 onMouseEnter={() => magEnter(btn2Ref)}
                                 onMouseMove={(e) => magMove(e, btn2Ref)}
                                 onMouseLeave={() => magLeave(btn2Ref)}
@@ -342,6 +436,72 @@ export default function HeroSection() {
                         </div>
                     </div>
                 </div>
+            </div>
+            {/* Logos de clientes giratorios */}
+            <div className="absolute bottom-4 sm:bottom-8 lg:bottom-12 left-0 w-full z-30 pointer-events-auto overflow-hidden pb-4">
+                <div className="w-full max-w-screen-2xl mx-auto px-2 sm:px-8 lg:px-12">
+                    <div className="grid grid-cols-4 md:grid-cols-8 gap-2 sm:gap-4 lg:gap-6 justify-items-center opacity-70 hover:opacity-100 transition-opacity duration-500">
+                        {/* PARES DE LOGOS PARA FLIP 3D */}
+                        {[
+                            ['adamantine.png', 'ameboutique.png'],
+                            ['atc.png', 'banco_azteca.png'],
+                            ['banreservas.png', 'bepensa.png'],
+                            ['dalton.png', 'elektra.png'],
+                            ['genesis.png', 'genesispii.png'],
+                            ['italika.png', 'mdy.png'],
+                            ['preccs.png', 'pueta_corttez.png'],
+                            ['tvazteca.png', 'zero.png'],
+                        ].map((par, i) => (
+                            <div
+                                key={i}
+                                className="h-16 w-20 md:h-20 md:w-32 lg:h-24 lg:w-40"
+                                style={{ perspective: '1200px' }}
+                            >
+                                <div
+                                    className="relative w-full h-full preserve-3d animate-[flipCube_14s_infinite_cubic-bezier(0.4,0,0.2,1)]"
+                                    style={{ animationDelay: `${i * 0.4}s` }}
+                                >
+                                    {/* Carta Frontal */}
+                                    <div className="absolute inset-0 backface-hidden flex items-center justify-center">
+                                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                                        <img
+                                            src={`/img/nosotros/clientes/${par[0]}`}
+                                            alt="Cliente"
+                                            className="max-h-[95%] max-w-[100%] object-contain filter grayscale hover:grayscale-0 transition-all duration-300"
+                                        />
+                                    </div>
+                                    {/* Carta Trasera */}
+                                    <div
+                                        className="absolute inset-0 backface-hidden flex items-center justify-center"
+                                        style={{ transform: 'rotateX(180deg)' }}
+                                    >
+                                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                                        <img
+                                            src={`/img/nosotros/clientes/${par[1]}`}
+                                            alt="Cliente"
+                                            className="max-h-[95%] max-w-[100%] object-contain filter grayscale hover:grayscale-0 transition-all duration-300"
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+
+                <style
+                    dangerouslySetInnerHTML={{
+                        __html: `
+                    .preserve-3d { transform-style: preserve-3d; }
+                    .backface-hidden { backface-visibility: hidden; }
+                    
+                    @keyframes flipCube {
+                        0%, 20% { transform: rotateX(0deg); }
+                        30%, 70% { transform: rotateX(180deg); }
+                        80%, 100% { transform: rotateX(360deg); }
+                    }
+                `,
+                    }}
+                />
             </div>
         </section>
     )
