@@ -8,6 +8,7 @@ import { useTheme } from 'next-themes'
 import Image from 'next/image'
 import Link from 'next/link'
 import { translations, type LanguageCode } from '@/lib/translations'
+import ReactCountryFlag from 'react-country-flag'
 
 const navLinksData = [
     { translationKey: 'home', href: '/' },
@@ -26,6 +27,7 @@ export function Header() {
     const pathname = usePathname()
     const [mounted, setMounted] = useState(false)
     const [isMenuOpen, setIsMenuOpen] = useState(false)
+    const [isScrolled, setIsScrolled] = useState(false)
     const [currentLang, setCurrentLang] = useState<LanguageCode>('es')
 
     // Obtenemos los textos según el idioma actual
@@ -54,18 +56,70 @@ export function Header() {
     const navItemsRef = useRef<(HTMLAnchorElement | null)[]>([])
     const rightPanelRef = useRef<HTMLDivElement>(null)
     const mobileMenuRef = useRef<HTMLDivElement>(null)
+    const mobileBackdropRef = useRef<HTMLDivElement>(null)
     const cursorBlobRef = useRef<HTMLDivElement>(null)
     const orbitalRef = useRef<HTMLDivElement>(null)
-
-    useEffect(() => {
-        setMounted(true)
-    }, [])
+    const indicatorRef = useRef<HTMLDivElement>(null)
 
     // Sincroniza activeNav cuando cambia la ruta (navegación client-side)
     useEffect(() => {
         setActiveNav(getActiveIndex(pathname))
     }, [pathname, getActiveIndex])
+    useEffect(() => {
+        setMounted(true)
+        const handleScroll = () => {
+            setIsScrolled(window.scrollY > 50)
+        }
+        window.addEventListener('scroll', handleScroll)
+        return () => window.removeEventListener('scroll', handleScroll)
+    }, [])
 
+    const updateIndicatorUrl = useCallback((index: number) => {
+        const el = navItemsRef.current[index]
+        const indicator = indicatorRef.current
+        if (!el || !indicator) return
+
+        const span = el.querySelector('span')
+        if (span) {
+            gsap.to(indicator, {
+                x: el.offsetLeft + span.offsetLeft,
+                width: span.offsetWidth,
+                duration: 0.4,
+                ease: 'power3.out',
+                opacity: 1,
+            })
+        } else {
+            gsap.to(indicator, {
+                x: el.offsetLeft,
+                width: el.offsetWidth,
+                duration: 0.4,
+                ease: 'power3.out',
+                opacity: 1,
+            })
+        }
+    }, [])
+
+    // Update indicator whenever active nav changes or scroll state changes
+    useEffect(() => {
+        if (!mounted) return
+
+        updateIndicatorUrl(activeNav)
+
+        // El nav container tiene una transición de 600-700ms al hacer scroll.
+        // Recalculamos la posición a la mitad y al final de esa transición.
+        const timer1 = setTimeout(() => updateIndicatorUrl(activeNav), 350)
+        const timer2 = setTimeout(() => updateIndicatorUrl(activeNav), 750)
+
+        // also update on resize
+        const handleResize = () => updateIndicatorUrl(activeNav)
+        window.addEventListener('resize', handleResize)
+
+        return () => {
+            window.removeEventListener('resize', handleResize)
+            clearTimeout(timer1)
+            clearTimeout(timer2)
+        }
+    }, [activeNav, mounted, isScrolled, updateIndicatorUrl])
     // Animaciones con GSAP al montar el componente
     useEffect(() => {
         if (!mounted) return
@@ -127,98 +181,78 @@ export function Header() {
 
     const handleNavHover = useCallback(
         (index: number, isEntering: boolean) => {
-            const el = navItemsRef.current[index]
-            if (!el) return
-
             if (isEntering) {
-                gsap.to(el, {
-                    scale: 1.15,
-                    duration: 0.4,
-                    ease: 'elastic.out(1, 0.5)',
-                })
-                gsap.to(el.querySelector('.nav-dot'), {
-                    scale: 1,
-                    opacity: 1,
-                    duration: 0.3,
-                })
+                updateIndicatorUrl(index)
             } else {
-                gsap.to(el, {
-                    scale: 1,
-                    duration: 0.4,
-                    ease: 'elastic.out(1, 0.5)',
-                })
-                if (activeNav !== index) {
-                    gsap.to(el.querySelector('.nav-dot'), {
-                        scale: 0,
-                        opacity: 0,
-                        duration: 0.3,
-                    })
-                }
+                updateIndicatorUrl(activeNav)
             }
         },
-        [activeNav],
+        [activeNav, updateIndicatorUrl],
     )
+
+    const handleNavMouseLeave = () => {
+        updateIndicatorUrl(activeNav)
+    }
 
     const handleNavClick = (index: number) => {
         setActiveNav(index)
-
-        // Animate all dots
-        navItemsRef.current.forEach((el, i) => {
-            if (el) {
-                gsap.to(el.querySelector('.nav-dot'), {
-                    scale: i === index ? 1 : 0,
-                    opacity: i === index ? 1 : 0,
-                    duration: 0.3,
-                })
-            }
-        })
     }
 
     // Mobile menu animation
     const toggleMenu = () => {
-        if (!mobileMenuRef.current) return
+        const menuEl = mobileMenuRef.current
+        const backdropEl = mobileBackdropRef.current
+        if (!menuEl || !backdropEl) return
 
         if (!isMenuOpen) {
             setIsMenuOpen(true)
+            gsap.set(menuEl, { visibility: 'visible', pointerEvents: 'auto' })
+            gsap.set(backdropEl, { visibility: 'visible', pointerEvents: 'auto' })
 
             gsap.fromTo(
-                mobileMenuRef.current,
-                {
-                    opacity: 0,
-                    scale: 0.8,
-                },
-                {
-                    opacity: 1,
-                    scale: 1,
-                    duration: 0.5,
-                    ease: 'back.out(1.7)',
-                },
+                backdropEl,
+                { opacity: 0 },
+                { opacity: 1, duration: 0.4, ease: 'power2.out' },
+            )
+
+            gsap.fromTo(
+                menuEl,
+                { x: '100%', opacity: 0 },
+                { x: '0%', opacity: 1, duration: 0.5, ease: 'power3.out' },
             )
 
             gsap.fromTo(
                 '.mobile-item',
-                {
-                    x: -50,
-                    opacity: 0,
-                    rotate: -10,
-                },
-                {
-                    x: 0,
-                    opacity: 1,
-                    rotate: 0,
-                    duration: 0.6,
-                    stagger: 0.08,
-                    delay: 0.2,
-                    ease: 'power3.out',
-                },
+                { x: 30, opacity: 0 },
+                { x: 0, opacity: 1, duration: 0.4, stagger: 0.05, ease: 'power2.out', delay: 0.1 },
             )
         } else {
-            gsap.to(mobileMenuRef.current, {
+            setIsMenuOpen(false)
+            gsap.to('.mobile-item', {
+                x: 20,
                 opacity: 0,
-                scale: 0.8,
+                duration: 0.2,
+                stagger: 0.03,
+                ease: 'power2.in',
+            })
+            gsap.to(backdropEl, {
+                opacity: 0,
+                duration: 0.3,
+                ease: 'power2.in',
+                delay: 0.1,
+                onComplete: () => {
+                    gsap.set(backdropEl, { visibility: 'hidden', pointerEvents: 'none' })
+                },
+            })
+            gsap.to(menuEl, {
+                x: '100%',
+                opacity: 0,
                 duration: 0.4,
                 ease: 'power3.in',
-                onComplete: () => setIsMenuOpen(false),
+                delay: 0.1,
+                onComplete: () => {
+                    gsap.set(menuEl, { visibility: 'hidden', pointerEvents: 'none' })
+                },
             })
         }
     }
@@ -239,6 +273,18 @@ export function Header() {
         const currentIndex = languages.findIndex((l) => l.code === currentLang)
         const nextIndex = (currentIndex + 1) % languages.length
         setCurrentLang(languages[nextIndex].code)
+
+        // Animación GSAP al cambiar el idioma
+        gsap.fromTo(
+            '.lang-flag',
+            { rotateY: 180, scale: 0.5, opacity: 0 },
+            { rotateY: 0, scale: 1, opacity: 1, duration: 0.6, ease: 'back.out(2)' },
+        )
+        gsap.fromTo(
+            '.lang-text',
+            { y: 10, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.4, ease: 'power2.out', delay: 0.1 },
+        )
     }
 
     if (!mounted) return null
@@ -254,277 +300,308 @@ export function Header() {
                 }}
             />
 
-            {/* diseño de bg del logo*/}
-            <div ref={logoRef} className="fixed top-4 left-4 md:top-6 md:left-6 z-50">
-                <div className="relative group cursor-pointer">
-                    <div ref={orbitalRef} className="absolute -inset-3 md:-inset-4">
-                        <div
-                            className="absolute top-0 left-1/2 w-2 h-2 md:w-3 md:h-3 rounded-full -translate-x-1/2 -translate-y-1/2"
-                            style={{ background: '#0ACE3C' }}
-                        />
-                        <div
-                            className="absolute bottom-0 left-1/2 w-1.5 h-1.5 md:w-2 md:h-2 rounded-full -translate-x-1/2 translate-y-1/2"
-                            style={{ background: '#079ACD' }}
-                        />
-                    </div>
-
-                    {/* Logo*/}
-                    <div
-                        className="relative w-12 h-12 md:w-16 md:h-16 flex items-center justify-center transition-transform duration-500 group-hover:scale-110"
-                        style={{
-                            background: 'linear-gradient(135deg, #0ACE3C 0%, #079ACD 100%)',
-                            borderRadius: '60% 40% 30% 70% / 60% 30% 70% 40%',
-                            animation: 'blob 8s ease-in-out infinite',
-                        }}
-                    >
-                        <Image
-                            src="/logo.png"
-                            alt="Logo"
-                            width={32}
-                            height={32}
-                            className="w-8 h-8 md:w-10 md:h-10 object-contain z-10"
-                        />
-                    </div>
-
-                    <div
-                        className="absolute inset-0 opacity-0 group-hover:opacity-60 transition-opacity duration-500 blur-xl -z-10"
-                        style={{
-                            background: 'linear-gradient(135deg, #0ACE3C 0%, #079ACD 100%)',
-                            borderRadius: '60% 40% 30% 70% / 60% 30% 70% 40%',
-                        }}
-                    />
-                </div>
-            </div>
-
-            <div
-                ref={navContainerRef}
-                className="fixed top-4 md:top-6 left-1/2 -translate-x-1/2 z-50 hidden lg:block"
+            <header
+                className={`fixed top-0 left-0 w-full z-50 pointer-events-none transition-all duration-500 ease-out ${isScrolled ? 'pt-4' : 'pt-4 md:pt-6'}`}
             >
-                <nav className="flex items-center gap-2">
+                <div
+                    className={`mx-auto flex items-center justify-between transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] pointer-events-auto ${
+                        isScrolled
+                            ? 'max-w-6xl px-6 py-4 bg-white/10 dark:bg-black/20 backdrop-blur-2xl border border-white/20 dark:border-white/10 shadow-[0_8px_32px_rgba(7,154,205,0.15)] rounded-[2rem]'
+                            : 'max-w-[100vw] px-6 sm:px-8 lg:px-12 py-4 bg-transparent border-transparent'
+                    }`}
+                >
+                    {/* diseño de bg del logo*/}
+                    <div ref={logoRef} className="relative z-50 flex-1 flex justify-start">
+                        <div className="relative group cursor-pointer">
+                            <div ref={orbitalRef} className="absolute -inset-3 md:-inset-4">
+                                <div
+                                    className="absolute top-0 left-1/2 w-2 h-2 md:w-3 md:h-3 rounded-full -translate-x-1/2 -translate-y-1/2"
+                                    style={{ background: '#079ACD' }}
+                                />
+                                <div
+                                    className="absolute bottom-0 left-1/2 w-1.5 h-1.5 md:w-2 md:h-2 rounded-full -translate-x-1/2 translate-y-1/2"
+                                    style={{ background: '#079ACD' }}
+                                />
+                            </div>
+
+                            {/* Logo*/}
+                            <div
+                                className="relative w-10 h-10 md:w-12 md:h-12 flex items-center justify-center transition-transform duration-500 group-hover:scale-110"
+                                style={{
+                                    background: '#079ACD',
+                                    borderRadius: '60% 40% 30% 70% / 60% 30% 70% 40%',
+                                    animation: 'blob 8s ease-in-out infinite',
+                                }}
+                            >
+                                <Image
+                                    src="/logo.png"
+                                    alt="Logo"
+                                    width={28}
+                                    height={28}
+                                    className="w-6 h-6 md:w-8 md:h-8 object-contain z-10"
+                                />
+                            </div>
+
+                            <div
+                                className="absolute inset-0 opacity-0 group-hover:opacity-60 transition-opacity duration-500 blur-xl -z-10"
+                                style={{
+                                    background: '#079ACD',
+                                    borderRadius: '60% 40% 30% 70% / 60% 30% 70% 40%',
+                                }}
+                            />
+                        </div>
+                    </div>
+
+                    {/* Navbar Items (hidden in mobile) */}
+                    <div
+                        ref={navContainerRef}
+                        className="hidden lg:flex flex-none justify-center items-center z-50 mx-4 xl:mx-8"
+                    >
+                        <nav
+                            className={`relative flex items-center transition-all duration-[600ms] ease-out ${isScrolled ? 'gap-8 px-6 py-2' : 'gap-10 xl:gap-12 px-4'}`}
+                            onMouseLeave={handleNavMouseLeave}
+                        >
+                            {/* The single trailing indicator */}
+                            <div
+                                ref={indicatorRef}
+                                className="absolute bottom-0 h-[3px] rounded-full pointer-events-none"
+                                style={{
+                                    background: '#079ACD',
+                                    boxShadow: '0 0 10px rgba(7, 154, 205, 0.4)',
+                                    left: 0,
+                                    opacity: 0, // Gets animated to 1 on mount
+                                    transformOrigin: 'left center',
+                                }}
+                            />
+
+                            {navItems.map((item, index) => (
+                                <Link
+                                    key={item.name}
+                                    ref={(el) => {
+                                        navItemsRef.current[index] = el
+                                    }}
+                                    href={item.href}
+                                    onClick={() => handleNavClick(index)}
+                                    onMouseEnter={() => handleNavHover(index, true)}
+                                    className={`group relative py-2 text-xs lg:text-sm font-bold uppercase tracking-widest transition-colors duration-300 ${
+                                        activeNav === index
+                                            ? 'text-slate-900 dark:text-white'
+                                            : 'text-slate-500 dark:text-zinc-400 hover:text-slate-800 dark:hover:text-zinc-200'
+                                    }`}
+                                >
+                                    <span className="relative z-10 inline-block">{item.name}</span>
+                                </Link>
+                            ))}
+                        </nav>
+                    </div>
+
+                    {/* Right Panel Actions */}
+                    <div
+                        ref={rightPanelRef}
+                        className="flex flex-1 items-center justify-end gap-3 md:gap-5 z-50 ml-auto"
+                    >
+                        <button
+                            onClick={cycleLang}
+                            className="group hidden md:flex items-center gap-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-[#079ACD] dark:hover:text-white transition-colors duration-300"
+                        >
+                            <div className="lang-flag w-8 h-8 rounded-full overflow-hidden flex items-center justify-center shadow-sm border border-black/10 dark:border-white/10 transition-transform duration-300 group-hover:scale-110">
+                                <ReactCountryFlag
+                                    countryCode={currentLang === 'es' ? 'MX' : 'US'}
+                                    svg
+                                    style={{ width: '2.5em', height: '2.5em', objectFit: 'cover' }}
+                                />
+                            </div>
+                            <span className="lang-text uppercase font-bold tracking-wider">
+                                {currentLang}
+                            </span>
+                        </button>
+                        <button
+                            onClick={toggleTheme}
+                            className="relative p-3 md:p-3.5 transition-all hover:scale-110 overflow-hidden"
+                            style={{
+                                background:
+                                    theme === 'dark'
+                                        ? 'linear-gradient(135deg, rgba(7, 154, 205, 0.2) 0%, rgba(7, 154, 205, 0.1) 100%)'
+                                        : 'linear-gradient(135deg, rgba(10, 206, 60, 0.2) 0%, rgba(10, 206, 60, 0.1) 100%)',
+                                backdropFilter: 'blur(20px)',
+                                borderRadius: '30% 70% 70% 30% / 30% 30% 70% 70%',
+                                border: `1px solid ${theme === 'dark' ? 'rgba(7, 154, 205, 0.3)' : 'rgba(10, 206, 60, 0.3)'}`,
+                            }}
+                            aria-label="Toggle theme"
+                        >
+                            <div
+                                className="theme-ripple absolute inset-0 rounded-full"
+                                style={{
+                                    background: theme === 'dark' ? '#0ACE3C' : '#079ACD',
+                                }}
+                            />
+
+                            <div className="relative w-5 h-5">
+                                <Sun
+                                    className={`absolute inset-0 w-full h-full transition-all duration-500 ${
+                                        theme === 'dark'
+                                            ? 'rotate-90 scale-0 opacity-0'
+                                            : 'rotate-0 scale-100 opacity-100'
+                                    }`}
+                                    style={{ color: '#0ACE3C' }}
+                                />
+                                <Moon
+                                    className={`absolute inset-0 w-full h-full transition-all duration-500 ${
+                                        theme === 'dark'
+                                            ? 'rotate-0 scale-100 opacity-100'
+                                            : '-rotate-90 scale-0 opacity-0'
+                                    }`}
+                                    style={{ color: '#079ACD' }}
+                                />
+                            </div>
+                        </button>
+
+                        <a
+                            href="#contacto"
+                            className="hidden md:flex items-center whitespace-nowrap gap-2 px-6 py-3 text-sm font-semibold text-white transition-all hover:scale-105 hover:shadow-2xl group"
+                            style={{
+                                background: 'linear-gradient(135deg, #0ACE3C 0%, #079ACD 100%)',
+                                borderRadius: '20px 50px 50px 20px',
+                                boxShadow: '0 10px 40px -10px rgba(10, 206, 60, 0.5)',
+                            }}
+                        >
+                            <MessageCircle className="w-4 h-4 transition-transform group-hover:scale-110" />
+                            <span>{t.actions.contact}</span>
+                        </a>
+
+                        {/* Menu en movil */}
+                        <button
+                            onClick={toggleMenu}
+                            className="lg:hidden p-3 transition-all hover:scale-110"
+                            style={{
+                                background: isMenuOpen
+                                    ? 'linear-gradient(135deg, #0ACE3C 0%, #079ACD 100%)'
+                                    : 'rgba(255,255,255,0.05)',
+                                backdropFilter: 'blur(20px)',
+                                borderRadius: '40% 60% 60% 40% / 60% 40% 60% 40%',
+                                border: isMenuOpen ? 'none' : '1px solid rgba(255,255,255,0.1)',
+                            }}
+                            aria-label="Toggle menu"
+                        >
+                            <div className="relative w-5 h-5">
+                                <Menu
+                                    className={`absolute inset-0 w-full h-full transition-all duration-300 ${
+                                        isMenuOpen
+                                            ? 'rotate-90 scale-0 opacity-0'
+                                            : 'rotate-0 scale-100 opacity-100'
+                                    }`}
+                                    style={{ color: isMenuOpen ? 'white' : 'currentColor' }}
+                                />
+                                <X
+                                    className={`absolute inset-0 w-full h-full transition-all duration-300 ${
+                                        isMenuOpen
+                                            ? 'rotate-0 scale-100 opacity-100'
+                                            : '-rotate-90 scale-0 opacity-0'
+                                    }`}
+                                    style={{ color: 'white' }}
+                                />
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            {/* Mobile Menu Backdrop */}
+            <div
+                ref={mobileBackdropRef}
+                className="fixed inset-0 z-40 lg:hidden bg-black/40 backdrop-blur-sm opacity-0 pointer-events-none invisible"
+                onClick={toggleMenu}
+            />
+
+            {/* Mobile Menu Sidebar */}
+            <div
+                ref={mobileMenuRef}
+                className="fixed top-0 right-0 bottom-0 w-[85vw] max-w-sm z-50 lg:hidden flex flex-col justify-start overflow-y-auto opacity-0 pointer-events-none invisible translate-x-full shadow-2xl rounded-l-[2rem]"
+                style={{
+                    background:
+                        theme === 'dark' ? 'rgba(15, 23, 42, 0.98)' : 'rgba(255, 255, 255, 0.98)',
+                    backdropFilter: 'blur(25px)',
+                    WebkitBackdropFilter: 'blur(25px)',
+                    borderLeft: `1px solid ${theme === 'dark' ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
+                }}
+            >
+                {/* Decorative blobs for Sidebar */}
+                <div
+                    className="absolute top-0 right-0 w-40 h-40 rounded-full opacity-20 blur-3xl pointer-events-none"
+                    style={{ background: '#079ACD' }}
+                />
+                <div
+                    className="absolute bottom-20 -left-10 w-40 h-40 rounded-full opacity-20 blur-3xl pointer-events-none"
+                    style={{ background: '#0ACE3C' }}
+                />
+
+                {/* Close Button inside Sidebar */}
+                <div className="flex justify-end p-6 border-b border-black/5 dark:border-white/5">
+                    <button
+                        onClick={toggleMenu}
+                        className="p-3 transition-all hover:scale-110"
+                        style={{
+                            background: 'linear-gradient(135deg, #0ACE3C 0%, #079ACD 100%)',
+                            borderRadius: '40% 60% 60% 40% / 60% 40% 60% 40%',
+                        }}
+                        aria-label="Close menu"
+                    >
+                        <X className="w-5 h-5 text-white" />
+                    </button>
+                </div>
+
+                <nav className="relative flex flex-col items-start gap-4 w-full px-8 pt-8 pb-12 flex-1">
                     {navItems.map((item, index) => (
                         <Link
                             key={item.name}
-                            ref={(el) => {
-                                navItemsRef.current[index] = el
-                            }}
                             href={item.href}
-                            onClick={() => handleNavClick(index)}
-                            onMouseEnter={() => handleNavHover(index, true)}
-                            onMouseLeave={() => handleNavHover(index, false)}
-                            className="relative px-5 py-3 text-sm font-medium text-foreground/80 hover:text-foreground transition-colors"
-                            style={{
-                                background:
-                                    activeNav === index
-                                        ? 'linear-gradient(135deg, rgba(10, 206, 60, 0.15) 0%, rgba(7, 154, 205, 0.15) 100%)'
-                                        : 'rgba(255,255,255,0.05)',
-                                backdropFilter: 'blur(20px)',
-                                borderRadius: '9999px',
-                                border:
-                                    activeNav === index
-                                        ? '1px solid rgba(10, 206, 60, 0.3)'
-                                        : '1px solid rgba(255,255,255,0.1)',
+                            className="mobile-item relative w-full text-left py-4 text-2xl font-bold uppercase tracking-widest transition-all text-slate-800 dark:text-zinc-100 hover:text-[#079ACD] border-b border-black/5 dark:border-white/5"
+                            onClick={() => {
+                                handleNavClick(index)
+                                toggleMenu()
                             }}
                         >
                             <span className="relative z-10">{item.name}</span>
-
                             <span
-                                className="nav-dot absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full"
+                                className="absolute bottom-[-1px] left-0 h-[2px] transition-all duration-300 ease-out"
                                 style={{
+                                    width: activeNav === index ? '100%' : '0',
                                     background: 'linear-gradient(135deg, #0ACE3C 0%, #079ACD 100%)',
-                                    transform: `translateX(-50%) scale(${activeNav === index ? 1 : 0})`,
-                                    opacity: activeNav === index ? 1 : 0,
                                 }}
                             />
                         </Link>
                     ))}
-                </nav>
-            </div>
 
-            <div
-                ref={rightPanelRef}
-                className="fixed top-4 right-4 md:top-6 md:right-6 z-50 flex items-center gap-2 md:gap-3"
-            >
-                <button
-                    onClick={cycleLang}
-                    className="hidden md:flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-foreground/80 hover:text-foreground transition-all hover:scale-105"
-                    style={{
-                        background: 'rgba(255,255,255,0.05)',
-                        backdropFilter: 'blur(20px)',
-                        borderRadius: '9999px',
-                        border: '1px solid rgba(255,255,255,0.1)',
-                    }}
-                >
-                    <Globe className="w-4 h-4" />
-                    <span className="uppercase">{currentLang}</span>
-                </button>
-                <button
-                    onClick={toggleTheme}
-                    className="relative p-3 md:p-3.5 transition-all hover:scale-110 overflow-hidden"
-                    style={{
-                        background:
-                            theme === 'dark'
-                                ? 'linear-gradient(135deg, rgba(7, 154, 205, 0.2) 0%, rgba(7, 154, 205, 0.1) 100%)'
-                                : 'linear-gradient(135deg, rgba(10, 206, 60, 0.2) 0%, rgba(10, 206, 60, 0.1) 100%)',
-                        backdropFilter: 'blur(20px)',
-                        borderRadius: '30% 70% 70% 30% / 30% 30% 70% 70%',
-                        border: `1px solid ${theme === 'dark' ? 'rgba(7, 154, 205, 0.3)' : 'rgba(10, 206, 60, 0.3)'}`,
-                    }}
-                    aria-label="Toggle theme"
-                >
-                    <div
-                        className="theme-ripple absolute inset-0 rounded-full"
-                        style={{
-                            background: theme === 'dark' ? '#0ACE3C' : '#079ACD',
-                        }}
-                    />
-
-                    <div className="relative w-5 h-5">
-                        <Sun
-                            className={`absolute inset-0 w-full h-full transition-all duration-500 ${
-                                theme === 'dark'
-                                    ? 'rotate-90 scale-0 opacity-0'
-                                    : 'rotate-0 scale-100 opacity-100'
-                            }`}
-                            style={{ color: '#0ACE3C' }}
-                        />
-                        <Moon
-                            className={`absolute inset-0 w-full h-full transition-all duration-500 ${
-                                theme === 'dark'
-                                    ? 'rotate-0 scale-100 opacity-100'
-                                    : '-rotate-90 scale-0 opacity-0'
-                            }`}
-                            style={{ color: '#079ACD' }}
-                        />
-                    </div>
-                </button>
-
-                <a
-                    href="#contacto"
-                    className="hidden md:flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white transition-all hover:scale-105 hover:shadow-2xl group"
-                    style={{
-                        background: 'linear-gradient(135deg, #0ACE3C 0%, #079ACD 100%)',
-                        borderRadius: '20px 50px 50px 20px',
-                        boxShadow: '0 10px 40px -10px rgba(10, 206, 60, 0.5)',
-                    }}
-                >
-                    <MessageCircle className="w-4 h-4 transition-transform group-hover:rotate-12" />
-                    <span>{t.actions.contact}</span>
-                </a>
-
-                {/* Menu en movil */}
-                <button
-                    onClick={toggleMenu}
-                    className="lg:hidden p-3 transition-all hover:scale-110"
-                    style={{
-                        background: isMenuOpen
-                            ? 'linear-gradient(135deg, #0ACE3C 0%, #079ACD 100%)'
-                            : 'rgba(255,255,255,0.05)',
-                        backdropFilter: 'blur(20px)',
-                        borderRadius: '40% 60% 60% 40% / 60% 40% 60% 40%',
-                        border: isMenuOpen ? 'none' : '1px solid rgba(255,255,255,0.1)',
-                    }}
-                    aria-label="Toggle menu"
-                >
-                    <div className="relative w-5 h-5">
-                        <Menu
-                            className={`absolute inset-0 w-full h-full transition-all duration-300 ${
-                                isMenuOpen
-                                    ? 'rotate-90 scale-0 opacity-0'
-                                    : 'rotate-0 scale-100 opacity-100'
-                            }`}
-                            style={{ color: isMenuOpen ? 'white' : 'currentColor' }}
-                        />
-                        <X
-                            className={`absolute inset-0 w-full h-full transition-all duration-300 ${
-                                isMenuOpen
-                                    ? 'rotate-0 scale-100 opacity-100'
-                                    : '-rotate-90 scale-0 opacity-0'
-                            }`}
-                            style={{ color: 'white' }}
-                        />
-                    </div>
-                </button>
-            </div>
-
-            {isMenuOpen && (
-                <div
-                    ref={mobileMenuRef}
-                    className="fixed inset-0 z-40 lg:hidden flex flex-col items-center justify-center overflow-hidden"
-                    style={{
-                        background:
-                            'linear-gradient(180deg, rgba(10, 206, 60, 0.05) 0%, rgba(7, 154, 205, 0.05) 100%)',
-                        backdropFilter: 'blur(40px)',
-                    }}
-                >
-                    {/* Decorative blobs */}
-                    <div
-                        className="absolute top-20 left-10 w-32 h-32 rounded-full opacity-20 blur-2xl"
-                        style={{ background: '#0ACE3C' }}
-                    />
-                    <div
-                        className="absolute bottom-32 right-10 w-40 h-40 rounded-full opacity-20 blur-2xl"
-                        style={{ background: '#079ACD' }}
-                    />
-                    <div
-                        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 rounded-full opacity-10 blur-3xl"
-                        style={{ background: 'linear-gradient(135deg, #0ACE3C 0%, #079ACD 100%)' }}
-                    />
-
-                    <nav className="relative flex flex-col items-center gap-4 w-full px-8">
-                        {navItems.map((item, index) => (
-                            <Link
-                                key={item.name}
-                                href={item.href}
-                                className="mobile-item w-full max-w-xs text-center py-4 px-8 text-xl font-bold text-foreground transition-all hover:scale-105"
-                                style={{
-                                    background:
-                                        activeNav === index
-                                            ? 'linear-gradient(135deg, rgba(10, 206, 60, 0.2) 0%, rgba(7, 154, 205, 0.2) 100%)'
-                                            : 'rgba(255,255,255,0.03)',
-                                    borderRadius:
-                                        index % 2 === 0
-                                            ? '30px 60px 60px 30px'
-                                            : '60px 30px 30px 60px',
-                                    border:
-                                        activeNav === index
-                                            ? '2px solid rgba(10, 206, 60, 0.3)'
-                                            : '1px solid rgba(255,255,255,0.1)',
-                                }}
-                                onClick={() => {
-                                    handleNavClick(index)
-                                    toggleMenu()
-                                }}
-                            >
-                                {item.name}
-                            </Link>
-                        ))}
-
-                        {/* Mobile actions */}
-                        <div className="mobile-item flex items-center gap-4 mt-8">
+                    {/* Mobile actions */}
+                    <div className="w-full mt-auto pt-8 border-t border-black/5 dark:border-white/5">
+                        <div className="mobile-item flex items-center justify-between gap-3 mb-6">
                             <button
                                 onClick={cycleLang}
-                                className="flex items-center gap-2 px-5 py-3 text-foreground/80 hover:text-foreground transition-all hover:scale-105"
-                                style={{
-                                    background: 'rgba(255,255,255,0.05)',
-                                    backdropFilter: 'blur(20px)',
-                                    borderRadius: '9999px',
-                                    border: '1px solid rgba(255,255,255,0.1)',
-                                }}
+                                className="group flex-1 flex items-center justify-center gap-3 py-2 text-slate-700 dark:text-slate-200 hover:text-[#079ACD] dark:hover:text-white transition-colors duration-300"
                             >
-                                <Globe className="w-5 h-5" />
-                                <span className="uppercase font-medium">{currentLang}</span>
+                                <div className="lang-flag w-8 h-8 rounded-full overflow-hidden flex items-center justify-center shadow-sm border border-black/10 dark:border-white/10 transition-transform duration-300 group-hover:scale-110">
+                                    <ReactCountryFlag
+                                        countryCode={currentLang === 'es' ? 'MX' : 'US'}
+                                        svg
+                                        style={{
+                                            width: '2.5em',
+                                            height: '2.5em',
+                                            objectFit: 'cover',
+                                        }}
+                                    />
+                                </div>
+                                <span className="lang-text uppercase font-bold text-sm tracking-wider">
+                                    {currentLang}
+                                </span>
                             </button>
 
                             <button
                                 onClick={toggleTheme}
-                                className="p-3.5 transition-all hover:scale-110"
+                                className="flex-none p-3.5 transition-all hover:scale-105"
                                 style={{
-                                    background:
-                                        theme === 'dark'
-                                            ? 'rgba(7, 154, 205, 0.2)'
-                                            : 'rgba(10, 206, 60, 0.2)',
-                                    borderRadius: '30% 70% 70% 30% / 30% 30% 70% 70%',
-                                    border: `1px solid ${theme === 'dark' ? 'rgba(7, 154, 205, 0.3)' : 'rgba(10, 206, 60, 0.3)'}`,
+                                    background: 'rgba(128,128,128,0.05)',
+                                    borderRadius: '1rem',
+                                    border: '1px solid rgba(128,128,128,0.1)',
                                 }}
                             >
                                 {theme === 'dark' ? (
@@ -537,20 +614,20 @@ export function Header() {
 
                         <a
                             href="#contacto"
-                            className="mobile-item mt-4 px-8 py-4 text-lg font-semibold text-white transition-all hover:scale-105"
+                            className="mobile-item flex justify-center items-center px-8 py-3.5 text-[15px] font-bold text-white transition-all hover:scale-105 w-full"
                             style={{
-                                background: 'linear-gradient(135deg, #0ACE3C 0%, #079ACD 100%)',
-                                borderRadius: '20px 50px 50px 20px',
-                                boxShadow: '0 10px 40px -10px rgba(10, 206, 60, 0.5)',
+                                background: '#079ACD',
+                                borderRadius: '1rem',
+                                boxShadow: '0 8px 25px -8px rgba(7, 154, 205, 0.5)',
                             }}
                             onClick={toggleMenu}
                         >
-                            <MessageCircle className="w-5 h-5 inline-block mr-2" />
+                            <MessageCircle className="w-5 h-5 mr-3 flex-shrink-0" />
                             {t.actions.contact}
                         </a>
-                    </nav>
-                </div>
-            )}
+                    </div>
+                </nav>
+            </div>
 
             <style jsx global>{`
                 @keyframes blob {

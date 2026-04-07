@@ -79,7 +79,7 @@ const SOLUCIONES = [
         action: 'Ver planes',
         href: '/soluciones/digybot',
         color: '#079ACD',
-        img: '/logos/logodigyto2.png',
+        img: '/logos/bot.svg',
         logo: '/logos/LogoDigybot.png',
     },
     {
