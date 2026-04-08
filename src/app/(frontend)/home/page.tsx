@@ -24,11 +24,19 @@ export default function HomePageContent() {
             const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
 
             tl.from('.hero-label', { y: 20, opacity: 0, duration: 0.8, delay: 0.2 })
-                .from('.hero-title-line', { y: 30, opacity: 0, duration: 0.8, stagger: 0.15 }, '-=0.4')
+                .from(
+                    '.hero-title-line',
+                    { y: 30, opacity: 0, duration: 0.8, stagger: 0.15 },
+                    '-=0.4',
+                )
                 .from('.hero-divider', { scaleX: 0, origin: 'left', duration: 0.8 }, '-=0.4')
                 .from('.hero-desc', { y: 20, opacity: 0, duration: 0.8 }, '-=0.4')
                 .from('.hero-btn', { y: 20, opacity: 0, duration: 0.8, stagger: 0.1 }, '-=0.4')
-                .from('.hero-image', { opacity: 0, scale: 0.95, duration: 1.5, ease: 'power3.out' }, 0.1) // Animación más sutil y suave
+                .from(
+                    '.hero-image',
+                    { opacity: 0, scale: 0.95, duration: 1.5, ease: 'power3.out' },
+                    0.1,
+                ) // Animación más sutil y suave
 
             // Animar sección Global Presence
             gsap.from('.global-presence-content > *', {
@@ -67,7 +75,6 @@ export default function HomePageContent() {
                 stagger: 0.15,
                 ease: 'power3.out',
             })
-
         }, heroRef)
 
         return () => ctx.revert()
@@ -97,7 +104,7 @@ export default function HomePageContent() {
                                         'linear-gradient(135deg, #0ACE3C 10%, #079ACD 100%)',
                                 }}
                             >
-                                Crece sin límites.
+                                escala global.
                             </span>
                         </h1>
 

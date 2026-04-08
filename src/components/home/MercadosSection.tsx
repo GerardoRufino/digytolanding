@@ -11,7 +11,7 @@ const MERCADOS = [
         subtitulo: 'Interacciones seguras, ágiles y confidenciales.',
         metrica: '+85%',
         metricaLabel: 'de agilidad en procesos',
-        img: '/img/home/soluciones/finanzas.jpg',
+        img: '/img/home/soluciones/finanzas.png',
         glowColor: '#6366F1',
         parrafo:
             'Transforma la relación con tus usuarios garantizando el cumplimiento normativo. Automatiza procesos clave como la pre-calificación de créditos, el onboarding digital, recordatorios de cobranza y consultas de saldo con la máxima seguridad.',
@@ -142,7 +142,7 @@ const MERCADOS = [
         subtitulo: 'Control total de tu cumplimiento ante el SAT.',
         metrica: '100%',
         metricaLabel: 'trazabilidad en CFDI',
-        img: '/img/home/soluciones/contable.jpg',
+        img: '/img/home/soluciones/contable.png',
         glowColor: '#0ACE9E',
         parrafo:
             'Optimiza la gestión administrativa de tu despacho o empresa. Sincroniza y descarga facturas automáticamente, supervisa ingresos y egresos en tiempo real, y asegura que la opinión de cumplimiento fiscal siempre esté positiva.',
@@ -271,7 +271,7 @@ export default function MercadosSection() {
                                 src={m.img}
                                 alt={m.titulo}
                                 fill
-                                sizes="100vw"
+                                sizes="(max-width: 768px) 100vw, 50vw"
                                 className="object-cover"
                             />
                             <div

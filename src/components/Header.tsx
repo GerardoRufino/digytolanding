@@ -25,6 +25,8 @@ import {
     Bot,
     FileSpreadsheet,
     ServerCog,
+    Newspaper,
+    Rss,
 } from 'lucide-react'
 
 const navLinksData = [
@@ -111,20 +113,26 @@ const navLinksData = [
     { translationKey: 'cases', href: '/casos-de-exito' },
     {
         translationKey: 'about',
-        href: '/nosotros',
+        href: '',
         hasDropdown: true,
         subItems: [
             {
-                nameKey: 'El Equipo',
-                href: '/nosotros#equipo',
-                icon: Users,
-                desc: 'Innovadores apasionados por la tecnología',
-            },
-            {
                 nameKey: 'Nuestra Historia',
-                href: '/nosotros#historia',
+                href: '/nosotros',
                 icon: BookOpen,
                 desc: 'Conoce nuestra visión, misión y evolución',
+            },
+            {
+                nameKey: 'Noticias',
+                href: '/noticias',
+                icon: Newspaper,
+                desc: 'Lo último de Digyto y el sector',
+            },
+            {
+                nameKey: 'Blog',
+                href: '/blog',
+                icon: Rss,
+                desc: 'Artículos, guías y tendencias tech',
             },
         ],
     },
@@ -481,7 +489,9 @@ export function Header() {
                                     className="group/nav relative flex flex-col justify-center h-fit w-fit"
                                     onMouseEnter={() => handleNavHover(index, true)}
                                 >
-                                    {item.hasMegaDropdown ? (
+                                    {item.hasMegaDropdown ||
+                                    item.hasDropdown ||
+                                    item.hasDropdown ? (
                                         <button
                                             onClick={() => handleNavClick(index)}
                                             className={`relative py-2 text-xs lg:text-sm font-bold uppercase tracking-widest transition-colors duration-300 ${
