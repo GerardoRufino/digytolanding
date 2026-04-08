@@ -1,8 +1,14 @@
-import React from 'react'
+'use client'
+
+import React, { useEffect, useRef } from 'react'
 import Link from 'next/link'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import WorldMapClientOnly from '@/components/nosotros/WorldMapClientOnly'
 import MercadosSection from '@/components/home/MercadosSection'
 import EcosistemasSection from '@/components/home/EcosistemasSection'
+
+gsap.registerPlugin(ScrollTrigger)
 
 const STATS = [
     { value: '19', label: 'Países' },
@@ -11,25 +17,81 @@ const STATS = [
 ]
 
 export default function HomePageContent() {
+    const heroRef = useRef<HTMLDivElement>(null)
+
+    useEffect(() => {
+        const ctx = gsap.context(() => {
+            const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
+
+            tl.from('.hero-label', { y: 20, opacity: 0, duration: 0.8, delay: 0.2 })
+                .from('.hero-title-line', { y: 30, opacity: 0, duration: 0.8, stagger: 0.15 }, '-=0.4')
+                .from('.hero-divider', { scaleX: 0, origin: 'left', duration: 0.8 }, '-=0.4')
+                .from('.hero-desc', { y: 20, opacity: 0, duration: 0.8 }, '-=0.4')
+                .from('.hero-btn', { y: 20, opacity: 0, duration: 0.8, stagger: 0.1 }, '-=0.4')
+                .from('.hero-image', { opacity: 0, scale: 0.95, duration: 1.5, ease: 'power3.out' }, 0.1) // Animación más sutil y suave
+
+            // Animar sección Global Presence
+            gsap.from('.global-presence-content > *', {
+                scrollTrigger: {
+                    trigger: '.global-presence-section',
+                    start: 'top 80%',
+                },
+                y: 30,
+                opacity: 0,
+                duration: 0.8,
+                stagger: 0.1,
+                ease: 'power3.out',
+            })
+
+            // Animar tarjetas de Resultados
+            gsap.from('.resultados-header > *', {
+                scrollTrigger: {
+                    trigger: '.resultados-section',
+                    start: 'top 80%',
+                },
+                y: 20,
+                opacity: 0,
+                duration: 0.8,
+                stagger: 0.1,
+                ease: 'power3.out',
+            })
+
+            gsap.from('.resultado-card', {
+                scrollTrigger: {
+                    trigger: '.resultados-section',
+                    start: 'top 70%',
+                },
+                y: 40,
+                opacity: 0,
+                duration: 0.8,
+                stagger: 0.15,
+                ease: 'power3.out',
+            })
+
+        }, heroRef)
+
+        return () => ctx.revert()
+    }, [])
+
     return (
-        <>
+        <main ref={heroRef} className="flex flex-col w-full overflow-x-clip">
             {/* Hero */}
             <section className="flex items-center px-4 sm:px-6 lg:px-10 pt-6 pb-0 lg:py-0 lg:h-[calc(100vh-10rem)]">
                 <div className="w-full h-full mx-auto flex flex-col lg:flex-row items-center gap-0 lg:gap-16 xl:gap-24">
                     <div className="flex flex-col items-center text-center lg:items-start lg:text-left justify-center flex-1 lg:-mt-16 lg:ml-10 xl:ml-20">
-                        <p className="uppercase font-extrabold font-nunito text-xs sm:text-sm tracking-[0.35em] sm:tracking-[0.45em] bg-linear-to-r from-[#0ACE9E] to-[#079ACD] bg-clip-text text-transparent mb-4 sm:mb-5">
+                        <p className="hero-label uppercase font-extrabold font-nunito text-xs sm:text-sm tracking-[0.35em] sm:tracking-[0.45em] bg-linear-to-r from-[#0ACE9E] to-[#079ACD] bg-clip-text text-transparent mb-4 sm:mb-5">
                             Transformación Digital Empresarial
                         </p>
 
                         <h1 className="font-nunito font-black tracking-tight mb-6">
-                            <span className="block text-4xl sm:text-5xl lg:text-7xl leading-[1.1] text-[#0D1B3E] dark:text-zinc-100">
+                            <span className="hero-title-line block text-4xl sm:text-5xl lg:text-7xl leading-[1.1] text-[#0D1B3E] dark:text-zinc-100">
                                 Conecta, atiende
                             </span>
-                            <span className="block text-4xl sm:text-5xl lg:text-7xl leading-[1.1] text-[#0D1B3E] dark:text-zinc-100">
+                            <span className="hero-title-line block text-4xl sm:text-5xl lg:text-7xl leading-[1.1] text-[#0D1B3E] dark:text-zinc-100">
                                 y vende a
                             </span>
                             <span
-                                className="block text-4xl sm:text-5xl lg:text-7xl leading-[1.1] bg-clip-text text-transparent"
+                                className="hero-title-line block text-4xl sm:text-5xl lg:text-7xl leading-[1.1] bg-clip-text text-transparent"
                                 style={{
                                     backgroundImage:
                                         'linear-gradient(135deg, #0ACE3C 10%, #079ACD 100%)',
@@ -40,11 +102,11 @@ export default function HomePageContent() {
                         </h1>
 
                         <div
-                            className="h-1 w-20 mb-6 sm:mb-7 rounded-full"
+                            className="hero-divider h-1 w-20 mb-6 sm:mb-7 rounded-full origin-left"
                             style={{ background: 'linear-gradient(to right, #0ACE3C, #079ACD)' }}
                         />
 
-                        <p className="text-base sm:text-lg lg:text-xl text-[#4b5563] dark:text-zinc-400 leading-[1.6] mb-8 sm:mb-10 max-w-xl">
+                        <p className="hero-desc text-base sm:text-lg lg:text-xl text-[#4b5563] dark:text-zinc-400 leading-[1.6] mb-8 sm:mb-10 max-w-xl">
                             Automatiza tu atención y escala tus ventas. Conecta tu empresa a nuestro
                             ecosistema de plataformas con IA y soluciones Fintech listas para
                             transformar tu operación.
@@ -54,7 +116,7 @@ export default function HomePageContent() {
                         <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto mb-2 sm:mb-12">
                             <Link
                                 href="/soluciones"
-                                className="w-full sm:w-auto inline-flex justify-center items-center px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-bold text-white text-sm"
+                                className="hero-btn w-full sm:w-auto inline-flex justify-center items-center px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-bold text-white text-sm"
                                 style={{
                                     background: 'linear-gradient(135deg, #0ACE3C 0%, #079ACD 100%)',
                                     boxShadow: '0 12px 35px -8px rgba(10,206,60,0.45)',
@@ -64,7 +126,7 @@ export default function HomePageContent() {
                             </Link>
                             <Link
                                 href="/nosotros"
-                                className="w-full sm:w-auto inline-flex justify-center items-center px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-bold text-sm text-[#0D1B3E] dark:text-zinc-100 border-2 border-zinc-200 dark:border-zinc-700 hover:border-[#0ACE3C] transition-colors duration-300"
+                                className="hero-btn w-full sm:w-auto inline-flex justify-center items-center px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-bold text-sm text-[#0D1B3E] dark:text-zinc-100 border-2 border-zinc-200 dark:border-zinc-700 hover:border-[#0ACE3C] transition-colors duration-300"
                             >
                                 Conocer el equipo
                             </Link>
@@ -88,14 +150,14 @@ export default function HomePageContent() {
                         <img
                             src="/img/home/hero.svg"
                             alt="Digyto Hero"
-                            className="h-[45vh] sm:h-[55vh] lg:h-[82vh] w-auto max-w-full lg:max-w-none object-contain object-bottom relative z-10 block"
+                            className="hero-image h-[45vh] sm:h-[55vh] lg:h-[82vh] w-auto max-w-full lg:max-w-none object-contain object-bottom relative z-10 block"
                         />
                     </div>
                 </div>
             </section>
 
             {/* Global Presence */}
-            <section className="relative w-full overflow-hidden">
+            <section className="global-presence-section relative w-full">
                 <div
                     className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-225 h-150 rounded-full opacity-10 blur-3xl"
                     style={{
@@ -112,7 +174,7 @@ export default function HomePageContent() {
                         </div>
 
                         {/* ── Right: text content — order-1 en móvil, order-2 en desktop ── */}
-                        <div className="order-1 lg:order-2 w-full lg:w-2/5 flex flex-col items-center text-center lg:items-start lg:text-left px-4 sm:px-6 md:px-10 lg:pl-6 lg:pr-16 py-8 lg:py-0">
+                        <div className="global-presence-content order-1 lg:order-2 w-full lg:w-2/5 flex flex-col items-center text-center lg:items-start lg:text-left px-4 sm:px-6 md:px-10 lg:pl-6 lg:pr-16 py-8 lg:py-0">
                             {/* Label */}
                             <p className="uppercase font-extrabold font-nunito text-sm tracking-[0.45em] bg-linear-to-r from-[#0ACE9E] to-[#079ACD] bg-clip-text text-transparent mb-5">
                                 Presencia Global
@@ -202,7 +264,7 @@ export default function HomePageContent() {
             <EcosistemasSection />
 
             {/* Resultados */}
-            <section className="relative py-16 sm:py-20 lg:py-24 px-4 sm:px-6 md:px-10 overflow-hidden">
+            <section className="resultados-section relative py-16 sm:py-20 lg:py-24 px-4 sm:px-6 md:px-10">
                 <div
                     className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-200 h-80 rounded-full opacity-10 blur-3xl"
                     style={{
@@ -212,7 +274,7 @@ export default function HomePageContent() {
                 />
 
                 <div className="relative max-w-7xl mx-auto">
-                    <div className="text-center mb-14">
+                    <div className="resultados-header text-center mb-14">
                         <p className="uppercase font-extrabold font-nunito text-sm tracking-[0.45em] bg-linear-to-r from-[#0ACE9E] to-[#079ACD] bg-clip-text text-transparent mb-4">
                             Resultados reales
                         </p>
@@ -272,7 +334,7 @@ export default function HomePageContent() {
                         ].map((item) => (
                             <div
                                 key={item.slug}
-                                className="relative flex flex-col rounded-3xl p-8 overflow-hidden bg-[#F5F4F0] border border-zinc-200 dark:border-0 shadow-lg dark:shadow-none"
+                                className="resultado-card relative flex flex-col rounded-3xl p-8 overflow-hidden bg-[#F5F4F0] border border-zinc-200 dark:border-0 shadow-lg dark:shadow-none"
                             >
                                 <div
                                     className="absolute inset-0 rounded-3xl hidden dark:block pointer-events-none"
@@ -317,6 +379,6 @@ export default function HomePageContent() {
                     </div>
                 </div>
             </section>
-        </>
+        </main>
     )
 }
