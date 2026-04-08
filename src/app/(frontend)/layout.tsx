@@ -34,7 +34,7 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
             <body className="font-jakarta bg-white text-zinc-900 antialiased min-h-screen dark:bg-[#0F172D] dark:text-zinc-100 transition-colors duration-300">
                 <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
                     <Header />
-                    <main className="lg:mt-40">{children}</main>
+                    <main className="mt-20 lg:mt-40">{children}</main>
                     <Footer />
                 </ThemeProvider>
             </body>

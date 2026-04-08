@@ -1,5 +1,6 @@
 import React from 'react'
 import SolucionesInteractive from '@/components/soluciones/SolucionesInteractive'
+import IndustriasCarousel from '@/components/soluciones/IndustriasCarousel'
 
 export const metadata = {
     title: 'Soluciones — Digyto',
@@ -27,6 +28,7 @@ export default function SolucionesPage() {
                 </p>
             </section>
             <SolucionesInteractive />
+            <IndustriasCarousel />
 
             <div className="relative z-10"></div>
         </main>

@@ -14,22 +14,22 @@ export default function HomePageContent() {
     return (
         <>
             {/* Hero */}
-            <section className="h-[calc(100vh-10rem)] flex items-center">
-                <div className="w-full h-full mx-auto flex flex-col lg:flex-row items-center gap-16 xl:gap-24">
-                    <div className="flex flex-col items-start text-left justify-center flex-1 lg:-mt-16 lg:ml-26">
-                        <p className="uppercase font-extrabold font-nunito text-sm tracking-[0.45em] bg-linear-to-r from-[#0ACE9E] to-[#079ACD] bg-clip-text text-transparent mb-5">
+            <section className="flex items-center px-4 sm:px-6 lg:px-10 pt-6 pb-0 lg:py-0 lg:h-[calc(100vh-10rem)]">
+                <div className="w-full h-full mx-auto flex flex-col lg:flex-row items-center gap-0 lg:gap-16 xl:gap-24">
+                    <div className="flex flex-col items-center text-center lg:items-start lg:text-left justify-center flex-1 lg:-mt-16 lg:ml-10 xl:ml-20">
+                        <p className="uppercase font-extrabold font-nunito text-xs sm:text-sm tracking-[0.35em] sm:tracking-[0.45em] bg-linear-to-r from-[#0ACE9E] to-[#079ACD] bg-clip-text text-transparent mb-4 sm:mb-5">
                             Transformación Digital Empresarial
                         </p>
 
                         <h1 className="font-nunito font-black tracking-tight mb-6">
-                            <span className="block text-5xl sm:text-[2.5rem] lg:text-7xl leading-[1.1] text-[#0D1B3E] dark:text-zinc-100">
+                            <span className="block text-4xl sm:text-5xl lg:text-7xl leading-[1.1] text-[#0D1B3E] dark:text-zinc-100">
                                 Conecta, atiende
                             </span>
-                            <span className="block text-5xl sm:text-[2.5rem] lg:text-7xl leading-[1.1] text-[#0D1B3E] dark:text-zinc-100">
+                            <span className="block text-4xl sm:text-5xl lg:text-7xl leading-[1.1] text-[#0D1B3E] dark:text-zinc-100">
                                 y vende a
                             </span>
                             <span
-                                className="block text-5xl sm:text-[2.5rem] lg:text-7xl leading-[1.1] bg-clip-text text-transparent"
+                                className="block text-4xl sm:text-5xl lg:text-7xl leading-[1.1] bg-clip-text text-transparent"
                                 style={{
                                     backgroundImage:
                                         'linear-gradient(135deg, #0ACE3C 10%, #079ACD 100%)',
@@ -40,21 +40,21 @@ export default function HomePageContent() {
                         </h1>
 
                         <div
-                            className="h-1 w-20 mb-7 rounded-full"
+                            className="h-1 w-20 mb-6 sm:mb-7 rounded-full"
                             style={{ background: 'linear-gradient(to right, #0ACE3C, #079ACD)' }}
                         />
 
-                        <p className="text-lg lg:text-xl text-[#4b5563] dark:text-zinc-400 leading-[1.6] mb-10 max-w-xl">
+                        <p className="text-base sm:text-lg lg:text-xl text-[#4b5563] dark:text-zinc-400 leading-[1.6] mb-8 sm:mb-10 max-w-xl">
                             Automatiza tu atención y escala tus ventas. Conecta tu empresa a nuestro
                             ecosistema de plataformas con IA y soluciones Fintech listas para
                             transformar tu operación.
                         </p>
 
                         {/* Botones */}
-                        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto mb-12">
+                        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto mb-2 sm:mb-12">
                             <Link
                                 href="/soluciones"
-                                className="w-full sm:w-auto inline-flex justify-center items-center px-8 py-4 rounded-xl font-bold text-white text-sm"
+                                className="w-full sm:w-auto inline-flex justify-center items-center px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-bold text-white text-sm"
                                 style={{
                                     background: 'linear-gradient(135deg, #0ACE3C 0%, #079ACD 100%)',
                                     boxShadow: '0 12px 35px -8px rgba(10,206,60,0.45)',
@@ -64,20 +64,20 @@ export default function HomePageContent() {
                             </Link>
                             <Link
                                 href="/nosotros"
-                                className="w-full sm:w-auto inline-flex justify-center items-center px-8 py-4 rounded-xl font-bold text-sm text-[#0D1B3E] dark:text-zinc-100 border-2 border-zinc-200 dark:border-zinc-700 hover:border-[#0ACE3C] transition-colors duration-300"
+                                className="w-full sm:w-auto inline-flex justify-center items-center px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-bold text-sm text-[#0D1B3E] dark:text-zinc-100 border-2 border-zinc-200 dark:border-zinc-700 hover:border-[#0ACE3C] transition-colors duration-300"
                             >
                                 Conocer el equipo
                             </Link>
                         </div>
                     </div>
 
-                    <div className="flex-1 flex items-end justify-end w-full h-full relative">
+                    <div className="flex-1 flex items-end justify-center lg:justify-end w-full relative self-end overflow-hidden -mt-4 sm:mt-0">
                         {/* Glow blanco detrás del hombre — solo visible en dark mode */}
                         <div
                             className="absolute hidden dark:block pointer-events-none"
                             style={{
                                 right: '-7%',
-                                bottom: '2%',
+                                bottom: '0%',
                                 width: '420px',
                                 height: '580px',
                                 background:
@@ -88,7 +88,7 @@ export default function HomePageContent() {
                         <img
                             src="/img/home/hero.svg"
                             alt="Digyto Hero"
-                            className="h-[82vh] w-auto max-w-none object-contain object-bottom relative z-10"
+                            className="h-[45vh] sm:h-[55vh] lg:h-[82vh] w-auto max-w-full lg:max-w-none object-contain object-bottom relative z-10 block"
                         />
                     </div>
                 </div>
@@ -106,13 +106,13 @@ export default function HomePageContent() {
 
                 <div className="relative w-full">
                     <div className="flex flex-col lg:flex-row items-center">
-                        {/* ── Left: map — no padding, bleeds to edge ── */}
-                        <div className="w-full lg:w-3/5 shrink-0 px-32">
+                        {/* ── Left: map — order-2 en móvil, order-1 en desktop ── */}
+                        <div className="order-2 lg:order-1 w-full lg:w-3/5 shrink-0 px-4 sm:px-8 md:px-14 lg:px-16 xl:px-20">
                             <WorldMapClientOnly />
                         </div>
 
-                        {/* ── Right: text content ── */}
-                        <div className="w-full lg:w-2/5 flex flex-col items-start px-6 md:px-10 lg:pl-6 lg:pr-20">
+                        {/* ── Right: text content — order-1 en móvil, order-2 en desktop ── */}
+                        <div className="order-1 lg:order-2 w-full lg:w-2/5 flex flex-col items-center text-center lg:items-start lg:text-left px-4 sm:px-6 md:px-10 lg:pl-6 lg:pr-16 py-8 lg:py-0">
                             {/* Label */}
                             <p className="uppercase font-extrabold font-nunito text-sm tracking-[0.45em] bg-linear-to-r from-[#0ACE9E] to-[#079ACD] bg-clip-text text-transparent mb-5">
                                 Presencia Global
@@ -202,7 +202,7 @@ export default function HomePageContent() {
             <EcosistemasSection />
 
             {/* Resultados */}
-            <section className="relative py-24 px-6 md:px-10 overflow-hidden">
+            <section className="relative py-16 sm:py-20 lg:py-24 px-4 sm:px-6 md:px-10 overflow-hidden">
                 {/* Ambient glow */}
                 <div
                     className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-200 h-80 rounded-full opacity-10 blur-3xl"
@@ -309,7 +309,7 @@ export default function HomePageContent() {
 
                                     {/* Big number */}
                                     <div
-                                        className="font-nunito font-black text-7xl leading-none mb-6 bg-clip-text text-transparent"
+                                        className="font-nunito font-black text-5xl sm:text-6xl lg:text-7xl leading-none mb-6 bg-clip-text text-transparent"
                                         style={{
                                             backgroundImage: `linear-gradient(135deg, ${item.color} 0%, ${item.color}99 100%)`,
                                         }}
