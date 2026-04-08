@@ -203,7 +203,6 @@ export default function HomePageContent() {
 
             {/* Resultados */}
             <section className="relative py-16 sm:py-20 lg:py-24 px-4 sm:px-6 md:px-10 overflow-hidden">
-                {/* Ambient glow */}
                 <div
                     className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-200 h-80 rounded-full opacity-10 blur-3xl"
                     style={{
@@ -213,7 +212,6 @@ export default function HomePageContent() {
                 />
 
                 <div className="relative max-w-7xl mx-auto">
-                    {/* Header */}
                     <div className="text-center mb-14">
                         <p className="uppercase font-extrabold font-nunito text-sm tracking-[0.45em] bg-linear-to-r from-[#0ACE9E] to-[#079ACD] bg-clip-text text-transparent mb-4">
                             Resultados reales
@@ -237,7 +235,6 @@ export default function HomePageContent() {
                         />
                     </div>
 
-                    {/* Cards */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                         {[
                             {
@@ -277,7 +274,6 @@ export default function HomePageContent() {
                                 key={item.slug}
                                 className="relative flex flex-col rounded-3xl p-8 overflow-hidden bg-[#F5F4F0] border border-zinc-200 dark:border-0 shadow-lg dark:shadow-none"
                             >
-                                {/* Dark mode overlay con bg_atombio + glow */}
                                 <div
                                     className="absolute inset-0 rounded-3xl hidden dark:block pointer-events-none"
                                     style={{
@@ -288,9 +284,7 @@ export default function HomePageContent() {
                                         borderRadius: 'inherit',
                                     }}
                                 />
-                                {/* Content */}
                                 <div className="relative z-10 flex flex-col h-full">
-                                    {/* Category */}
                                     <div className="mb-6">
                                         <p
                                             className="font-nunito font-black text-lg"
@@ -302,8 +296,6 @@ export default function HomePageContent() {
                                             {item.subcategoria}
                                         </p>
                                     </div>
-
-                                    {/* Big number */}
                                     <div
                                         className="font-nunito font-black text-5xl sm:text-6xl lg:text-7xl leading-none mb-6 bg-clip-text text-transparent"
                                         style={{
@@ -312,14 +304,10 @@ export default function HomePageContent() {
                                     >
                                         {item.numero}
                                     </div>
-
-                                    {/* Divider */}
                                     <div
                                         className="h-px w-full mb-6 opacity-30"
                                         style={{ background: item.color }}
                                     />
-
-                                    {/* Description */}
                                     <p className="text-[#1a2b4a] dark:text-white text-base leading-relaxed">
                                         {item.desc}
                                     </p>
