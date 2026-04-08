@@ -84,19 +84,11 @@ export default function HomePageContent() {
                         </p>
 
                         <h1 className="font-nunito font-black tracking-tight mb-6">
-<<<<<<< HEAD
                             <span className="hero-title-line block text-4xl sm:text-5xl lg:text-7xl leading-[1.1] text-[#0D1B3E] dark:text-zinc-100">
-                                Conecta, atiende
-                            </span>
-                            <span className="hero-title-line block text-4xl sm:text-5xl lg:text-7xl leading-[1.1] text-[#0D1B3E] dark:text-zinc-100">
-                                y vende a
-=======
-                            <span className="block text-4xl sm:text-5xl lg:text-7xl leading-[1.1] text-[#0D1B3E] dark:text-zinc-100">
                                 Automatiza tu operación.
                             </span>
-                            <span className="block text-4xl sm:text-5xl lg:text-7xl leading-[1.1] text-[#0D1B3E] dark:text-zinc-100">
+                            <span className="hero-title-line block text-4xl sm:text-5xl lg:text-7xl leading-[1.1] text-[#0D1B3E] dark:text-zinc-100">
                                 Transforma tu empresa.
->>>>>>> ac7f39ab9338cad19127a1a5d6645c8af4dd9c00
                             </span>
                             <span
                                 className="hero-title-line block text-4xl sm:text-5xl lg:text-7xl leading-[1.1] bg-clip-text text-transparent"
