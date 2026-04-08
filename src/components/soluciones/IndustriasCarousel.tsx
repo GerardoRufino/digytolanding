@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 
 const INDUSTRIAS = [
     {
@@ -13,6 +14,7 @@ const INDUSTRIAS = [
             'Aportamos en el diseño de flujos de datos para lograr casos de uso con impacto en la colocación de productos, el recaudo de cartera y la automatización de procesos.',
         img: '/img/home/soluciones/finanzas.svg',
         glowColor: '#6366F1',
+        href: '/soluciones/finanzas',
     },
     {
         nombre: 'Salud & bienestar',
@@ -23,6 +25,7 @@ const INDUSTRIAS = [
             'Automatizamos la programación, confirmación y recordatorio de citas, seguimiento post-atención y resolución de dudas frecuentes sin saturar a tu personal.',
         img: '/img/home/soluciones/salud.svg',
         glowColor: '#10B981',
+        href: '/soluciones/salud-y-bienestar',
     },
     {
         nombre: 'Retail & e-commerce',
@@ -33,6 +36,7 @@ const INDUSTRIAS = [
             'Acompañamos a tus clientes en cada etapa del viaje de compra: consulta de catálogos en tiempo real, recuperación de carritos y soporte post-venta omnicanal.',
         img: '/img/home/soluciones/retail.svg',
         glowColor: '#F59E0B',
+        href: '/soluciones/retail',
     },
     {
         nombre: 'Restaurantes',
@@ -43,6 +47,7 @@ const INDUSTRIAS = [
             'Gestiona reservas y pedidos vía WhatsApp de forma automática, coordina entregas a domicilio y fideliza a tus clientes con atención al instante.',
         img: '/img/home/soluciones/restaurantes.svg',
         glowColor: '#EF4444',
+        href: '/soluciones/restaurantes',
     },
     {
         nombre: 'BPO & Contact Centers',
@@ -53,6 +58,7 @@ const INDUSTRIAS = [
             'Centraliza y escala la comunicación de tus campañas. Enruta interacciones inteligentemente y reduce tiempos de espera en altos volúmenes de contacto.',
         img: '/img/home/soluciones/bpo.svg',
         glowColor: '#8B5CF6',
+        href: '/soluciones/bpo',
     },
     {
         nombre: 'Fiscal & contable',
@@ -63,6 +69,7 @@ const INDUSTRIAS = [
             'Sincroniza y descarga facturas automáticamente, supervisa ingresos y egresos en tiempo real, y mantén siempre positiva tu opinión de cumplimiento fiscal.',
         img: '/img/home/soluciones/contable.svg',
         glowColor: '#0ACE9E',
+        href: '/soluciones/fiscal-y-contable',
     },
 ]
 
@@ -203,9 +210,37 @@ export default function IndustriasCarousel() {
                         <div className="h-px w-full bg-zinc-100 dark:bg-zinc-700/60 mb-5" />
 
                         {/* Description */}
-                        <p className="text-sm sm:text-base text-slate-600 dark:text-zinc-400 leading-relaxed">
+                        <p className="text-sm sm:text-base text-slate-600 dark:text-zinc-400 leading-relaxed mb-6">
                             {ind.descripcion}
                         </p>
+
+                        {/* CTA */}
+                        <div className="relative group/btn inline-block w-full">
+                            <div
+                                className="absolute -inset-1 rounded-xl blur-md opacity-0 group-hover/btn:opacity-40 transition-opacity duration-300 pointer-events-none"
+                                style={{ background: ind.glowColor }}
+                            />
+                            <Link
+                                href={ind.href}
+                                className="relative inline-flex w-full items-center justify-center gap-2 py-3 rounded-xl font-bold text-white text-sm transition-all duration-200 hover:scale-[1.02]"
+                                style={{ background: ind.glowColor }}
+                            >
+                                Conocer solución
+                                <svg
+                                    className="w-4 h-4 transition-transform duration-200 group-hover/btn:translate-x-1"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                    strokeWidth={2.5}
+                                >
+                                    <path
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"
+                                    />
+                                </svg>
+                            </Link>
+                        </div>
                     </div>
                 </div>
 

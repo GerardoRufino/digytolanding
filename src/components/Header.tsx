@@ -40,37 +40,37 @@ const navLinksData = [
                 items: [
                     {
                         nameKey: 'Finanzas',
-                        href: '/soluciones#finanzas',
+                        href: '/soluciones/finanzas',
                         icon: Landmark,
                         desc: 'Soluciones ágiles y seguras',
                     },
                     {
                         nameKey: 'Salud y Bienestar',
-                        href: '/soluciones#salud',
+                        href: '/soluciones/salud-y-bienestar',
                         icon: HeartPulse,
                         desc: 'Tecnología para el bienestar',
                     },
                     {
                         nameKey: 'Restaurantes',
-                        href: '/soluciones#restaurantes',
+                        href: '/soluciones/restaurantes',
                         icon: Utensils,
                         desc: 'Gestión y operación eficiente',
                     },
                     {
                         nameKey: 'Retail',
-                        href: '/soluciones#retail',
+                        href: '/soluciones/retail',
                         icon: ShoppingBag,
                         desc: 'Ventas y control de inventario',
                     },
                     {
                         nameKey: 'BPO',
-                        href: '/soluciones#bpo',
+                        href: '/soluciones/bpo',
                         icon: Headset,
                         desc: 'Optimización de procesos',
                     },
                     {
                         nameKey: 'Fiscal y contable',
-                        href: '/soluciones#fiscal',
+                        href: '/soluciones/fiscal-y-contable',
                         icon: Calculator,
                         desc: 'Control y cumplimiento',
                     },
@@ -81,25 +81,25 @@ const navLinksData = [
                 items: [
                     {
                         nameKey: 'Digybot',
-                        href: 'https://digybot.io/',
+                        href: '/soluciones/digybot',
                         icon: Bot,
                         desc: 'Asistente inteligente',
                     },
                     {
                         nameKey: 'DigyConta',
-                        href: '/digyconta.io',
+                        href: '/soluciones/mineria-de-datos',
                         icon: FileSpreadsheet,
                         desc: 'Contabilidad automatizada',
                     },
                     {
                         nameKey: 'Digyto 3C',
-                        href: '/productos#digyto-3c',
+                        href: '/soluciones/digyto-3c',
                         icon: ServerCog,
                         desc: 'Centro de control',
                     },
                     {
                         nameKey: 'CRMs',
-                        href: '/productos#crms',
+                        href: '/soluciones/crm',
                         icon: Users,
                         desc: 'Gestión y relación comercial',
                     },
@@ -404,7 +404,7 @@ export function Header() {
         <ReactCountryFlag
             countryCode={code}
             svg
-            className="!w-[2.25em] !h-[2.25em] md:!w-[2.5em] md:!h-[2.5em] object-cover rounded-full"
+            className="w-[2.25em]! h-[2.25em]! md:w-[2.5em]! md:h-[2.5em]! object-cover rounded-full"
             title={code}
         />
     )
@@ -423,7 +423,7 @@ export function Header() {
                 <div
                     className={`mx-auto flex items-center justify-between transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] pointer-events-auto ${
                         isScrolled
-                            ? 'max-w-[1400px] px-6 py-4 bg-white/10 dark:bg-black/20 backdrop-blur-2xl border border-white/20 dark:border-white/10 shadow-[0_8px_32px_rgba(7,154,205,0.15)] rounded-[2rem]'
+                            ? 'max-w-350 px-6 py-4 bg-white/10 dark:bg-black/20 backdrop-blur-2xl border border-white/20 dark:border-white/10 shadow-[0_8px_32px_rgba(7,154,205,0.15)] rounded-4xl'
                             : 'max-w-[100vw] px-6 sm:px-8 lg:px-12 py-4 bg-transparent border-transparent'
                     }`}
                 >
@@ -481,22 +481,38 @@ export function Header() {
                                     className="group/nav relative flex flex-col justify-center"
                                     onMouseEnter={() => handleNavHover(index, true)}
                                 >
-                                    <Link
-                                        href={item.href}
-                                        onClick={() => handleNavClick(index)}
-                                        className={`relative py-2 text-xs lg:text-sm font-bold uppercase tracking-widest transition-colors duration-300 ${
-                                            activeNav === index
-                                                ? 'text-slate-900 dark:text-white'
-                                                : 'text-slate-500 dark:text-zinc-400 hover:text-slate-800 dark:hover:text-zinc-200'
-                                        }`}
-                                    >
-                                        <span className="relative z-10 inline-flex items-center gap-1.5">
-                                            {item.name}
-                                            {item.hasDropdown && (
+                                    {item.hasMegaDropdown ? (
+                                        <button
+                                            onClick={() => handleNavClick(index)}
+                                            className={`relative py-2 text-xs lg:text-sm font-bold uppercase tracking-widest transition-colors duration-300 ${
+                                                activeNav === index
+                                                    ? 'text-slate-900 dark:text-white'
+                                                    : 'text-slate-500 dark:text-zinc-400 hover:text-slate-800 dark:hover:text-zinc-200'
+                                            }`}
+                                        >
+                                            <span className="relative z-10 inline-flex items-center gap-1.5">
+                                                {item.name}
                                                 <ChevronDown className="w-3.5 h-3.5 transition-transform duration-500 group-hover/nav:rotate-180" />
-                                            )}
-                                        </span>
-                                    </Link>
+                                            </span>
+                                        </button>
+                                    ) : (
+                                        <Link
+                                            href={item.href}
+                                            onClick={() => handleNavClick(index)}
+                                            className={`relative py-2 text-xs lg:text-sm font-bold uppercase tracking-widest transition-colors duration-300 ${
+                                                activeNav === index
+                                                    ? 'text-slate-900 dark:text-white'
+                                                    : 'text-slate-500 dark:text-zinc-400 hover:text-slate-800 dark:hover:text-zinc-200'
+                                            }`}
+                                        >
+                                            <span className="relative z-10 inline-flex items-center gap-1.5">
+                                                {item.name}
+                                                {item.hasDropdown && (
+                                                    <ChevronDown className="w-3.5 h-3.5 transition-transform duration-500 group-hover/nav:rotate-180" />
+                                                )}
+                                            </span>
+                                        </Link>
+                                    )}
 
                                     {item.hasDropdown &&
                                         !item.hasMegaDropdown &&
