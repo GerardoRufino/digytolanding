@@ -277,7 +277,7 @@ export default function HomePageContent() {
                                 <div
                                     className="absolute inset-0 rounded-3xl hidden dark:block pointer-events-none"
                                     style={{
-                                        backgroundImage: 'url(/img/home/bg_atombio.png)',
+                                        backgroundImage: 'url(/img/backgrounds/bg_atombio.png)',
                                         backgroundSize: 'cover',
                                         backgroundPosition: 'center',
                                         boxShadow: `0 2px 0px 0 ${item.color}55 inset, 0 -1px 0px 0 rgba(255,255,255,0.04) inset, 0 8px 40px -8px ${item.color}33, 0 1px 0 0 rgba(255,255,255,0.10)`,
