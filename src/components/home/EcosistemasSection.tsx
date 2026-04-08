@@ -117,6 +117,7 @@ export default function EcosistemasSection() {
                                             width={130}
                                             height={36}
                                             className="object-contain"
+                                            style={{ width: 130, height: 'auto' }}
                                         />
                                     ) : p.headerIcon ? (
                                         <div className="flex items-center gap-2.5">
@@ -125,6 +126,7 @@ export default function EcosistemasSection() {
                                                     src={p.headerIcon}
                                                     alt={p.titulo}
                                                     fill
+                                                    sizes="32px"
                                                     className="object-contain"
                                                 />
                                             </div>
@@ -161,6 +163,7 @@ export default function EcosistemasSection() {
                                         src={p.logoIcon}
                                         alt={p.titulo}
                                         fill
+                                        sizes="208px"
                                         className={`object-contain ${p.slug === 'digybot' ? 'p-0' : p.slug === 'digyconta' ? 'p-12' : 'p-10'}`}
                                         style={
                                             p.slug === 'digyto-3c' || p.slug === 'crms'

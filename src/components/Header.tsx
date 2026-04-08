@@ -8,7 +8,6 @@ import { useTheme } from 'next-themes'
 import Image from 'next/image'
 import Link from 'next/link'
 import { translations, type LanguageCode } from '@/lib/translations'
-import ReactCountryFlag from 'react-country-flag'
 
 const navLinksData = [
     { translationKey: 'home', href: '/' },
@@ -405,11 +404,9 @@ export function Header() {
                             className="group hidden md:flex items-center gap-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-[#079ACD] dark:hover:text-white transition-colors duration-300"
                         >
                             <div className="lang-flag w-8 h-8 rounded-full overflow-hidden flex items-center justify-center shadow-sm border border-black/10 dark:border-white/10 transition-transform duration-300 group-hover:scale-110">
-                                <ReactCountryFlag
-                                    countryCode={currentLang === 'es' ? 'MX' : 'US'}
-                                    svg
-                                    style={{ width: '2.5em', height: '2.5em', objectFit: 'cover' }}
-                                />
+                                <span className="text-xl leading-none">
+                                    {currentLang === 'es' ? '🇲🇽' : '🇺🇸'}
+                                </span>
                             </div>
                             <span className="lang-text uppercase font-bold tracking-wider">
                                 {currentLang}
@@ -580,15 +577,9 @@ export function Header() {
                                 className="group flex-1 flex items-center justify-center gap-3 py-2 text-slate-700 dark:text-slate-200 hover:text-[#079ACD] dark:hover:text-white transition-colors duration-300"
                             >
                                 <div className="lang-flag w-8 h-8 rounded-full overflow-hidden flex items-center justify-center shadow-sm border border-black/10 dark:border-white/10 transition-transform duration-300 group-hover:scale-110">
-                                    <ReactCountryFlag
-                                        countryCode={currentLang === 'es' ? 'MX' : 'US'}
-                                        svg
-                                        style={{
-                                            width: '2.5em',
-                                            height: '2.5em',
-                                            objectFit: 'cover',
-                                        }}
-                                    />
+                                    <span className="text-xl leading-none">
+                                        {currentLang === 'es' ? '🇲🇽' : '🇺🇸'}
+                                    </span>
                                 </div>
                                 <span className="lang-text uppercase font-bold text-sm tracking-wider">
                                     {currentLang}
