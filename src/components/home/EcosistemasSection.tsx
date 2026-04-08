@@ -99,7 +99,7 @@ export default function EcosistemasSection() {
                         {PRODUCTOS.map((p) => (
                             <div
                                 key={p.slug}
-                                className="producto-card group relative w-full flex flex-col items-center text-center rounded-3xl p-7 bg-[#F5F4F0] border border-zinc-200 shadow-lg dark:border-transparent dark:shadow-none"
+                                className="producto-card group relative w-full flex flex-col items-center text-center rounded-3xl p-7 bg-[#F5F4F0] border border-zinc-200 dark:border-0 shadow-lg dark:shadow-none"
                                 style={
                                     {
                                         // dark mode styles applied via inline for dynamic glow color
