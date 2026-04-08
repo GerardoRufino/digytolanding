@@ -71,7 +71,7 @@ export default function HomePageContent() {
                         </div>
                     </div>
 
-                    <div className="flex-1 flex items-end justify-center lg:justify-end w-full relative self-end overflow-hidden -mt-4 sm:mt-0">
+                    <div className="flex-1 flex items-end justify-center lg:justify-end w-full relative self-end -mt-4 sm:mt-0">
                         {/* Glow blanco detrás del hombre — solo visible en dark mode */}
                         <div
                             className="absolute hidden dark:block pointer-events-none"
@@ -275,24 +275,20 @@ export default function HomePageContent() {
                         ].map((item) => (
                             <div
                                 key={item.slug}
-                                className="relative flex flex-col rounded-3xl p-8 overflow-hidden"
-                                style={{
-                                    background: '#0b1929',
-                                    border: `1px solid ${item.color}33`,
-                                    boxShadow: `0 2px 0px 0 ${item.color}55 inset, 0 8px 40px -8px ${item.color}33, 0 1px 0 0 rgba(255,255,255,0.10)`,
-                                }}
+                                className="relative flex flex-col rounded-3xl p-8 overflow-hidden bg-[#F5F4F0] border border-zinc-200 dark:border-0 shadow-lg dark:shadow-none"
                             >
-                                {/* Background image layer */}
+                                {/* Dark mode overlay con bg_atombio + glow */}
                                 <div
-                                    className="absolute inset-0 rounded-3xl"
+                                    className="absolute inset-0 rounded-3xl hidden dark:block pointer-events-none"
                                     style={{
                                         backgroundImage: 'url(/img/home/bg_atombio.png)',
                                         backgroundSize: 'cover',
                                         backgroundPosition: 'center',
-                                        opacity: 0.5,
+                                        boxShadow: `0 2px 0px 0 ${item.color}55 inset, 0 -1px 0px 0 rgba(255,255,255,0.04) inset, 0 8px 40px -8px ${item.color}33, 0 1px 0 0 rgba(255,255,255,0.10)`,
+                                        borderRadius: 'inherit',
                                     }}
                                 />
-                                {/* Content — above bg */}
+                                {/* Content */}
                                 <div className="relative z-10 flex flex-col h-full">
                                     {/* Category */}
                                     <div className="mb-6">
@@ -302,7 +298,7 @@ export default function HomePageContent() {
                                         >
                                             {item.categoria}
                                         </p>
-                                        <p className="text-zinc-400 text-xs uppercase tracking-widest font-semibold mt-0.5">
+                                        <p className="text-zinc-500 dark:text-zinc-400 text-xs uppercase tracking-widest font-semibold mt-0.5">
                                             {item.subcategoria}
                                         </p>
                                     </div>
@@ -324,7 +320,7 @@ export default function HomePageContent() {
                                     />
 
                                     {/* Description */}
-                                    <p className="text-white text-base leading-relaxed">
+                                    <p className="text-[#1a2b4a] dark:text-white text-base leading-relaxed">
                                         {item.desc}
                                     </p>
                                 </div>
