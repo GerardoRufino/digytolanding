@@ -404,7 +404,7 @@ export function Header() {
         <ReactCountryFlag
             countryCode={code}
             svg
-            className="w-[2.25em]! h-[2.25em]! md:w-[2.5em]! md:h-[2.5em]! object-cover rounded-full"
+            className="!w-[1.75em] !h-[1.3em] md:!w-[2em] md:!h-[1.5em] object-cover rounded-sm"
             title={code}
         />
     )
@@ -478,7 +478,7 @@ export function Header() {
                                     ref={(el) => {
                                         navItemsRef.current[index] = el
                                     }}
-                                    className="group/nav relative flex flex-col justify-center"
+                                    className="group/nav relative flex flex-col justify-center h-fit w-fit"
                                     onMouseEnter={() => handleNavHover(index, true)}
                                 >
                                     {item.hasMegaDropdown ? (
@@ -492,7 +492,9 @@ export function Header() {
                                         >
                                             <span className="relative z-10 inline-flex items-center gap-1.5">
                                                 {item.name}
-                                                <ChevronDown className="w-3.5 h-3.5 transition-transform duration-500 group-hover/nav:rotate-180" />
+                                                {item.hasDropdown && (
+                                                    <ChevronDown className="w-3.5 h-3.5 transition-transform duration-500 group-hover/nav:rotate-180" />
+                                                )}
                                             </span>
                                         </button>
                                     ) : (
@@ -606,7 +608,7 @@ export function Header() {
                                                                 }}
                                                                 className={`w-full grid grid-cols-2 gap-y-8 gap-x-6 transition-opacity duration-300 ease-in-out ${
                                                                     activeMegaTab === gIdx
-                                                                        ? 'opacity-100 pointer-events-auto z-10'
+                                                                        ? 'opacity-100 z-10'
                                                                         : 'opacity-0 pointer-events-none z-0'
                                                                 }`}
                                                             >
@@ -748,7 +750,7 @@ export function Header() {
             {/* Mobile Menu Sidebar */}
             <div
                 ref={mobileMenuRef}
-                className="fixed top-0 right-0 bottom-0 w-[85vw] max-w-sm z-50 lg:hidden flex flex-col justify-start overflow-y-auto opacity-0 pointer-events-none invisible translate-x-full shadow-2xl rounded-l-[2rem] bg-white/98 dark:bg-slate-900/98 backdrop-blur-[25px] border-l border-black/10 dark:border-white/10"
+                className="fixed top-0 right-0 bottom-0 w-[75vw] max-w-[18rem] z-50 lg:hidden flex flex-col justify-start overflow-y-auto opacity-0 pointer-events-none invisible translate-x-full shadow-2xl rounded-l-[2rem] bg-white/98 dark:bg-slate-900/98 backdrop-blur-[25px] border-l border-black/10 dark:border-white/10"
             >
                 {/* Decorative blobs for Sidebar */}
                 <div className="absolute top-0 right-0 w-40 h-40 rounded-full opacity-20 blur-3xl pointer-events-none bg-[#079ACD]" />
@@ -765,12 +767,12 @@ export function Header() {
                     </button>
                 </div>
 
-                <nav className="relative flex flex-col items-start gap-4 w-full px-8 pt-8 pb-12 flex-1">
+                <nav className="relative flex flex-col items-start gap-4 w-full px-6 pt-6 pb-12 flex-1">
                     {navItems.map((item, index) => (
                         <div key={item.name} className="w-full">
                             {item.hasDropdown ? (
                                 <button
-                                    className="mobile-item relative w-full flex items-center justify-between text-left py-4 text-2xl font-bold uppercase tracking-widest transition-all text-[#0D1B3E] dark:text-zinc-100 hover:text-[#079ACD] border-b border-black/5 dark:border-white/5"
+                                    className="mobile-item relative w-full flex items-center justify-between text-left py-3 text-lg sm:text-lg font-bold uppercase tracking-widest transition-all text-[#0D1B3E] dark:text-zinc-100 hover:text-[#079ACD] border-b border-black/5 dark:border-white/5"
                                     onClick={() => {
                                         setExpandedMobileNav(
                                             expandedMobileNav === index ? null : index,
@@ -789,7 +791,7 @@ export function Header() {
                             ) : (
                                 <Link
                                     href={item.href}
-                                    className="mobile-item relative w-full flex items-center justify-between text-left py-4 text-2xl font-bold uppercase tracking-widest transition-all text-[#0D1B3E] dark:text-zinc-100 hover:text-[#079ACD] border-b border-black/5 dark:border-white/5"
+                                    className="mobile-item relative w-full flex items-center justify-between text-left py-3 text-lg sm:text-lg font-bold uppercase tracking-widest transition-all text-[#0D1B3E] dark:text-zinc-100 hover:text-[#079ACD] border-b border-black/5 dark:border-white/5"
                                     onClick={() => {
                                         handleNavClick(index)
                                         toggleMenu()
@@ -827,15 +829,15 @@ export function Header() {
                                                     className="mobile-item flex items-center justify-between text-slate-600 dark:text-slate-400 hover:text-[#079ACD] dark:hover:text-white transition-all group/mobilesub"
                                                 >
                                                     <div className="flex flex-col">
-                                                        <span className="text-[18px] font-bold text-[#0D1B3E] dark:text-zinc-200 group-hover/mobilesub:text-[#079ACD] transition-colors mb-1">
+                                                        <span className="text-[16px] font-bold text-[#0D1B3E] dark:text-zinc-200 group-hover/mobilesub:text-[#079ACD] transition-colors mb-1">
                                                             {sub.nameKey}
                                                         </span>
-                                                        <span className="text-[13px] text-slate-500 font-medium leading-snug pr-4">
+                                                        <span className="text-[12px] text-slate-500 font-medium leading-snug pr-4">
                                                             {sub.desc}
                                                         </span>
                                                     </div>
                                                     <div className="flex-none p-2.5 rounded-full bg-slate-100 dark:bg-white/5 text-slate-400 group-hover/mobilesub:bg-[#079ACD]/10 group-hover/mobilesub:text-[#079ACD] transition-colors">
-                                                        <IconComp className="w-5 h-5" />
+                                                        <IconComp className="w-4 h-4" />
                                                     </div>
                                                 </Link>
                                             )
@@ -873,15 +875,15 @@ export function Header() {
                                                                 className="mobile-item flex items-center justify-between px-2 text-slate-600 dark:text-slate-400 hover:text-[#079ACD] dark:hover:text-white transition-all group/mobilesub"
                                                             >
                                                                 <div className="flex flex-col pr-4">
-                                                                    <span className="text-[16px] font-bold text-[#0D1B3E] dark:text-zinc-200 group-hover/mobilesub:text-[#079ACD] transition-colors mb-0.5">
+                                                                    <span className="text-[15px] font-bold text-[#0D1B3E] dark:text-zinc-200 group-hover/mobilesub:text-[#079ACD] transition-colors mb-0.5">
                                                                         {sub.nameKey}
                                                                     </span>
-                                                                    <span className="text-[13px] text-slate-500 font-medium leading-tight">
+                                                                    <span className="text-[12px] text-slate-500 font-medium leading-tight">
                                                                         {sub.desc}
                                                                     </span>
                                                                 </div>
                                                                 <div className="flex-none p-2 rounded-full bg-slate-100 dark:bg-white/5 text-slate-400 group-hover/mobilesub:bg-[#079ACD]/10 group-hover/mobilesub:text-[#079ACD] transition-colors">
-                                                                    <IconComp className="w-5 h-5" />
+                                                                    <IconComp className="w-4 h-4" />
                                                                 </div>
                                                             </Link>
                                                         )

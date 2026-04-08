@@ -3,7 +3,10 @@
 import { useEffect, useRef } from 'react'
 import { ComposableMap, Geographies, Geography, Marker } from 'react-simple-maps'
 import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import styles from './WorldMap.module.css'
+
+gsap.registerPlugin(ScrollTrigger)
 
 const GEO_URL = 'https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json'
 
@@ -99,12 +102,22 @@ export default function WorldMap() {
     const markerRefs = useRef<(SVGGElement | null)[]>([])
 
     useEffect(() => {
+        if (!mapRef.current) return
+
         // Hide all pins initially
         markerRefs.current.forEach((m) => {
             if (m) gsap.set(m, { scale: 0, opacity: 0, svgOrigin: '0 0' })
         })
 
-        const tl = gsap.timeline({ delay: 0.5 })
+        const tl = gsap.timeline({
+            paused: true,
+            scrollTrigger: {
+                trigger: mapRef.current,
+                start: 'top 80%',
+                once: true,
+                onEnter: () => tl.play(),
+            },
+        })
 
         // Sequentially light up each country
         ANIMATION_ORDER.forEach((id, i) => {
@@ -137,6 +150,7 @@ export default function WorldMap() {
         })
 
         return () => {
+            tl.scrollTrigger?.kill()
             tl.kill()
         }
     }, [])
