@@ -31,6 +31,7 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
             suppressHydrationWarning
             className={`${jakarta.variable} ${nunito.variable}`}
         >
+            <link rel="icon" href="logos/favicon.ico" />
             <body className="font-jakarta bg-white text-zinc-900 antialiased min-h-screen dark:bg-[#0F172D] dark:text-zinc-100 transition-colors duration-300">
                 <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
                     <Header />

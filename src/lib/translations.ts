@@ -2,9 +2,11 @@ export const translations = {
     es: {
         nav: {
             home: 'Inicio',
-            about: 'Nosotros',
+            about: 'Conócenos',
             solutions: 'Soluciones',
+            services: 'Servicios',
             cases: 'Casos de Éxito',
+            careers: 'Únete al Equipo',
         },
         actions: {
             contact: 'Contáctanos',
@@ -15,7 +17,9 @@ export const translations = {
             home: 'Home',
             about: 'About Us',
             solutions: 'Solutions',
+            services: 'Services',
             cases: 'Success Stories',
+            careers: 'Join our Team',
         },
         actions: {
             contact: 'Contact Us',
