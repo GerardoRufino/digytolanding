@@ -76,22 +76,22 @@ export default function HomePageContent() {
     return (
         <main ref={heroRef} className="flex flex-col w-full overflow-x-clip">
             {/* Hero */}
-            <section className="flex items-center px-4 sm:px-6 lg:px-10 pt-6 pb-0 lg:py-0 lg:h-[calc(100vh-10rem)]">
-                <div className="w-full h-full mx-auto flex flex-col lg:flex-row items-center gap-0 lg:gap-16 xl:gap-24">
-                    <div className="flex flex-col items-center text-center lg:items-start lg:text-left justify-center flex-1 lg:-mt-16 lg:ml-10 xl:ml-20">
+            <section className="flex items-center px-4 sm:px-6 lg:px-10 pt-10 pb-0 lg:py-16 lg:min-h-[calc(100vh-10rem)]">
+                <div className="w-full h-full mx-auto flex flex-col lg:flex-row items-center gap-10 lg:gap-10 xl:gap-20">
+                    <div className="flex flex-col items-center text-center lg:items-start lg:text-left justify-center flex-1 lg:ml-10 xl:ml-20">
                         <p className="hero-label uppercase font-extrabold font-nunito text-xs sm:text-sm tracking-[0.35em] sm:tracking-[0.45em] bg-linear-to-r from-[#0ACE9E] to-[#079ACD] bg-clip-text text-transparent mb-4 sm:mb-5">
                             Transformación Digital Empresarial
                         </p>
 
                         <h1 className="font-nunito font-black tracking-tight mb-6">
-                            <span className="hero-title-line block text-4xl sm:text-5xl lg:text-7xl leading-[1.1] text-[#0D1B3E] dark:text-zinc-100">
+                            <span className="hero-title-line block text-4xl sm:text-5xl lg:text-6xl xl:text-7xl leading-[1.1] text-[#0D1B3E] dark:text-zinc-100">
                                 Automatiza tu operación.
                             </span>
-                            <span className="hero-title-line block text-4xl sm:text-5xl lg:text-7xl leading-[1.1] text-[#0D1B3E] dark:text-zinc-100">
+                            <span className="hero-title-line block text-4xl sm:text-5xl lg:text-6xl xl:text-7xl leading-[1.1] text-[#0D1B3E] dark:text-zinc-100">
                                 Transforma tu empresa.
                             </span>
                             <span
-                                className="hero-title-line block text-4xl sm:text-5xl lg:text-7xl leading-[1.1] bg-clip-text text-transparent"
+                                className="hero-title-line block text-4xl sm:text-5xl lg:text-6xl xl:text-7xl leading-[1.1] bg-clip-text text-transparent"
                                 style={{
                                     backgroundImage:
                                         'linear-gradient(135deg, #0ACE3C 10%, #079ACD 100%)',
@@ -150,7 +150,7 @@ export default function HomePageContent() {
                         <img
                             src="/img/home/hero.svg"
                             alt="Digyto Hero"
-                            className="hero-image h-[45vh] sm:h-[55vh] lg:h-[82vh] w-auto max-w-full lg:max-w-none object-contain object-bottom relative z-10 block"
+                            className="hero-image h-[45vh] sm:h-[55vh] lg:h-auto lg:max-h-[75vh] w-auto max-w-full lg:max-w-none object-contain object-bottom relative z-10 block"
                         />
                     </div>
                 </div>
