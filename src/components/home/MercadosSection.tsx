@@ -11,7 +11,7 @@ const MERCADOS = [
         subtitulo: 'Interacciones seguras, ágiles y confidenciales.',
         metrica: '+85%',
         metricaLabel: 'de agilidad en procesos',
-        img: '/img/home/soluciones/finanzas.svg',
+        img: '/img/home/soluciones/finanzas.jpg',
         glowColor: '#6366F1',
         parrafo:
             'Transforma la relación con tus usuarios garantizando el cumplimiento normativo. Automatiza procesos clave como la pre-calificación de créditos, el onboarding digital, recordatorios de cobranza y consultas de saldo con la máxima seguridad.',
@@ -37,7 +37,7 @@ const MERCADOS = [
         titulo: 'Salud y Bienestar',
         subtitulo: 'Atención médica centrada en el paciente.',
         metrica: 'Citas 24/7',
-        img: '/img/home/soluciones/salud.svg',
+        img: '/img/home/soluciones/salud.jpg',
         glowColor: '#10B981',
         metricaLabel: 'sin intervención humana',
         parrafo:
@@ -65,7 +65,7 @@ const MERCADOS = [
         subtitulo: 'Acelera tus pedidos y mejora la experiencia de tus comensales.',
         metrica: '+40%',
         metricaLabel: 'de incremento en ventas',
-        img: '/img/home/soluciones/restaurantes.svg',
+        img: '/img/home/soluciones/restaurantes.jpg',
         glowColor: '#EF4444',
         parrafo:
             'Agiliza la toma de pedidos a través de WhatsApp y redes sociales. Gestiona reservas de forma automática, coordina entregas a domicilio y ofrece un servicio al cliente instantáneo que fideliza a tus compradores.',
@@ -88,7 +88,7 @@ const MERCADOS = [
         subtitulo: 'Multiplica tus cierres de venta y fideliza a tus clientes.',
         metrica: '+50%',
         metricaLabel: 'en conversión al instante',
-        img: '/img/home/soluciones/retail.svg',
+        img: '/img/home/soluciones/retail.jpg',
         glowColor: '#F59E0B',
         parrafo:
             'Acompaña a tus compradores en cada paso de su viaje. Automatiza la consulta de catálogos e inventarios en tiempo real, recupera carritos abandonados y brinda un soporte post-venta omnicanal impecable.',
@@ -115,7 +115,7 @@ const MERCADOS = [
         subtitulo: 'Infraestructura robusta para atención masiva.',
         metrica: '100%',
         metricaLabel: 'operación omnicanal sin interrupciones',
-        img: '/img/home/soluciones/bpo.svg',
+        img: '/img/home/soluciones/bpo.jpg',
         glowColor: '#8B5CF6',
         parrafo:
             'Centraliza y escala la comunicación de tus campañas corporativas. Enruta interacciones inteligentemente y dota a tus agentes de las herramientas tecnológicas necesarias para reducir tiempos de espera en altos volúmenes de soporte técnico.',
@@ -142,7 +142,7 @@ const MERCADOS = [
         subtitulo: 'Control total de tu cumplimiento ante el SAT.',
         metrica: '100%',
         metricaLabel: 'trazabilidad en CFDI',
-        img: '/img/home/soluciones/contable.svg',
+        img: '/img/home/soluciones/contable.jpg',
         glowColor: '#0ACE9E',
         parrafo:
             'Optimiza la gestión administrativa de tu despacho o empresa. Sincroniza y descarga facturas automáticamente, supervisa ingresos y egresos en tiempo real, y asegura que la opinión de cumplimiento fiscal siempre esté positiva.',
@@ -266,19 +266,19 @@ export default function MercadosSection() {
                         style={{ animation: 'fadeSlideUp 0.3s ease both' }}
                     >
                         {/* Image with glow */}
-                        <div className="relative flex items-center justify-center bg-slate-50 dark:bg-zinc-800/40 py-10 px-6 overflow-hidden">
-                            <div
-                                className="absolute inset-0 pointer-events-none"
-                                style={{
-                                    background: `radial-gradient(ellipse at 50% 60%, ${m.glowColor}55 0%, ${m.glowColor}22 40%, transparent 70%)`,
-                                }}
-                            />
+                        <div className="relative w-full h-96 overflow-hidden">
                             <Image
                                 src={m.img}
                                 alt={m.titulo}
-                                width={280}
-                                height={220}
-                                className="relative z-10 w-64 h-auto object-contain drop-shadow-xl"
+                                fill
+                                sizes="100vw"
+                                className="object-cover"
+                            />
+                            <div
+                                className="absolute inset-0 pointer-events-none"
+                                style={{
+                                    background: `radial-gradient(ellipse at 50% 60%, ${m.glowColor}33 0%, transparent 70%)`,
+                                }}
                             />
                         </div>
 
@@ -461,36 +461,20 @@ export default function MercadosSection() {
                                     </div>
                                 </div>
 
-                                {/* Right: image + metric */}
+                                {/* Right: image */}
                                 <div
-                                    className="shrink-0 flex flex-col items-center justify-between rounded-2xl overflow-hidden text-center w-52"
+                                    className="shrink-0 relative rounded-2xl overflow-hidden w-72 h-80"
                                     style={{
-                                        background:
-                                            'linear-gradient(135deg, rgba(10,206,60,0.06) 0%, rgba(7,154,205,0.10) 100%)',
                                         border: '1.5px solid rgba(10,206,156,0.25)',
                                     }}
                                 >
                                     <Image
                                         src={item.img}
                                         alt={item.titulo}
-                                        width={208}
-                                        height={160}
-                                        className="w-full object-contain p-3"
+                                        fill
+                                        sizes="208px"
+                                        className="object-cover"
                                     />
-                                    <div className="px-4 pb-5 pt-1">
-                                        <span
-                                            className="font-nunito font-black text-xl md:text-2xl leading-tight bg-clip-text text-transparent"
-                                            style={{
-                                                backgroundImage:
-                                                    'linear-gradient(135deg, #0ACE3C 10%, #079ACD 100%)',
-                                            }}
-                                        >
-                                            {item.metrica}
-                                        </span>
-                                        <span className="block mt-2 text-xs uppercase tracking-widest font-semibold text-slate-400 dark:text-zinc-500">
-                                            Impacto clave
-                                        </span>
-                                    </div>
                                 </div>
                             </div>
                         ))}

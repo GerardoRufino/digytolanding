@@ -84,11 +84,19 @@ export default function HomePageContent() {
                         </p>
 
                         <h1 className="font-nunito font-black tracking-tight mb-6">
+<<<<<<< HEAD
                             <span className="hero-title-line block text-4xl sm:text-5xl lg:text-7xl leading-[1.1] text-[#0D1B3E] dark:text-zinc-100">
                                 Conecta, atiende
                             </span>
                             <span className="hero-title-line block text-4xl sm:text-5xl lg:text-7xl leading-[1.1] text-[#0D1B3E] dark:text-zinc-100">
                                 y vende a
+=======
+                            <span className="block text-4xl sm:text-5xl lg:text-7xl leading-[1.1] text-[#0D1B3E] dark:text-zinc-100">
+                                Automatiza tu operación.
+                            </span>
+                            <span className="block text-4xl sm:text-5xl lg:text-7xl leading-[1.1] text-[#0D1B3E] dark:text-zinc-100">
+                                Transforma tu empresa.
+>>>>>>> ac7f39ab9338cad19127a1a5d6645c8af4dd9c00
                             </span>
                             <span
                                 className="hero-title-line block text-4xl sm:text-5xl lg:text-7xl leading-[1.1] bg-clip-text text-transparent"
@@ -97,7 +105,7 @@ export default function HomePageContent() {
                                         'linear-gradient(135deg, #0ACE3C 10%, #079ACD 100%)',
                                 }}
                             >
-                                escala global.
+                                Crece sin límites.
                             </span>
                         </h1>
 
@@ -177,12 +185,12 @@ export default function HomePageContent() {
                         <div className="global-presence-content order-1 lg:order-2 w-full lg:w-2/5 flex flex-col items-center text-center lg:items-start lg:text-left px-4 sm:px-6 md:px-10 lg:pl-6 lg:pr-16 py-8 lg:py-0">
                             {/* Label */}
                             <p className="uppercase font-extrabold font-nunito text-sm tracking-[0.45em] bg-linear-to-r from-[#0ACE9E] to-[#079ACD] bg-clip-text text-transparent mb-5">
-                                Presencia Global
+                                Presencia Internacional
                             </p>
 
                             {/* Headline */}
                             <h2 className="font-nunito font-black text-4xl sm:text-5xl lg:text-5xl leading-[1.1] text-[#0D1B3E] dark:text-zinc-100 mb-6">
-                                Conecta y vende en el{' '}
+                                Opera, escala y crece{' '}
                                 <span
                                     className="bg-clip-text text-transparent inline-block"
                                     style={{
@@ -190,7 +198,7 @@ export default function HomePageContent() {
                                             'linear-gradient(135deg, #0ACE3C 10%, #079ACD 100%)',
                                     }}
                                 >
-                                    mercado internacional.
+                                    desde cualquier país.
                                 </span>
                             </h2>
 
