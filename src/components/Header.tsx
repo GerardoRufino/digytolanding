@@ -81,13 +81,13 @@ const navLinksData = [
                 items: [
                     {
                         nameKey: 'Digybot',
-                        href: '/soluciones/digybot',
+                        href: 'https://digybot.io',
                         icon: Bot,
                         desc: 'Asistente inteligente',
                     },
                     {
                         nameKey: 'DigyConta',
-                        href: '/soluciones/mineria-de-datos',
+                        href: 'https://digyconta.io',
                         icon: FileSpreadsheet,
                         desc: 'Contabilidad automatizada',
                     },
@@ -618,6 +618,20 @@ export function Header() {
                                                                         <Link
                                                                             key={sIdx}
                                                                             href={sub.href}
+                                                                            target={
+                                                                                sub.href.startsWith(
+                                                                                    'http',
+                                                                                )
+                                                                                    ? '_blank'
+                                                                                    : undefined
+                                                                            }
+                                                                            rel={
+                                                                                sub.href.startsWith(
+                                                                                    'http',
+                                                                                )
+                                                                                    ? 'noopener noreferrer'
+                                                                                    : undefined
+                                                                            }
                                                                             className="group/subitem flex flex-col items-start transition-all duration-300 hover:-translate-y-0.5"
                                                                         >
                                                                             <div className="flex items-center gap-3 mb-1">
@@ -869,6 +883,16 @@ export function Header() {
                                                             <Link
                                                                 key={sIdx}
                                                                 href={sub.href}
+                                                                target={
+                                                                    sub.href.startsWith('http')
+                                                                        ? '_blank'
+                                                                        : undefined
+                                                                }
+                                                                rel={
+                                                                    sub.href.startsWith('http')
+                                                                        ? 'noopener noreferrer'
+                                                                        : undefined
+                                                                }
                                                                 onClick={() => {
                                                                     toggleMenu()
                                                                 }}
