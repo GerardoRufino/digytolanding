@@ -552,7 +552,7 @@ export function Header() {
                         <Link
                             key={item.name}
                             href={item.href}
-                            className="mobile-item relative w-full text-left py-4 text-2xl font-bold uppercase tracking-widest transition-all text-slate-800 dark:text-zinc-100 hover:text-[#079ACD] border-b border-black/5 dark:border-white/5"
+                            className="mobile-item relative w-full text-left py-4 text-2xl font-bold uppercase tracking-widest transition-all text-[#0D1B3E] dark:text-zinc-100 hover:text-[#079ACD] border-b border-black/5 dark:border-white/5"
                             onClick={() => {
                                 handleNavClick(index)
                                 toggleMenu()

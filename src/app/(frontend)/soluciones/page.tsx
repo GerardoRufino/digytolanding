@@ -17,7 +17,7 @@ export default function SolucionesPage() {
                     <p className="hero-title-line uppercase font-extrabold font-nunito text-base md:text-xl tracking-[0.5em] bg-gradient-to-r from-[#0ACE9E] to-[#079ACD] bg-clip-text text-transparent">
                         Nuestras Soluciones
                     </p>
-                    <h1 className="hero-title-line text-4xl md:text-5xl lg:text-6xl font-extrabold font-nunito tracking-tight text-slate-800 dark:text-zinc-100 leading-tight mt-3 max-w-4xl">
+                    <h1 className="hero-title-line text-4xl md:text-5xl lg:text-6xl font-extrabold font-nunito tracking-tight text-[#0D1B3E] dark:text-zinc-100 leading-tight mt-3 max-w-4xl">
                         Tecnología diseñada para escalar tu negocio
                     </h1>
                 </div>

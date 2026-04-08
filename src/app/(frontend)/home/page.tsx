@@ -22,10 +22,10 @@ export default function HomePageContent() {
                         </p>
 
                         <h1 className="font-nunito font-black tracking-tight mb-6">
-                            <span className="block text-5xl sm:text-[2.5rem] lg:text-7xl leading-[1.1] text-slate-800 dark:text-zinc-100">
+                            <span className="block text-5xl sm:text-[2.5rem] lg:text-7xl leading-[1.1] text-[#0D1B3E] dark:text-zinc-100">
                                 Conecta, atiende
                             </span>
-                            <span className="block text-5xl sm:text-[2.5rem] lg:text-7xl leading-[1.1] text-slate-800 dark:text-zinc-100">
+                            <span className="block text-5xl sm:text-[2.5rem] lg:text-7xl leading-[1.1] text-[#0D1B3E] dark:text-zinc-100">
                                 y vende a
                             </span>
                             <span
@@ -64,18 +64,31 @@ export default function HomePageContent() {
                             </Link>
                             <Link
                                 href="/nosotros"
-                                className="w-full sm:w-auto inline-flex justify-center items-center px-8 py-4 rounded-xl font-bold text-sm text-slate-800 dark:text-zinc-100 border-2 border-zinc-200 dark:border-zinc-700 hover:border-[#0ACE3C] transition-colors duration-300"
+                                className="w-full sm:w-auto inline-flex justify-center items-center px-8 py-4 rounded-xl font-bold text-sm text-[#0D1B3E] dark:text-zinc-100 border-2 border-zinc-200 dark:border-zinc-700 hover:border-[#0ACE3C] transition-colors duration-300"
                             >
                                 Conocer el equipo
                             </Link>
                         </div>
                     </div>
 
-                    <div className="flex-1 flex items-end justify-end w-full h-full">
+                    <div className="flex-1 flex items-end justify-end w-full h-full relative">
+                        {/* Glow blanco detrás del hombre — solo visible en dark mode */}
+                        <div
+                            className="absolute hidden dark:block pointer-events-none"
+                            style={{
+                                right: '-7%',
+                                bottom: '2%',
+                                width: '420px',
+                                height: '580px',
+                                background:
+                                    'radial-gradient(ellipse at 50% 70%, rgba(255,255,255,0.32) 0%, rgba(255,255,255,0.12) 45%, transparent 75%)',
+                                filter: 'blur(22px)',
+                            }}
+                        />
                         <img
                             src="/img/home/hero.svg"
                             alt="Digyto Hero"
-                            className="h-[82vh] w-auto max-w-none object-contain object-bottom"
+                            className="h-[82vh] w-auto max-w-none object-contain object-bottom relative z-10"
                         />
                     </div>
                 </div>
@@ -106,7 +119,7 @@ export default function HomePageContent() {
                             </p>
 
                             {/* Headline */}
-                            <h2 className="font-nunito font-black text-4xl sm:text-5xl lg:text-5xl leading-[1.1] text-slate-800 dark:text-zinc-100 mb-6">
+                            <h2 className="font-nunito font-black text-4xl sm:text-5xl lg:text-5xl leading-[1.1] text-[#0D1B3E] dark:text-zinc-100 mb-6">
                                 Conecta y vende en el{' '}
                                 <span
                                     className="bg-clip-text text-transparent inline-block"
@@ -205,7 +218,7 @@ export default function HomePageContent() {
                         <p className="uppercase font-extrabold font-nunito text-sm tracking-[0.45em] bg-linear-to-r from-[#0ACE9E] to-[#079ACD] bg-clip-text text-transparent mb-4">
                             Resultados reales
                         </p>
-                        <h2 className="font-nunito font-black text-4xl sm:text-5xl lg:text-6xl leading-[1.1] text-slate-800 dark:text-zinc-100 mb-4">
+                        <h2 className="font-nunito font-black text-4xl sm:text-5xl lg:text-6xl leading-[1.1] text-[#0D1B3E] dark:text-zinc-100 mb-4">
                             Creamos ecosistemas de soluciones digitales para{' '}
                             <span
                                 className="bg-clip-text text-transparent"

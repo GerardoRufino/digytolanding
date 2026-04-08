@@ -18,7 +18,7 @@ export default function NosotrosPage() {
                     <p className="uppercase font-extrabold font-nunito text-xl tracking-[0.5em] bg-linear-to-r from-[#0ACE9E] to-[#079ACD] bg-clip-text text-transparent">
                         Nosotros
                     </p>
-                    <h1 className="text-5xl md:text-6xl font-extrabold text-slate-800 dark:text-zinc-100 mb-4 font-nunito">
+                    <h1 className="text-5xl md:text-6xl font-extrabold text-[#0D1B3E] dark:text-zinc-100 mb-4 font-nunito">
                         Nuestro ADN
                     </h1>
                     <div className="flex justify-between">
@@ -57,7 +57,7 @@ export default function NosotrosPage() {
                 <p className="uppercase font-extrabold font-nunito text-xl tracking-[0.5em] bg-linear-to-r from-[#0ACE9E] to-[#079ACD] bg-clip-text text-transparent mb-4">
                     Socios y Certificaciones
                 </p>
-                <h2 className="text-5xl md:text-6xl font-extrabold text-slate-800 dark:text-zinc-100 mb-4 font-nunito">
+                <h2 className="text-5xl md:text-6xl font-extrabold text-[#0D1B3E] dark:text-zinc-100 mb-4 font-nunito">
                     Certificaciones
                 </h2>
                 <p className="text-xl md:text-2xl text-slate-600 dark:text-zinc-400 font-nunito leading-relaxed mb-12 max-w-3xl">
@@ -78,7 +78,7 @@ export default function NosotrosPage() {
                             <div className="text-justify font-nunito text-slate-600 dark:text-zinc-400 text-lg leading-relaxed space-y-4">
                                 <p>
                                     DigyBot ha sido reconocido e incluido en la octava edición del{' '}
-                                    <strong className="text-slate-800 dark:text-zinc-100">
+                                    <strong className="text-[#0D1B3E] dark:text-zinc-100">
                                         Finnovista Fintech Radar México
                                     </strong>
                                     .
@@ -142,7 +142,7 @@ export default function NosotrosPage() {
                 <p className="uppercase font-extrabold font-nunito text-xl tracking-[0.5em] bg-linear-to-r from-[#0ACE9E] to-[#079ACD] bg-clip-text text-transparent mb-4">
                     Nuestra Trayectoria
                 </p>
-                <h2 className="text-5xl md:text-6xl font-extrabold text-slate-800 dark:text-zinc-100 mb-6 font-nunito">
+                <h2 className="text-5xl md:text-6xl font-extrabold text-[#0D1B3E] dark:text-zinc-100 mb-6 font-nunito">
                     Un camino impulsado por la inovación
                 </h2>
                 <p className="text-xl md:text-2xl text-slate-600 dark:text-zinc-400 font-nunito leading-relaxed">

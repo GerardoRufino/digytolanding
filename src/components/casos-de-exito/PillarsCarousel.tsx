@@ -93,10 +93,10 @@ export default function PillarsCarousel() {
                         {/* Brillo interno neon que aparece sutil */}
                         <div className="absolute inset-0 bg-gradient-to-br from-[#0ACE9E]/20 to-[#079ACD]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-700 -z-10" />
 
-                        <span className="uppercase text-xs font-black tracking-[0.25em] mb-3 opacity-60 text-slate-800 dark:text-zinc-100">
+                        <span className="uppercase text-xs font-black tracking-[0.25em] mb-3 opacity-60 text-[#0D1B3E] dark:text-zinc-100">
                             {pillar.tag}
                         </span>
-                        <h3 className="text-3xl font-black font-nunito leading-tight text-slate-800 dark:text-zinc-100">
+                        <h3 className="text-3xl font-black font-nunito leading-tight text-[#0D1B3E] dark:text-zinc-100">
                             {pillar.title}
                         </h3>
                         <p className="mt-4 text-sm font-medium text-slate-600 dark:text-zinc-400 max-w-[85%]">

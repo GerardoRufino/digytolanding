@@ -282,7 +282,7 @@ export default function TimelineCasosExito() {
                     <p className="hero-title-line uppercase font-extrabold font-nunito text-base md:text-xl tracking-[0.5em] bg-linear-to-r from-[#0ACE9E] to-[#079ACD] bg-clip-text text-transparent">
                         Nuestro Impacto
                     </p>
-                    <h1 className="hero-title-line text-4xl md:text-5xl lg:text-6xl font-extrabold font-nunito tracking-tight text-slate-800 dark:text-zinc-100 leading-tight mt-3 max-w-4xl">
+                    <h1 className="hero-title-line text-4xl md:text-5xl lg:text-6xl font-extrabold font-nunito tracking-tight text-[#0D1B3E] dark:text-zinc-100 leading-tight mt-3 max-w-4xl">
                         Historias que inspiran
                     </h1>
                 </div>
@@ -343,7 +343,7 @@ export default function TimelineCasosExito() {
                                     </p>
 
                                     {/* TITULO */}
-                                    <h2 className="hero-title-line text-3xl md:text-5xl lg:text-6xl font-extrabold font-nunito tracking-tight text-slate-800 dark:text-zinc-100 leading-tight mt-3 mb-6 w-full">
+                                    <h2 className="hero-title-line text-3xl md:text-5xl lg:text-6xl font-extrabold font-nunito tracking-tight text-[#0D1B3E] dark:text-zinc-100 leading-tight mt-3 mb-6 w-full">
                                         {hist.title}
                                     </h2>
 
@@ -353,7 +353,7 @@ export default function TimelineCasosExito() {
                                             <p key={pIdx}>
                                                 {paragraph.trim().startsWith('**') &&
                                                 paragraph.trim().endsWith('**') ? (
-                                                    <strong className="block text-slate-800 dark:text-zinc-100 font-bold mb-2 text-lg lg:text-xl font-nunito tracking-tight">
+                                                    <strong className="block text-[#0D1B3E] dark:text-zinc-100 font-bold mb-2 text-lg lg:text-xl font-nunito tracking-tight">
                                                         {paragraph.replace(/\*\*/g, '').trim()}
                                                     </strong>
                                                 ) : (

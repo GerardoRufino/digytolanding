@@ -133,12 +133,12 @@ export default function HeroSectionNew() {
                     {/* H1 — 72-80px desktop, line-height 1.1 */}
                     <h1 className="font-nunito font-black tracking-tight mb-6">
                         <div className="overflow-hidden pb-1">
-                            <div className="hn-title-line text-[2.8rem] sm:text-[3.5rem] lg:text-[4.75rem] xl:text-[5rem] leading-[1.1] text-slate-800 dark:text-zinc-100">
+                            <div className="hn-title-line text-[2.8rem] sm:text-[3.5rem] lg:text-[4.75rem] xl:text-[5rem] leading-[1.1] text-[#0D1B3E] dark:text-zinc-100">
                                 Conecta, atiende
                             </div>
                         </div>
                         <div className="overflow-hidden pb-1">
-                            <div className="hn-title-line text-[2.8rem] sm:text-[3.5rem] lg:text-[4.75rem] xl:text-[5rem] leading-[1.1] text-slate-800 dark:text-zinc-100">
+                            <div className="hn-title-line text-[2.8rem] sm:text-[3.5rem] lg:text-[4.75rem] xl:text-[5rem] leading-[1.1] text-[#0D1B3E] dark:text-zinc-100">
                                 y vende a
                             </div>
                         </div>
@@ -187,7 +187,7 @@ export default function HeroSectionNew() {
                         <Link
                             ref={btn2Ref}
                             href="/nosotros"
-                            className="hn-btn w-full sm:w-auto inline-flex justify-center items-center px-8 py-4 rounded-xl font-bold text-sm text-slate-800 dark:text-zinc-100 border-2 border-zinc-200 dark:border-zinc-700 will-change-transform hover:border-[#0ACE3C] transition-colors duration-300"
+                            className="hn-btn w-full sm:w-auto inline-flex justify-center items-center px-8 py-4 rounded-xl font-bold text-sm text-[#0D1B3E] dark:text-zinc-100 border-2 border-zinc-200 dark:border-zinc-700 will-change-transform hover:border-[#0ACE3C] transition-colors duration-300"
                             onMouseEnter={() => magEnter(btn2Ref)}
                             onMouseMove={(e) => magMove(e, btn2Ref)}
                             onMouseLeave={() => magLeave(btn2Ref)}

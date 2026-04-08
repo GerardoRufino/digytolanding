@@ -133,7 +133,7 @@ export default function AnimatedTeamSection() {
                 const align = (descData as any).align ?? 'justify'
                 textPanel.innerHTML = `
                     <div class="flex flex-col justify-center h-full text-${align}">
-                        <p class="text-3xl md:text-4xl font-extrabold text-slate-800 dark:text-zinc-100 font-nunito leading-tight">
+                        <p class="text-3xl md:text-4xl font-extrabold text-[#0D1B3E] dark:text-zinc-100 font-nunito leading-tight">
                             ${memberData?.name ?? ''}
                         </p>
                         <p class="text-xl md:text-2xl font-black font-nunito text-[#03B3DE] mb-3">
@@ -358,7 +358,7 @@ export default function AnimatedTeamSection() {
                     <p className="uppercase font-extrabold font-nunito text-xl tracking-[0.5em] bg-linear-to-r from-[#0ACE9E] to-[#079ACD] bg-clip-text text-transparent">
                         Nuestro Equipo
                     </p>
-                    <h1 className="text-5xl md:text-6xl font-extrabold text-slate-800 dark:text-zinc-100 mb-4 font-nunito">
+                    <h1 className="text-5xl md:text-6xl font-extrabold text-[#0D1B3E] dark:text-zinc-100 mb-4 font-nunito">
                         El talento detrás de la innovación
                     </h1>
                     <p className="text-2xl md:text-3xl text-slate-900 dark:text-zinc-400 text-center font-nunito mt-8 mb-12">
@@ -389,7 +389,7 @@ export default function AnimatedTeamSection() {
                                 className={member.imgClasses}
                             />
                             <div className="text-center mt-4 grid-label">
-                                <p className="text-xl font-bold font-nunito text-slate-800 dark:text-zinc-100">
+                                <p className="text-xl font-bold font-nunito text-[#0D1B3E] dark:text-zinc-100">
                                     {member.name}
                                 </p>
                                 <p className="text-xl font-black font-nunito text-[#03B3DE]">

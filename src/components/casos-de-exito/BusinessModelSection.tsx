@@ -148,7 +148,7 @@ export default function BusinessModelSection() {
                                 <span className="w-8 h-px bg-[#0ACE9E]"></span>
                                 Sinergia & Visión
                             </p>
-                            <h2 className="text-3xl md:text-5xl font-black font-nunito tracking-tighter text-slate-800 dark:text-zinc-100 leading-[1.1]">
+                            <h2 className="text-3xl md:text-5xl font-black font-nunito tracking-tighter text-[#0D1B3E] dark:text-zinc-100 leading-[1.1]">
                                 El Cimiento <br /> de nuestro éxito.
                             </h2>
                         </div>
@@ -171,7 +171,7 @@ export default function BusinessModelSection() {
                                             className={`word-reveal inline-block mr-[0.25em] mb-[0.1em] ${
                                                 phrase.highlight
                                                     ? 'bg-gradient-to-br from-[#0ACE9E] via-[#079ACD] to-[#056082] bg-clip-text text-transparent italic drop-shadow-sm'
-                                                    : 'text-slate-800 dark:text-zinc-100'
+                                                    : 'text-[#0D1B3E] dark:text-zinc-100'
                                             }`}
                                         >
                                             {word}

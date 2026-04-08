@@ -292,7 +292,7 @@ export default function SolucionesInteractive() {
                                     <p className="uppercase font-extrabold font-nunito text-base md:text-xl tracking-[0.4em] mb-4 bg-gradient-to-r from-[#0ACE9E] to-[#079ACD] bg-clip-text text-transparent">
                                         {sol.title}
                                     </p>
-                                    <h3 className="text-3xl md:text-4xl lg:text-5xl font-black font-nunito tracking-tight text-slate-800 dark:text-zinc-100 max-w-4xl leading-tight">
+                                    <h3 className="text-3xl md:text-4xl lg:text-5xl font-black font-nunito tracking-tight text-[#0D1B3E] dark:text-zinc-100 max-w-4xl leading-tight">
                                         {/* Utiliza 'detailSubtitle' si existe, sino usa 'desc' como respaldo */}
                                         {sol.detailSubtitle || sol.desc}
                                     </h3>

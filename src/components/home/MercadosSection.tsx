@@ -173,7 +173,7 @@ export default function MercadosSection() {
                 <p className="uppercase font-extrabold font-nunito text-sm tracking-[0.45em] bg-linear-to-r from-[#0ACE9E] to-[#079ACD] bg-clip-text text-transparent mb-4 text-center">
                     Mercados que atendemos
                 </p>
-                <h2 className="font-nunito font-black text-4xl sm:text-5xl lg:text-6xl leading-[1.1] text-slate-800 dark:text-zinc-100 mb-4 text-center">
+                <h2 className="font-nunito font-black text-4xl sm:text-5xl lg:text-6xl leading-[1.1] text-[#0D1B3E] dark:text-zinc-100 mb-4 text-center">
                     Soluciones para{' '}
                     <span
                         className="bg-clip-text text-transparent"
@@ -235,7 +235,7 @@ export default function MercadosSection() {
                                 <p className="uppercase font-extrabold font-nunito text-xs tracking-[0.35em] text-[#079ACD] mb-3">
                                     {item.tab}
                                 </p>
-                                <h3 className="font-nunito font-black text-3xl md:text-4xl text-slate-800 dark:text-zinc-100 leading-[1.15] mb-3">
+                                <h3 className="font-nunito font-black text-3xl md:text-4xl text-[#0D1B3E] dark:text-zinc-100 leading-[1.15] mb-3">
                                     {item.titulo}
                                 </h3>
                                 <p className="text-sm md:text-base text-slate-500 dark:text-zinc-400 mb-3 leading-relaxed">
