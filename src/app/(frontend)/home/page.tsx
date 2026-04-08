@@ -1,0 +1,325 @@
+import React from 'react'
+import Link from 'next/link'
+import WorldMapClientOnly from '@/components/nosotros/WorldMapClientOnly'
+import MercadosSection from '@/components/home/MercadosSection'
+import EcosistemasSection from '@/components/home/EcosistemasSection'
+
+const STATS = [
+    { value: '19', label: 'Países' },
+    { value: '24', label: 'Mercados activos' },
+    { value: '600K+', label: 'Clientes gestionados' },
+]
+
+export default function HomePageContent() {
+    return (
+        <>
+            {/* Hero */}
+            <section className="h-[calc(100vh-10rem)] flex items-center">
+                <div className="w-full h-full mx-auto flex flex-col lg:flex-row items-center gap-16 xl:gap-24">
+                    <div className="flex flex-col items-start text-left justify-center flex-1 lg:-mt-16 lg:ml-26">
+                        <p className="uppercase font-extrabold font-nunito text-sm tracking-[0.45em] bg-linear-to-r from-[#0ACE9E] to-[#079ACD] bg-clip-text text-transparent mb-5">
+                            Transformación Digital Empresarial
+                        </p>
+
+                        <h1 className="font-nunito font-black tracking-tight mb-6">
+                            <span className="block text-5xl sm:text-[2.5rem] lg:text-7xl leading-[1.1] text-slate-800 dark:text-zinc-100">
+                                Conecta, atiende
+                            </span>
+                            <span className="block text-5xl sm:text-[2.5rem] lg:text-7xl leading-[1.1] text-slate-800 dark:text-zinc-100">
+                                y vende a
+                            </span>
+                            <span
+                                className="block text-5xl sm:text-[2.5rem] lg:text-7xl leading-[1.1] bg-clip-text text-transparent"
+                                style={{
+                                    backgroundImage:
+                                        'linear-gradient(135deg, #0ACE3C 10%, #079ACD 100%)',
+                                }}
+                            >
+                                escala global.
+                            </span>
+                        </h1>
+
+                        <div
+                            className="h-1 w-20 mb-7 rounded-full"
+                            style={{ background: 'linear-gradient(to right, #0ACE3C, #079ACD)' }}
+                        />
+
+                        <p className="text-lg lg:text-xl text-[#4b5563] dark:text-zinc-400 leading-[1.6] mb-10 max-w-xl">
+                            Automatiza tu atención y escala tus ventas. Conecta tu empresa a nuestro
+                            ecosistema de plataformas con IA y soluciones Fintech listas para
+                            transformar tu operación.
+                        </p>
+
+                        {/* Botones */}
+                        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto mb-12">
+                            <Link
+                                href="/soluciones"
+                                className="w-full sm:w-auto inline-flex justify-center items-center px-8 py-4 rounded-xl font-bold text-white text-sm"
+                                style={{
+                                    background: 'linear-gradient(135deg, #0ACE3C 0%, #079ACD 100%)',
+                                    boxShadow: '0 12px 35px -8px rgba(10,206,60,0.45)',
+                                }}
+                            >
+                                Descubrir soluciones
+                            </Link>
+                            <Link
+                                href="/nosotros"
+                                className="w-full sm:w-auto inline-flex justify-center items-center px-8 py-4 rounded-xl font-bold text-sm text-slate-800 dark:text-zinc-100 border-2 border-zinc-200 dark:border-zinc-700 hover:border-[#0ACE3C] transition-colors duration-300"
+                            >
+                                Conocer el equipo
+                            </Link>
+                        </div>
+                    </div>
+
+                    <div className="flex-1 flex items-end justify-end w-full h-full">
+                        <img
+                            src="/img/home/hero.svg"
+                            alt="Digyto Hero"
+                            className="h-[82vh] w-auto max-w-none object-contain object-bottom"
+                        />
+                    </div>
+                </div>
+            </section>
+
+            {/* Global Presence */}
+            <section className="relative w-full overflow-hidden">
+                <div
+                    className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-225 h-150 rounded-full opacity-10 blur-3xl"
+                    style={{
+                        background:
+                            'radial-gradient(ellipse, #0ACE9E 0%, #079ACD 60%, transparent 100%)',
+                    }}
+                />
+
+                <div className="relative w-full">
+                    <div className="flex flex-col lg:flex-row items-center">
+                        {/* ── Left: map — no padding, bleeds to edge ── */}
+                        <div className="w-full lg:w-3/5 shrink-0 px-32">
+                            <WorldMapClientOnly />
+                        </div>
+
+                        {/* ── Right: text content ── */}
+                        <div className="w-full lg:w-2/5 flex flex-col items-start px-6 md:px-10 lg:pl-6 lg:pr-20">
+                            {/* Label */}
+                            <p className="uppercase font-extrabold font-nunito text-sm tracking-[0.45em] bg-linear-to-r from-[#0ACE9E] to-[#079ACD] bg-clip-text text-transparent mb-5">
+                                Presencia Global
+                            </p>
+
+                            {/* Headline */}
+                            <h2 className="font-nunito font-black text-4xl sm:text-5xl lg:text-5xl leading-[1.1] text-slate-800 dark:text-zinc-100 mb-6">
+                                Conecta y vende en el{' '}
+                                <span
+                                    className="bg-clip-text text-transparent inline-block"
+                                    style={{
+                                        backgroundImage:
+                                            'linear-gradient(135deg, #0ACE3C 10%, #079ACD 100%)',
+                                    }}
+                                >
+                                    mercado internacional.
+                                </span>
+                            </h2>
+
+                            {/* Divider */}
+                            <div
+                                className="h-1 w-20 mb-7 rounded-full"
+                                style={{
+                                    background: 'linear-gradient(to right, #0ACE3C, #079ACD)',
+                                }}
+                            />
+
+                            {/* Subtext */}
+                            <p className="text-lg md:text-xl text-[#4b5563] dark:text-zinc-400 leading-relaxed mb-10 max-w-lg">
+                                Únete a la red global de Grupo Digyto y despliega tu empresa con el
+                                respaldo de una infraestructura de clase mundial.
+                            </p>
+
+                            {/* Stats row */}
+                            <div className="grid grid-cols-3 gap-6 mb-10 w-full max-w-sm">
+                                {STATS.map((stat) => (
+                                    <div key={stat.label} className="flex flex-col gap-1">
+                                        <span
+                                            className="font-nunito font-black text-4xl bg-clip-text text-transparent"
+                                            style={{
+                                                backgroundImage:
+                                                    'linear-gradient(135deg, #0ACE3C 10%, #079ACD 100%)',
+                                            }}
+                                        >
+                                            {stat.value}
+                                        </span>
+                                        <span className="text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-zinc-400">
+                                            {stat.label}
+                                        </span>
+                                    </div>
+                                ))}
+                            </div>
+
+                            {/* CTA button */}
+                            <Link
+                                href="/nosotros"
+                                className="inline-flex items-center gap-3 px-10 py-4 rounded-xl font-bold text-white text-sm transition-transform duration-200 hover:scale-[1.03]"
+                                style={{
+                                    background: 'linear-gradient(135deg, #0ACE3C 0%, #079ACD 100%)',
+                                    boxShadow: '0 12px 35px -8px rgba(10,206,60,0.45)',
+                                }}
+                            >
+                                Conoce nuestra red global
+                                <svg
+                                    className="w-4 h-4"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                    strokeWidth={2.5}
+                                >
+                                    <path
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"
+                                    />
+                                </svg>
+                            </Link>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* Mercados */}
+            <MercadosSection />
+
+            {/* Ecosistema */}
+            <EcosistemasSection />
+
+            {/* Resultados */}
+            <section className="relative py-24 px-6 md:px-10 overflow-hidden">
+                {/* Ambient glow */}
+                <div
+                    className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-200 h-80 rounded-full opacity-10 blur-3xl"
+                    style={{
+                        background:
+                            'radial-gradient(ellipse, #079ACD 0%, #0ACE3C 60%, transparent 100%)',
+                    }}
+                />
+
+                <div className="relative max-w-7xl mx-auto">
+                    {/* Header */}
+                    <div className="text-center mb-14">
+                        <p className="uppercase font-extrabold font-nunito text-sm tracking-[0.45em] bg-linear-to-r from-[#0ACE9E] to-[#079ACD] bg-clip-text text-transparent mb-4">
+                            Resultados reales
+                        </p>
+                        <h2 className="font-nunito font-black text-4xl sm:text-5xl lg:text-6xl leading-[1.1] text-slate-800 dark:text-zinc-100 mb-4">
+                            Creamos ecosistemas de soluciones digitales para{' '}
+                            <span
+                                className="bg-clip-text text-transparent"
+                                style={{
+                                    backgroundImage:
+                                        'linear-gradient(135deg, #0ACE3C 10%, #079ACD 100%)',
+                                }}
+                            >
+                                escalar cada área estratégica
+                            </span>{' '}
+                            de tu negocio.
+                        </h2>
+                        <div
+                            className="h-1 w-20 rounded-full mx-auto mt-6"
+                            style={{ background: 'linear-gradient(to right, #0ACE3C, #079ACD)' }}
+                        />
+                    </div>
+
+                    {/* Cards */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        {[
+                            {
+                                slug: 'digybot',
+                                categoria: 'DigyBot',
+                                subcategoria: 'Ventas y Conversación',
+                                numero: '96%',
+                                desc: 'De tasa de apertura y respuesta en ventas automatizadas por WhatsApp.',
+                                color: '#0ACE3C',
+                            },
+                            {
+                                slug: 'digyconta',
+                                categoria: 'DigyConta',
+                                subcategoria: 'Fiscal y Contable',
+                                numero: '100%',
+                                desc: 'De precisión y control en la automatización de tu cumplimiento fiscal ante el SAT.',
+                                color: '#079ACD',
+                            },
+                            {
+                                slug: 'crm',
+                                categoria: 'Integración CRM',
+                                subcategoria: 'Gestión de Clientes',
+                                numero: '10x',
+                                desc: 'Mayor eficiencia en el seguimiento de prospectos centralizando toda tu data.',
+                                color: '#7C3AED',
+                            },
+                            {
+                                slug: '3c',
+                                categoria: 'Digyto 3C',
+                                subcategoria: 'Contact Center y Telecom',
+                                numero: '-60%',
+                                desc: 'En tiempos de espera al optimizar la infraestructura omnicanal de tu operación.',
+                                color: '#0ACE9E',
+                            },
+                        ].map((item) => (
+                            <div
+                                key={item.slug}
+                                className="relative flex flex-col rounded-3xl p-8 overflow-hidden"
+                                style={{
+                                    background: '#0b1929',
+                                    border: `1px solid ${item.color}33`,
+                                    boxShadow: `0 2px 0px 0 ${item.color}55 inset, 0 8px 40px -8px ${item.color}33, 0 1px 0 0 rgba(255,255,255,0.10)`,
+                                }}
+                            >
+                                {/* Background image layer */}
+                                <div
+                                    className="absolute inset-0 rounded-3xl"
+                                    style={{
+                                        backgroundImage: 'url(/img/home/bg_atombio.png)',
+                                        backgroundSize: 'cover',
+                                        backgroundPosition: 'center',
+                                        opacity: 0.5,
+                                    }}
+                                />
+                                {/* Content — above bg */}
+                                <div className="relative z-10 flex flex-col h-full">
+                                    {/* Category */}
+                                    <div className="mb-6">
+                                        <p
+                                            className="font-nunito font-black text-lg"
+                                            style={{ color: item.color }}
+                                        >
+                                            {item.categoria}
+                                        </p>
+                                        <p className="text-zinc-400 text-xs uppercase tracking-widest font-semibold mt-0.5">
+                                            {item.subcategoria}
+                                        </p>
+                                    </div>
+
+                                    {/* Big number */}
+                                    <div
+                                        className="font-nunito font-black text-7xl leading-none mb-6 bg-clip-text text-transparent"
+                                        style={{
+                                            backgroundImage: `linear-gradient(135deg, ${item.color} 0%, ${item.color}99 100%)`,
+                                        }}
+                                    >
+                                        {item.numero}
+                                    </div>
+
+                                    {/* Divider */}
+                                    <div
+                                        className="h-px w-full mb-6 opacity-30"
+                                        style={{ background: item.color }}
+                                    />
+
+                                    {/* Description */}
+                                    <p className="text-white text-base leading-relaxed">
+                                        {item.desc}
+                                    </p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+        </>
+    )
+}

@@ -1,6 +1,4 @@
 import React from 'react'
-import DemoCTA from '@/components/home/DemoCTA'
-import AmbientBackground from '@/components/home/AmbientBackground'
 import SolucionesInteractive from '@/components/soluciones/SolucionesInteractive'
 
 export const metadata = {
@@ -12,7 +10,6 @@ export const metadata = {
 export default function SolucionesPage() {
     return (
         <main className="relative bg-transparent min-h-screen">
-            <AmbientBackground />
             <section className="relative pt-32 pb-16 px-6 lg:px-16 flex flex-col items-center justify-center text-center">
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60vw] h-[60vw] max-w-[800px] max-h-[800px] bg-[#0ACE3C] opacity-[0.07] blur-[120px] rounded-full pointer-events-none" />
 
@@ -31,8 +28,7 @@ export default function SolucionesPage() {
             </section>
             <SolucionesInteractive />
 
-            <div className="relative z-10">
-            </div>
+            <div className="relative z-10"></div>
         </main>
     )
 }
