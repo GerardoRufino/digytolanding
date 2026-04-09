@@ -27,7 +27,7 @@ export default async function NoticiasPage({
 
     // Obtener todas las categorías para los filtros
     const { docs: todasCategorias } = await payload.find({
-        collection: 'categorias',
+        collection: 'categorias-noticias',
         overrideAccess: false,
         limit: 100,
         sort: 'nombre',
@@ -66,7 +66,7 @@ export default async function NoticiasPage({
         catIds.map(async (id) => {
             try {
                 const cat = await payload.findByID({
-                    collection: 'categorias',
+                    collection: 'categorias-noticias',
                     id,
                     overrideAccess: false,
                 })
@@ -127,7 +127,7 @@ export default async function NoticiasPage({
                             <Link
                                 key={n.id}
                                 href={`/noticias/${n.slug}`}
-                                className="group flex flex-col rounded-3xl border border-zinc-100 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-sm hover:shadow-xl transition-shadow duration-300 overflow-hidden"
+                                className="noticia-card group flex flex-col rounded-3xl border border-zinc-100 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-sm hover:shadow-xl transition-shadow duration-300 overflow-hidden"
                             >
                                 {/* Imagen */}
                                 {n.imagen &&

@@ -110,6 +110,7 @@ export const Noticias: CollectionConfig = {
     admin: {
         useAsTitle: 'titulo',
         defaultColumns: ['titulo', 'categoria', 'fechaPublicacion', '_status'],
+        group: 'Noticias',
         livePreview: {
             url: ({ data }) =>
                 `${process.env.NEXT_PUBLIC_SERVER_URL ?? 'http://localhost:3000'}/noticias/${data.slug}`,
@@ -149,7 +150,7 @@ export const Noticias: CollectionConfig = {
         {
             name: 'categoria',
             type: 'relationship',
-            relationTo: 'categorias',
+            relationTo: 'categorias-noticias',
             required: true,
             maxDepth: 0,
             admin: { position: 'sidebar' },

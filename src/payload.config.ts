@@ -12,6 +12,9 @@ import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Noticias } from './collections/Noticias'
 import { Categorias } from './collections/Categorias'
+import { Blog } from './collections/Blog'
+import { CategoriasBlog } from './collections/CategoriasBlog'
+import { CategoriasNoticias } from './collections/CategoriasNoticias'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -23,7 +26,7 @@ export default buildConfig({
             baseDir: path.resolve(dirname),
         },
     },
-    collections: [Users, Media, Noticias, Categorias],
+    collections: [Users, Media, Noticias, CategoriasNoticias, Blog, CategoriasBlog],
     editor: lexicalEditor(),
     i18n: {
         supportedLanguages: { en, es },

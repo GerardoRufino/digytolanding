@@ -70,7 +70,9 @@ export interface Config {
     users: User;
     media: Media;
     noticias: Noticia;
-    categorias: Categoria;
+    'categorias-noticias': CategoriasNoticia;
+    blog: Blog;
+    'categorias-blog': CategoriasBlog;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
     'payload-locked-documents': PayloadLockedDocument;
@@ -82,7 +84,9 @@ export interface Config {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     noticias: NoticiasSelect<false> | NoticiasSelect<true>;
-    categorias: CategoriasSelect<false> | CategoriasSelect<true>;
+    'categorias-noticias': CategoriasNoticiasSelect<false> | CategoriasNoticiasSelect<true>;
+    blog: BlogSelect<false> | BlogSelect<true>;
+    'categorias-blog': CategoriasBlogSelect<false> | CategoriasBlogSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -243,7 +247,7 @@ export interface Noticia {
    * URL amigable. Ej: digybot-ia-generativa
    */
   slug: string;
-  categoria: string | Categoria;
+  categoria: string | CategoriasNoticia;
   fechaPublicacion: string;
   /**
    * Imagen de portada (recomendado: 1200x630px)
@@ -274,9 +278,63 @@ export interface Noticia {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "categorias".
+ * via the `definition` "categorias-noticias".
  */
-export interface Categoria {
+export interface CategoriasNoticia {
+  id: string;
+  nombre: string;
+  /**
+   * Color en formato hexadecimal. Ej: #079ACD, #0ACE9E
+   */
+  color?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "blog".
+ */
+export interface Blog {
+  id: string;
+  titulo: string;
+  /**
+   * URL amigable. Ej: como-automatizar-tu-negocio
+   */
+  slug: string;
+  categoria: string | CategoriasBlog;
+  fechaPublicacion: string;
+  /**
+   * Imagen de portada (recomendado: 1200x630px)
+   */
+  imagen?: (string | null) | Media;
+  /**
+   * Descripción breve que aparece en la tarjeta (máx. 200 caracteres)
+   */
+  resumen: string;
+  contenido?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "categorias-blog".
+ */
+export interface CategoriasBlog {
   id: string;
   nombre: string;
   /**
@@ -415,8 +473,16 @@ export interface PayloadLockedDocument {
         value: string | Noticia;
       } | null)
     | ({
-        relationTo: 'categorias';
-        value: string | Categoria;
+        relationTo: 'categorias-noticias';
+        value: string | CategoriasNoticia;
+      } | null)
+    | ({
+        relationTo: 'blog';
+        value: string | Blog;
+      } | null)
+    | ({
+        relationTo: 'categorias-blog';
+        value: string | CategoriasBlog;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -593,9 +659,35 @@ export interface NoticiasSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "categorias_select".
+ * via the `definition` "categorias-noticias_select".
  */
-export interface CategoriasSelect<T extends boolean = true> {
+export interface CategoriasNoticiasSelect<T extends boolean = true> {
+  nombre?: T;
+  color?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "blog_select".
+ */
+export interface BlogSelect<T extends boolean = true> {
+  titulo?: T;
+  slug?: T;
+  categoria?: T;
+  fechaPublicacion?: T;
+  imagen?: T;
+  resumen?: T;
+  contenido?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "categorias-blog_select".
+ */
+export interface CategoriasBlogSelect<T extends boolean = true> {
   nombre?: T;
   color?: T;
   updatedAt?: T;
@@ -690,10 +782,15 @@ export interface TaskSchedulePublish {
   input: {
     type?: ('publish' | 'unpublish') | null;
     locale?: string | null;
-    doc?: {
-      relationTo: 'noticias';
-      value: string | Noticia;
-    } | null;
+    doc?:
+      | ({
+          relationTo: 'noticias';
+          value: string | Noticia;
+        } | null)
+      | ({
+          relationTo: 'blog';
+          value: string | Blog;
+        } | null);
     global?: string | null;
     user?: (string | null) | User;
   };

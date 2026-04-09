@@ -11,7 +11,11 @@ const OBJECT_ID_RE = /^[0-9a-fA-F]{24}$/
 async function resolveCategoria(payload: Awaited<ReturnType<typeof getPayload>>, id: unknown) {
     if (!id || typeof id !== 'string' || !OBJECT_ID_RE.test(id)) return null
     try {
-        return await payload.findByID({ collection: 'categorias', id, overrideAccess: false })
+        return await payload.findByID({
+            collection: 'categorias-noticias',
+            id,
+            overrideAccess: false,
+        })
     } catch {
         return null
     }

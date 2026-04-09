@@ -3,6 +3,13 @@
 
 @variant dark (&:is(.dark *));
 
+/* Fondo de tarjetas de noticias en dark mode */
+.dark .noticia-card {
+  background-image: url('/img/backgrounds/bg_atombio.png');
+  background-size: cover;
+  background-position: center;
+}
+
 @theme {
   --font-jakarta: var(--font-jakarta), sans-serif;
   --font-nunito: var(--font-nunito), sans-serif;
