@@ -1,19 +1,48 @@
-import React from 'react'
+'use client'
+
+import React, { useLayoutEffect } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import WorldMapClientOnly from '@/components/nosotros/WorldMapClientOnly'
 import ClientLogos from '@/components/nosotros/ClientLogos'
 import AnimatedTeamSection from '@/components/nosotros/AnimatedTeamSection'
 import Timeline from '@/components/nosotros/Timeline'
 
-export const metadata = {
-    title: 'Nosotros — Digyto',
-    description: 'Conoce al equipo detrás de Digyto y nuestra misión.',
-}
+gsap.registerPlugin(ScrollTrigger)
+
+// NOTA: Se ha eliminado `export const metadata` temporalmente porque Next.js no permite exportar metadata en 'use client'.
 
 export default function NosotrosPage() {
+    useLayoutEffect(() => {
+        const sections = gsap.utils.toArray('.gsap-animated-section') as HTMLElement[]
+
+        sections.forEach((sec) => {
+            gsap.fromTo(
+                sec,
+                { opacity: 0, y: 120 }, // Empieza mucho más abajo para que el recorrido sea largo
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 1.5, // Duración más lenta (1.5 segundos)
+                    ease: 'power3.out', // Un "frenado" suave al llegar a la posición
+                    scrollTrigger: {
+                        trigger: sec,
+                        start: 'top 65%', // Hace que la animación empiece SOLO cuando el inicio de la sección llegue casi a la mitad de la pantalla (65%)
+                        toggleActions: 'play none none reverse',
+                    },
+                },
+            )
+        })
+
+        return () => {
+            ScrollTrigger.killAll()
+        }
+    }, [])
+
     return (
         <>
             {/* ── Hero ── */}
-            <section className="px-6 md:px-12 lg:px-20 pt-0 pb-16 max-w-7xl mx-auto -mt-6">
+            <section className="gsap-animated-section px-6 md:px-12 lg:px-20 pt-0 pb-16 max-w-7xl mx-auto -mt-6">
                 <div className="text-center mb-12">
                     <p className="uppercase font-extrabold font-nunito text-sm tracking-[0.45em] bg-linear-to-r from-[#0ACE9E] to-[#079ACD] bg-clip-text text-transparent mb-4">
                         Nosotros
@@ -70,7 +99,7 @@ export default function NosotrosPage() {
             </section>
 
             {/* ── Clientes ── */}
-            <section className="px-6 md:px-12 lg:px-20 py-16 max-w-7xl mx-auto">
+            <section className="gsap-animated-section px-6 md:px-12 lg:px-20 py-16 max-w-7xl mx-auto">
                 <p className="text-center text-sm uppercase tracking-widest font-nunito font-bold text-zinc-400 dark:text-zinc-500 mb-8">
                     Empresas que confían en nosotros
                 </p>
@@ -78,10 +107,12 @@ export default function NosotrosPage() {
             </section>
 
             {/* ── Equipo ── */}
-            <AnimatedTeamSection />
+            <div className="gsap-animated-section">
+                <AnimatedTeamSection />
+            </div>
 
             {/* ── Socios y Certificaciones ── */}
-            <section className="px-6 md:px-12 lg:px-20 py-24 max-w-7xl mx-auto">
+            <section className="gsap-animated-section px-6 md:px-12 lg:px-20 py-24 max-w-7xl mx-auto">
                 {/* Encabezado de sección */}
                 <div className="mb-16 text-center">
                     <p className="uppercase font-extrabold font-nunito text-sm tracking-[0.45em] bg-linear-to-r from-[#0ACE9E] to-[#079ACD] bg-clip-text text-transparent mb-4">

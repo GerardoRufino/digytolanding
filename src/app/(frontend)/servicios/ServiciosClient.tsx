@@ -105,45 +105,131 @@ const STATS = [
 
 export default function ServiciosClient() {
     const mainRef = useRef<HTMLElement>(null)
+    const heroRef = useRef<HTMLDivElement>(null)
+    const glowRef = useRef<HTMLDivElement>(null)
+    const contentRef = useRef<HTMLDivElement>(null)
+    const statsRef = useRef<HTMLDivElement>(null)
+    const cardsRef = useRef<(HTMLDivElement | null)[]>([])
 
     useEffect(() => {
         const ctx = gsap.context(() => {
-            const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
-
-            // Animación del Hero
-            tl.from('.hero-label', { y: 15, opacity: 0, duration: 0.8, delay: 0.2 })
-              .from('.hero-title', { y: 30, opacity: 0, duration: 0.8 }, '-=0.5')
-              .from('.hero-divider', { scaleX: 0, origin: 'left', duration: 0.8 }, '-=0.5')
-              .from('.hero-desc', { y: 20, opacity: 0, duration: 0.8 }, '-=0.5')
-              .from('.hero-btn', { y: 20, opacity: 0, duration: 0.8 }, '-=0.5')
-
-            // Animación de Stats
-            gsap.from('.stat-item', {
-                scrollTrigger: {
-                    trigger: '.stats-section',
-                    start: 'top 85%',
+            // 1. Animación de entrada fluida para el Hero (Split/Stagger)
+            gsap.fromTo(
+                contentRef.current?.children ?? [],
+                { y: 50, opacity: 0 },
+                {
+                    y: 0,
+                    opacity: 1,
+                    duration: 1,
+                    stagger: 0.15,
+                    ease: 'power2.out',
+                    delay: 0.1,
                 },
-                y: 30,
-                opacity: 0,
-                duration: 0.8,
-                stagger: 0.1,
-                ease: 'power3.out',
+            )
+
+            // 2. Movimiento orgánico del fondo (Glow) siguiendo el ratón
+            const onMouseMove = (e: MouseEvent) => {
+                if (!heroRef.current || !glowRef.current) return
+                const { left, top, width, height } = heroRef.current.getBoundingClientRect()
+                const x = (e.clientX - left) / width - 0.5
+                const y = (e.clientY - top) / height - 0.5
+                gsap.to(glowRef.current, {
+                    x: x * 150,
+                    y: y * 150,
+                    duration: 2,
+                    ease: 'power2.out',
+                })
+            }
+            window.addEventListener('mousemove', onMouseMove)
+
+            // 3. Aparición de Stats al hacer scroll
+            gsap.fromTo(
+                statsRef.current?.children ?? [],
+                { y: 50, opacity: 0 },
+                {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.8,
+                    stagger: 0.1,
+                    ease: 'power2.out',
+                    scrollTrigger: {
+                        trigger: statsRef.current,
+                        start: 'top 85%',
+                    },
+                },
+            )
+
+            // 4. Efecto Focus ("Spotlight") en Tarjetas de Servicios
+            const cards = cardsRef.current.filter(Boolean) as HTMLDivElement[]
+
+            cards.forEach((card, i) => {
+                // Entrada ScrollTrigger
+                gsap.fromTo(
+                    card,
+                    { opacity: 0, y: 50 },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.8,
+                        ease: 'power2.out',
+                        scrollTrigger: {
+                            trigger: card,
+                            start: 'top 90%',
+                        },
+                        delay: (i % 3) * 0.1,
+                    },
+                )
+
+                // Extraer color de la tarjeta desde el dataset o usar default
+                const cardColor = card.dataset.color || '#079ACD'
+
+                // Efecto Spotlight en Hover
+                const onCardEnter = () => {
+                    // Resaltar la tarjeta actual
+                    gsap.to(card, {
+                        scale: 1.05,
+                        zIndex: 10,
+                        duration: 0.4,
+                        ease: 'power2.out',
+                        boxShadow: `0 20px 40px -10px ${cardColor}40`,
+                        borderColor: cardColor,
+                    })
+
+                    // Atenuar (dim) las demás
+                    const siblings = cards.filter((c) => c !== card)
+                    gsap.to(siblings, {
+                        opacity: 0.4,
+                        scale: 0.95,
+                        filter: 'blur(2px)',
+                        duration: 0.4,
+                        ease: 'power2.out',
+                    })
+                }
+
+                const onCardLeave = () => {
+                    // Restaurar todas las tarjetas
+                    gsap.to(cards, {
+                        scale: 1,
+                        opacity: 1,
+                        zIndex: 1,
+                        filter: 'blur(0px)',
+                        duration: 0.4,
+                        ease: 'power2.out',
+                        boxShadow: 'none',
+                        clearProps: 'borderColor',
+                    })
+                }
+
+                card.addEventListener('mouseenter', onCardEnter)
+                card.addEventListener('mouseleave', onCardLeave)
+
+                return () => {
+                    card.removeEventListener('mouseenter', onCardEnter)
+                    card.removeEventListener('mouseleave', onCardLeave)
+                }
             })
 
-            // Animación de Cards de Servicios
-            gsap.from('.servicio-card', {
-                scrollTrigger: {
-                    trigger: '.servicios-section',
-                    start: 'top 80%',
-                },
-                y: 40,
-                opacity: 0,
-                duration: 0.8,
-                stagger: 0.15,
-                ease: 'power3.out',
-            })
-
-            // Animación del Banner CTA
+            // Animación del Banner CTA final
             gsap.from('.cta-banner > *', {
                 scrollTrigger: {
                     trigger: '.cta-section',
@@ -156,6 +242,9 @@ export default function ServiciosClient() {
                 ease: 'power3.out',
             })
 
+            return () => {
+                window.removeEventListener('mousemove', onMouseMove)
+            }
         }, mainRef)
 
         return () => ctx.revert()
@@ -164,79 +253,89 @@ export default function ServiciosClient() {
     return (
         <main ref={mainRef} className="relative bg-transparent min-h-screen">
             {/* Hero */}
-            <section className="relative pt-14 pb-20 px-6 lg:px-16 flex flex-col items-center justify-center text-center">
+            <section
+                ref={heroRef}
+                className="relative pt-14 pb-20 px-6 lg:px-16 flex flex-col items-center justify-center text-center"
+            >
                 <div
-                    className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70vw] h-[50vw] max-w-[900px] rounded-full opacity-[0.07] blur-[120px]"
+                    ref={glowRef}
+                    className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70vw] h-[50vw] max-w-[900px] rounded-full opacity-[0.07] blur-[120px] will-change-transform"
                     style={{
                         background:
                             'radial-gradient(ellipse, #079ACD 0%, #0ACE3C 60%, transparent 100%)',
                     }}
                 />
 
-                <p className="hero-label uppercase font-extrabold font-nunito text-base md:text-xl tracking-[0.5em] bg-gradient-to-r from-[#0ACE9E] to-[#079ACD] bg-clip-text text-transparent mb-4">
-                    Nuestros Servicios
-                </p>
+                <div ref={contentRef} className="relative z-10 flex flex-col items-center">
+                    <p className="uppercase font-extrabold font-nunito text-base md:text-xl tracking-[0.5em] bg-gradient-to-r from-[#0ACE9E] to-[#079ACD] bg-clip-text text-transparent mb-4">
+                        Nuestros Servicios
+                    </p>
 
-                <h1 className="hero-title font-nunito font-black text-4xl md:text-5xl lg:text-6xl leading-[1.1] text-[#0D1B3E] dark:text-zinc-100 tracking-tight mb-6 max-w-4xl">
-                    Todo lo que tu empresa necesita para{' '}
-                    <span
-                        className="bg-clip-text text-transparent"
+                    <h1 className="font-nunito font-black text-4xl md:text-5xl lg:text-6xl leading-[1.1] text-[#0D1B3E] dark:text-zinc-100 tracking-tight mb-6 max-w-4xl">
+                        Todo lo que tu empresa necesita para{' '}
+                        <span
+                            className="bg-clip-text text-transparent"
+                            style={{
+                                backgroundImage:
+                                    'linear-gradient(135deg, #0ACE3C 10%, #079ACD 100%)',
+                            }}
+                        >
+                            operar al máximo.
+                        </span>
+                    </h1>
+
+                    <div
+                        className="h-1 w-20 rounded-full mb-6 origin-left"
+                        style={{ background: 'linear-gradient(to right, #0ACE3C, #079ACD)' }}
+                    />
+
+                    <p className="text-lg md:text-xl text-slate-600 dark:text-zinc-400 max-w-2xl leading-relaxed mb-10">
+                        Desde cloud hasta equipos bajo demanda, cubrimos cada etapa de tu
+                        transformación digital con expertos listos para actuar.
+                    </p>
+
+                    <a
+                        href="#servicios"
+                        onClick={(e) => {
+                            e.preventDefault()
+                            gsap.to(window, {
+                                duration: 1.2,
+                                scrollTo: { y: '#servicios', offsetY: 50 },
+                                ease: 'power3.inOut',
+                            })
+                        }}
+                        className="inline-flex items-center gap-3 px-8 py-4 rounded-xl font-bold text-white text-sm transition-transform duration-200 hover:scale-[1.03]"
                         style={{
-                            backgroundImage: 'linear-gradient(135deg, #0ACE3C 10%, #079ACD 100%)',
+                            background: 'linear-gradient(135deg, #0ACE3C 0%, #079ACD 100%)',
+                            boxShadow: '0 12px 35px -8px rgba(10,206,60,0.45)',
                         }}
                     >
-                        operar al máximo.
-                    </span>
-                </h1>
-
-                <div
-                    className="hero-divider h-1 w-20 rounded-full mb-6 origin-left"
-                    style={{ background: 'linear-gradient(to right, #0ACE3C, #079ACD)' }}
-                />
-
-                <p className="hero-desc text-lg md:text-xl text-slate-600 dark:text-zinc-400 max-w-2xl leading-relaxed mb-10">
-                    Desde cloud hasta equipos bajo demanda, cubrimos cada etapa de tu transformación
-                    digital con expertos listos para actuar.
-                </p>
-
-                <a
-                    href="#servicios"
-                    onClick={(e) => {
-                        e.preventDefault()
-                        gsap.to(window, {
-                            duration: 1.2,
-                            scrollTo: { y: '#servicios', offsetY: 50 },
-                            ease: 'power3.inOut'
-                        })
-                    }}
-                    className="hero-btn inline-flex items-center gap-3 px-8 py-4 rounded-xl font-bold text-white text-sm transition-transform duration-200 hover:scale-[1.03]"
-                    style={{
-                        background: 'linear-gradient(135deg, #0ACE3C 0%, #079ACD 100%)',
-                        boxShadow: '0 12px 35px -8px rgba(10,206,60,0.45)',
-                    }}
-                >
-                    Explorar servicios
-                    <svg
-                        className="w-4 h-4"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        strokeWidth={2.5}
-                    >
-                        <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            d="M19.5 8.25l-7.5 7.5-7.5-7.5"
-                        />
-                    </svg>
-                </a>
+                        Explorar servicios
+                        <svg
+                            className="w-4 h-4"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            strokeWidth={2.5}
+                        >
+                            <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                d="M19.5 8.25l-7.5 7.5-7.5-7.5"
+                            />
+                        </svg>
+                    </a>
+                </div>
             </section>
 
             {/* Stats */}
-            <section className="stats-section relative px-6 lg:px-16 pb-16">
-                <div className="max-w-5xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-6">
+            <section className="relative px-6 lg:px-16 pb-16">
+                <div
+                    ref={statsRef}
+                    className="max-w-5xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-6"
+                >
                     {STATS.map((stat) => (
-                        <div key={stat.label} className="stat-item flex flex-col items-center text-center">
+                        <div key={stat.label} className="flex flex-col items-center text-center">
                             <span
                                 className="font-nunito font-black text-4xl sm:text-5xl bg-clip-text text-transparent mb-1"
                                 style={{
@@ -255,12 +354,16 @@ export default function ServiciosClient() {
             </section>
 
             {/* Cards de servicios */}
-            <section id="servicios" className="servicios-section relative px-6 lg:px-16 pb-24">
+            <section id="servicios" className="relative px-6 lg:px-16 pb-24">
                 <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {SERVICIOS.map((s) => (
+                    {SERVICIOS.map((s, i) => (
                         <div
                             key={s.titulo}
-                            className="servicio-card relative group flex flex-col rounded-3xl p-8 bg-[#F5F4F0] border border-zinc-200 dark:border-0 shadow-lg dark:shadow-none overflow-hidden transition-transform duration-300 hover:-translate-y-2"
+                            ref={(el) => {
+                                if (el) cardsRef.current[i] = el
+                            }}
+                            data-color={s.color}
+                            className="relative group flex flex-col rounded-3xl p-8 bg-[#F5F4F0] border border-zinc-200 dark:border-0 shadow-lg dark:shadow-none overflow-hidden transition-transform duration-300 hover:-translate-y-2"
                         >
                             {/* Dark overlay */}
                             <div

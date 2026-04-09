@@ -1,7 +1,13 @@
-import React from 'react'
+'use client'
+
+import React, { useEffect, useRef } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+gsap.registerPlugin(ScrollTrigger)
 
 /* ─── Data ─────────────────────────────────────────────────────────────── */
 const SOLUCIONES: Record<
@@ -709,78 +715,219 @@ const SOLUCIONES: Record<
 }
 
 /* ─── Page ─────────────────────────────────────────────────────────────── */
-export async function generateStaticParams() {
-    return Object.keys(SOLUCIONES).map((slug) => ({ slug }))
-}
+/* 
+    NOTA: Las funciones generateStaticParams y generateMetadata 
+    han sido comentadas para que este archivo pueda ser un 'use client' 
+    y soportar animaciones GSAP de forma directa en el mismo archivo.
+*/
+// export async function generateStaticParams() {
+//     return Object.keys(SOLUCIONES).map((slug) => ({ slug }))
+// }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
-    const { slug } = await params
-    const sol = SOLUCIONES[slug]
-    if (!sol) return {}
-    return {
-        title: `${sol.title} — Digyto`,
-        description: sol.desc,
-    }
-}
+// export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+//     const { slug } = await params
+//     const sol = SOLUCIONES[slug]
+//     if (!sol) return {}
+//     return {
+//         title: `${sol.title} — Digyto`,
+//         description: sol.desc,
+//     }
+// }
 
-export default async function SolucionPage({ params }: { params: Promise<{ slug: string }> }) {
-    const { slug } = await params
+export default function SolucionPage({ params }: { params: Promise<{ slug: string }> }) {
+    // Usamos React.use() para desenrollar la promesa de params en un Client Component
+    const { slug } = React.use(params) as { slug: string }
     const sol = SOLUCIONES[slug]
     if (!sol) notFound()
 
+    const heroRef = useRef<HTMLDivElement>(null)
+    const glowRef = useRef<HTMLDivElement>(null)
+    const contentRef = useRef<HTMLDivElement>(null)
+    const cardsRef = useRef<(HTMLDivElement | null)[]>([])
+    const statsRef = useRef<HTMLDivElement>(null)
+
+    useEffect(() => {
+        const ctx = gsap.context(() => {
+            // 1. Animación de entrada fluida para el Hero (Split/Stagger)
+            gsap.fromTo(
+                contentRef.current?.children ?? [],
+                { y: 50, opacity: 0 },
+                {
+                    y: 0,
+                    opacity: 1,
+                    duration: 1,
+                    stagger: 0.15,
+                    ease: 'power2.out',
+                    delay: 0.1
+                }
+            )
+
+            // 2. Movimiento orgánico del fondo (Glow) siguiendo el ratón
+            const onMouseMove = (e: MouseEvent) => {
+                if (!heroRef.current || !glowRef.current) return
+                const { left, top, width, height } = heroRef.current.getBoundingClientRect()
+                const x = (e.clientX - left) / width - 0.5
+                const y = (e.clientY - top) / height - 0.5
+                gsap.to(glowRef.current, {
+                    x: x * 150,
+                    y: y * 150,
+                    duration: 2,
+                    ease: 'power2.out',
+                })
+            }
+            window.addEventListener('mousemove', onMouseMove)
+
+            // 3. Aparición de Stats al hacer scroll
+            gsap.fromTo(
+                statsRef.current?.children ?? [],
+                { y: 50, opacity: 0 },
+                {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.8,
+                    stagger: 0.1,
+                    ease: 'power2.out',
+                    scrollTrigger: {
+                        trigger: statsRef.current,
+                        start: 'top 85%',
+                    },
+                }
+            )
+
+            // 4. Efecto Focus ("Spotlight") en Tarjetas de Capacidades
+            // Aparecen al hacer scroll
+            const cards = cardsRef.current.filter(Boolean) as HTMLDivElement[]
+            
+            cards.forEach((card, i) => {
+                gsap.fromTo(
+                    card,
+                    { opacity: 0, y: 50 },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.8,
+                        ease: 'power2.out',
+                        scrollTrigger: {
+                            trigger: card,
+                            start: 'top 90%',
+                        },
+                        delay: (i % 3) * 0.1
+                    }
+                )
+
+                // Efecto Spotlight en Hover
+                const onCardEnter = () => {
+                    // Resaltar la tarjeta actual
+                    gsap.to(card, {
+                        scale: 1.05,
+                        zIndex: 10,
+                        duration: 0.4,
+                        ease: 'power2.out',
+                        boxShadow: `0 20px 40px -10px ${sol.color}40`,
+                        borderColor: sol.color
+                    })
+                    
+                    // Atenuar (dim) las demás
+                    const siblings = cards.filter(c => c !== card)
+                    gsap.to(siblings, {
+                        opacity: 0.4,
+                        scale: 0.95,
+                        filter: 'blur(2px)',
+                        duration: 0.4,
+                        ease: 'power2.out'
+                    })
+                }
+
+                const onCardLeave = () => {
+                    // Restaurar todas las tarjetas
+                    gsap.to(cards, {
+                        scale: 1,
+                        opacity: 1,
+                        zIndex: 1,
+                        filter: 'blur(0px)',
+                        duration: 0.4,
+                        ease: 'power2.out',
+                        boxShadow: 'none',
+                        clearProps: 'borderColor'
+                    })
+                }
+
+                card.addEventListener('mouseenter', onCardEnter)
+                card.addEventListener('mouseleave', onCardLeave)
+                
+                return () => {
+                    card.removeEventListener('mouseenter', onCardEnter)
+                    card.removeEventListener('mouseleave', onCardLeave)
+                }
+            })
+
+            return () => {
+                window.removeEventListener('mousemove', onMouseMove)
+            }
+        }, heroRef)
+
+        return () => ctx.revert()
+    }, [slug])
+
     return (
-        <main className="relative bg-transparent min-h-screen">
+        <main className="relative bg-transparent min-h-screen" ref={heroRef}>
             {/* Hero */}
             <section className="relative pt-20 pb-16 px-6 lg:px-16 flex flex-col items-center justify-center text-center">
                 <div
-                    className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70vw] h-[50vw] max-w-[900px] rounded-full opacity-[0.08] blur-[130px]"
+                    ref={glowRef}
+                    className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70vw] h-[50vw] max-w-[900px] rounded-full opacity-[0.08] blur-[130px] will-change-transform"
                     style={{ background: sol.color }}
                 />
 
-                <p
-                    className="uppercase font-extrabold font-nunito text-sm tracking-[0.45em] mb-4"
-                    style={{ color: sol.color }}
-                >
-                    {sol.title}
-                </p>
-
-                <h1 className="font-nunito font-black text-4xl md:text-5xl lg:text-6xl leading-[1.1] text-[#0D1B3E] dark:text-zinc-100 tracking-tight mb-6 max-w-4xl">
-                    {sol.tagline}
-                </h1>
-
-                <div className="h-1 w-20 rounded-full mb-6" style={{ background: sol.color }} />
-
-                <p className="text-lg text-slate-600 dark:text-zinc-400 max-w-2xl leading-relaxed mb-10">
-                    {sol.desc}
-                </p>
-
-                <div className="flex flex-wrap gap-4 justify-center">
-                    <Link
-                        href="https://wa.me/5215500000000"
-                        target="_blank"
-                        className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-sm border transition-all duration-200 hover:scale-[1.03] text-[#0D1B3E] dark:text-zinc-100 border-zinc-300 dark:border-zinc-700"
+                <div ref={contentRef} className="relative z-10 flex flex-col items-center">
+                    <p
+                        className="uppercase font-extrabold font-nunito text-sm tracking-[0.45em] mb-4"
+                        style={{ color: sol.color }}
                     >
-                        Hablar con un experto
-                        <svg
-                            className="w-4 h-4"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                            strokeWidth={2.5}
+                        {sol.title}
+                    </p>
+
+                    <h1 className="font-nunito font-black text-4xl md:text-5xl lg:text-6xl leading-[1.1] text-[#0D1B3E] dark:text-zinc-100 tracking-tight mb-6 max-w-4xl">
+                        {sol.tagline}
+                    </h1>
+
+                    <div className="h-1 w-20 rounded-full mb-6" style={{ background: sol.color }} />
+
+                    <p className="text-lg text-slate-600 dark:text-zinc-400 max-w-2xl leading-relaxed mb-10">
+                        {sol.desc}
+                    </p>
+
+                    <div className="flex flex-wrap gap-4 justify-center">
+                        <Link
+                            href="https://wa.me/5215500000000"
+                            target="_blank"
+                            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-sm border transition-all duration-200 hover:scale-[1.03] text-[#0D1B3E] dark:text-zinc-100 border-zinc-300 dark:border-zinc-700"
                         >
-                            <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z"
-                            />
-                        </svg>
-                    </Link>
+                            Hablar con un experto
+                            <svg
+                                className="w-4 h-4"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                                strokeWidth={2.5}
+                            >
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z"
+                                />
+                            </svg>
+                        </Link>
+                    </div>
                 </div>
             </section>
 
             {/* Stats */}
             <section className="relative px-6 lg:px-16 pb-16">
-                <div className="max-w-5xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-6">
+                <div
+                    ref={statsRef}
+                    className="max-w-5xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-6"
+                >
                     {sol.stats.map((stat) => (
                         <div key={stat.label} className="flex flex-col items-center text-center">
                             <span
@@ -809,9 +956,12 @@ export default async function SolucionPage({ params }: { params: Promise<{ slug:
                         </h2>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {sol.features.map((f) => (
+                        {sol.features.map((f, i) => (
                             <div
                                 key={f.title}
+                                ref={(el) => {
+                                    if (el) cardsRef.current[i] = el
+                                }}
                                 className="relative group flex flex-col rounded-3xl p-7 bg-[#F5F4F0] border border-zinc-200 dark:border-0 shadow-lg dark:shadow-none overflow-hidden transition-transform duration-300 hover:-translate-y-1"
                             >
                                 {/* Dark overlay */}

@@ -38,42 +38,24 @@ export default function HomePageContent() {
                     0.1,
                 ) // Animación más sutil y suave
 
-            // Animar sección Global Presence
-            gsap.from('.global-presence-content > *', {
-                scrollTrigger: {
-                    trigger: '.global-presence-section',
-                    start: 'top 80%',
-                },
-                y: 30,
-                opacity: 0,
-                duration: 0.8,
-                stagger: 0.1,
-                ease: 'power3.out',
-            })
-
-            // Animar tarjetas de Resultados
-            gsap.from('.resultados-header > *', {
-                scrollTrigger: {
-                    trigger: '.resultados-section',
-                    start: 'top 80%',
-                },
-                y: 20,
-                opacity: 0,
-                duration: 0.8,
-                stagger: 0.1,
-                ease: 'power3.out',
-            })
-
-            gsap.from('.resultado-card', {
-                scrollTrigger: {
-                    trigger: '.resultados-section',
-                    start: 'top 70%',
-                },
-                y: 40,
-                opacity: 0,
-                duration: 0.8,
-                stagger: 0.15,
-                ease: 'power3.out',
+            // Animación general de fade/movimiento para las secciones principales (igual a "Nosotros")
+            const sections = gsap.utils.toArray('.gsap-animated-section') as HTMLElement[]
+            sections.forEach((sec) => {
+                gsap.fromTo(
+                    sec,
+                    { opacity: 0, y: 120 },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        duration: 1.5,
+                        ease: 'power3.out',
+                        scrollTrigger: {
+                            trigger: sec,
+                            start: 'top 65%',
+                            toggleActions: 'play none none reverse',
+                        },
+                    },
+                )
             })
         }, heroRef)
 
@@ -164,7 +146,7 @@ export default function HomePageContent() {
             </section>
 
             {/* Global Presence */}
-            <section className="global-presence-section relative w-full">
+            <section className="global-presence-section relative w-full gsap-animated-section">
                 <div
                     className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-225 h-150 rounded-full opacity-10 blur-3xl"
                     style={{
@@ -265,13 +247,17 @@ export default function HomePageContent() {
             </section>
 
             {/* Mercados */}
-            <MercadosSection />
+            <div className="gsap-animated-section">
+                <MercadosSection />
+            </div>
 
             {/* Ecosistema */}
-            <EcosistemasSection />
+            <div className="gsap-animated-section">
+                <EcosistemasSection />
+            </div>
 
             {/* Resultados */}
-            <section className="resultados-section relative py-16 sm:py-20 lg:py-24 px-4 sm:px-6 md:px-10">
+            <section className="resultados-section relative py-16 sm:py-20 lg:py-24 px-4 sm:px-6 md:px-10 gsap-animated-section">
                 <div
                     className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-200 h-80 rounded-full opacity-10 blur-3xl"
                     style={{
