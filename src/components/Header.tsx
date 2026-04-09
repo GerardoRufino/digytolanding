@@ -6,7 +6,7 @@ import gsap from 'gsap'
 import { useTheme } from 'next-themes'
 import Image from 'next/image'
 import Link from 'next/link'
-import ReactCountryFlag from 'react-country-flag'
+
 import { translations, type LanguageCode } from '@/lib/translations'
 import {
     Moon,
@@ -408,14 +408,22 @@ export function Header() {
     const brandGradient = 'bg-gradient-to-br from-[#0ACE3C] to-[#079ACD]'
 
     // Componente reutilizable para la bandera
-    const FlagIcon = ({ code }: { code: 'MX' | 'US' }) => (
-        <ReactCountryFlag
-            countryCode={code}
-            svg
-            className="!w-[1.75em] !h-[1.3em] md:!w-[2em] md:!h-[1.5em] object-cover rounded-sm"
-            title={code}
-        />
-    )
+    const FlagIcon = ({ code }: { code: 'MX' | 'US' }) => {
+        const flagUrl = `https://cdn.jsdelivr.net/gh/lipis/flag-icons/flags/4x3/${code.toLowerCase()}.svg`
+        const title = code === 'MX' ? 'México' : 'United States'
+        const alt = code === 'MX' ? 'Bandera de México' : 'United States Flag'
+
+        return (
+            <img
+                src={flagUrl}
+                width={24}
+                height={18}
+                title={title}
+                alt={alt}
+                className="w-[1.75em] h-[1.3em] md:w-[2em] md:h-[1.5em] object-cover rounded-sm"
+            />
+        )
+    }
 
     return (
         <>

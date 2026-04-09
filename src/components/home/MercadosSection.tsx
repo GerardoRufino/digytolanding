@@ -270,9 +270,10 @@ export default function MercadosSection() {
                             <Image
                                 src={m.img}
                                 alt={m.titulo}
-                                fill
-                                sizes="(max-width: 768px) 100vw, 50vw"
-                                className="object-cover"
+                                title={m.titulo}
+                                width={800}
+                                height={600}
+                                className="w-full h-full object-cover"
                             />
                             <div
                                 className="absolute inset-0 pointer-events-none"
@@ -471,9 +472,10 @@ export default function MercadosSection() {
                                     <Image
                                         src={item.img}
                                         alt={item.titulo}
-                                        fill
-                                        sizes="208px"
-                                        className="object-cover"
+                                        title={item.titulo}
+                                        width={400}
+                                        height={500}
+                                        className="w-full h-full object-cover"
                                     />
                                 </div>
                             </div>

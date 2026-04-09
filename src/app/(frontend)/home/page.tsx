@@ -142,6 +142,9 @@ export default function HomePageContent() {
                         />
                         <img
                             src="/img/home/hero.svg"
+                            width={1000}
+                            height={1000}
+                            title="Digyto Hero"
                             alt="Digyto Hero"
                             className="hero-image block relative z-10 w-[95%] sm:w-[85%] lg:w-[100%] xl:w-[95%] 2xl:max-w-[850px] h-auto object-contain object-bottom lg:translate-x-6 origin-bottom right-0 mx-auto lg:mx-0"
                         />

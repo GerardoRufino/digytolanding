@@ -128,9 +128,10 @@ export default function EcosistemasSection() {
                                                     <Image
                                                         src={p.logoText}
                                                         alt={p.titulo}
-                                                        fill
-                                                        sizes="32px"
-                                                        className="object-contain"
+                                                        title={p.titulo}
+                                                        width={32}
+                                                        height={32}
+                                                        className="w-full h-full object-contain"
                                                     />
                                                 </div>
                                                 <span className="font-nunito font-black text-2xl text-zinc-800 dark:text-[#FDFCFC]">
@@ -143,9 +144,10 @@ export default function EcosistemasSection() {
                                                     <Image
                                                         src={p.headerIcon}
                                                         alt={p.titulo}
-                                                        fill
-                                                        sizes="32px"
-                                                        className="object-contain"
+                                                        title={p.titulo}
+                                                        width={32}
+                                                        height={32}
+                                                        className="w-full h-full object-contain"
                                                     />
                                                 </div>
                                                 <span className="font-nunito font-black text-2xl text-zinc-800 dark:text-[#FDFCFC]">
@@ -193,9 +195,10 @@ export default function EcosistemasSection() {
                                             <Image
                                                 src={p.logoIcon}
                                                 alt={p.titulo}
-                                                fill
-                                                sizes="208px"
-                                                className={`object-contain ${p.slug === 'digybot' ? 'p-0' : p.slug === 'digyconta' ? 'p-12' : 'p-10'}`}
+                                                title={p.titulo}
+                                                width={208}
+                                                height={208}
+                                                className={`w-full h-full object-contain ${p.slug === 'digybot' ? 'p-0' : p.slug === 'digyconta' ? 'p-12' : 'p-10'}`}
                                                 style={
                                                     p.slug === 'digyto-3c' || p.slug === 'crms'
                                                         ? { transform: 'translateY(16px)' }
