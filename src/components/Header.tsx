@@ -453,6 +453,7 @@ export function Header() {
                             >
                                 <Image
                                     src="/logo.png"
+                                    title="Digyto"
                                     alt="Logo"
                                     width={28}
                                     height={28}

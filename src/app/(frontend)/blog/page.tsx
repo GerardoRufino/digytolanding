@@ -5,6 +5,7 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 import type { Media } from '@/payload-types'
 import { FiltrosCategorias } from './FiltrosCategorias'
+import BlogAnimator from './BlogAnimator'
 
 export const revalidate = 60
 
@@ -76,8 +77,9 @@ export default async function BlogPage({
 
     return (
         <>
+            <BlogAnimator />
             {/* Hero */}
-            <section className="text-center px-6 pt-2 pb-16">
+            <section className="blog-hero text-center px-6 pt-2 pb-16">
                 <div className="max-w-3xl mx-auto">
                     <p className="uppercase font-extrabold font-nunito text-sm tracking-[0.45em] bg-linear-to-r from-[#0ACE9E] to-[#079ACD] bg-clip-text text-transparent mb-4">
                         Blog
@@ -119,12 +121,12 @@ export default async function BlogPage({
                         Próximamente nuevos artículos.
                     </p>
                 ) : (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div className="blog-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                         {articulos.map((a) => (
                             <Link
                                 key={a.id}
                                 href={`/blog/${a.slug}`}
-                                className="noticia-card group flex flex-col rounded-3xl border border-zinc-100 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-sm hover:shadow-xl transition-shadow duration-300 overflow-hidden"
+                                className="blog-card group flex flex-col rounded-3xl border border-zinc-100 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-sm hover:shadow-xl transition-shadow duration-300 overflow-hidden"
                             >
                                 {/* Imagen */}
                                 {a.imagen &&

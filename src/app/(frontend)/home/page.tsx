@@ -69,9 +69,9 @@ export default function HomePageContent() {
     return (
         <main ref={heroRef} className="flex flex-col w-full overflow-x-clip">
             {/* Hero */}
-            <section className="flex items-center px-4 sm:px-6 lg:px-10 pt-10 pb-0 lg:py-16 lg:min-h-[calc(100vh-10rem)]">
-                <div className="w-full h-full mx-auto flex flex-col lg:flex-row items-center gap-10 lg:gap-10 xl:gap-20">
-                    <div className="flex flex-col items-center text-center lg:items-start lg:text-left justify-center flex-1 lg:ml-10 xl:ml-20">
+            <section className="relative flex items-center px-4 sm:px-6 lg:px-10 pt-10 pb-0 lg:py-16 lg:min-h-[calc(100vh-8rem)]">
+                <div className="w-full h-full mx-auto flex flex-col lg:flex-row items-center gap-6 lg:gap-8 xl:gap-12">
+                    <div className="flex flex-col items-center text-center lg:items-start lg:text-left justify-center w-full lg:w-5/12 xl:w-[40%] shrink-0 lg:ml-8 xl:ml-12 z-20">
                         <p className="hero-label uppercase font-extrabold font-nunito text-xs sm:text-sm tracking-[0.35em] sm:tracking-[0.45em] bg-linear-to-r from-[#0ACE9E] to-[#079ACD] bg-clip-text text-transparent mb-4 sm:mb-5">
                             Transformación Digital Empresarial
                         </p>
@@ -126,24 +126,24 @@ export default function HomePageContent() {
                         </div>
                     </div>
 
-                    <div className="flex-1 flex items-end justify-center lg:justify-end w-full relative self-end -mt-4 sm:mt-0">
+                    <div className="w-full lg:w-7/12 xl:w-[60%] flex items-end justify-center lg:justify-end relative self-end -mt-4 sm:mt-0">
                         {/* Glow blanco detrás del hombre — solo visible en dark mode */}
                         <div
                             className="absolute hidden dark:block pointer-events-none"
                             style={{
-                                right: '-7%',
-                                bottom: '0%',
-                                width: '420px',
-                                height: '580px',
+                                right: '0%',
+                                bottom: '5%',
+                                width: '500px',
+                                height: '600px',
                                 background:
-                                    'radial-gradient(ellipse at 50% 70%, rgba(255,255,255,0.32) 0%, rgba(255,255,255,0.12) 45%, transparent 75%)',
-                                filter: 'blur(22px)',
+                                    'radial-gradient(ellipse at center, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.05) 50%, transparent 70%)',
+                                filter: 'blur(30px)',
                             }}
                         />
                         <img
                             src="/img/home/hero.svg"
                             alt="Digyto Hero"
-                            className="hero-image h-[45vh] sm:h-[55vh] lg:h-auto lg:max-h-[75vh] w-auto max-w-full lg:max-w-none object-contain object-bottom relative z-10 block"
+                            className="hero-image block relative z-10 w-[95%] sm:w-[85%] lg:w-[100%] xl:w-[95%] 2xl:max-w-[850px] h-auto object-contain object-bottom lg:translate-x-6 origin-bottom right-0 mx-auto lg:mx-0"
                         />
                     </div>
                 </div>

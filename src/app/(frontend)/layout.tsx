@@ -21,6 +21,9 @@ export const metadata = {
     metadataBase: new URL(process.env.NEXT_PUBLIC_SERVER_URL || 'https://digyto.com'),
     description: 'Digyto — Soluciones digitales para transformar tu negocio.',
     title: 'Digyto',
+    alternates: {
+        canonical: 'https://digyto.mx',
+    },
 }
 
 export default async function RootLayout(props: { children: React.ReactNode }) {
