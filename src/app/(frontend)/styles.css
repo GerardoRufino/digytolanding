@@ -1,8 +1,37 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 @variant dark (&:is(.dark *));
 
 @theme {
   --font-jakarta: var(--font-jakarta), sans-serif;
   --font-nunito: var(--font-nunito), sans-serif;
+}
+
+/* Tablas generadas por el editor Lexical */
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+}
+
+.prose table th,
+.prose table td {
+  border: 1px solid var(--tw-prose-td-borders, #e2e8f0);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.prose table th {
+  background-color: #f8fafc;
+  font-weight: 600;
+}
+
+.dark .prose table th {
+  background-color: #1e293b;
+}
+
+.dark .prose table th,
+.dark .prose table td {
+  border-color: #334155;
 }

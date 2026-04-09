@@ -29,7 +29,11 @@ export default function HomePageContent() {
                     { y: 30, opacity: 0, duration: 0.8, stagger: 0.15 },
                     '-=0.4',
                 )
-                .from('.hero-divider', { scaleX: 0, origin: 'left', duration: 0.8 }, '-=0.4')
+                .from(
+                    '.hero-divider',
+                    { scaleX: 0, transformOrigin: 'left', duration: 0.8 },
+                    '-=0.4',
+                )
                 .from('.hero-desc', { y: 20, opacity: 0, duration: 0.8 }, '-=0.4')
                 .from('.hero-btn', { y: 20, opacity: 0, duration: 0.8, stagger: 0.1 }, '-=0.4')
                 .from(

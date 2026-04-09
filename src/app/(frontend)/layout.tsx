@@ -18,6 +18,7 @@ const nunito = Nunito({
 })
 
 export const metadata = {
+    metadataBase: new URL(process.env.NEXT_PUBLIC_SERVER_URL || 'https://digyto.com'),
     description: 'Digyto — Soluciones digitales para transformar tu negocio.',
     title: 'Digyto',
 }
@@ -32,7 +33,10 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
             className={`${jakarta.variable} ${nunito.variable}`}
         >
             <link rel="icon" href="logos/favicon.ico" />
-            <body className="font-jakarta bg-white text-zinc-900 antialiased min-h-screen dark:bg-[#0F172D] dark:text-zinc-100 transition-colors duration-300">
+            <body
+                suppressHydrationWarning
+                className="font-jakarta bg-white text-zinc-900 antialiased min-h-screen dark:bg-[#0F172D] dark:text-zinc-100 transition-colors duration-300"
+            >
                 <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
                     <Header />
                     <main className="mt-20 lg:mt-40">{children}</main>

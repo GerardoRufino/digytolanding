@@ -1,0 +1,134 @@
+.tiptap-wrapper {
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--theme-elevation-0);
+}
+
+/* ── Toolbar ── */
+.tiptap-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--theme-elevation-150);
+  background: var(--theme-elevation-50);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.tiptap-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 6px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--theme-text);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.15s;
+}
+
+.tiptap-toolbar button:hover {
+  background: var(--theme-elevation-100);
+}
+
+.tiptap-toolbar button.active {
+  background: var(--theme-elevation-200);
+  color: var(--theme-success-500, #0ACE9E);
+}
+
+.tiptap-select {
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 4px;
+  background: var(--theme-elevation-0);
+  color: var(--theme-text);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.tiptap-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--theme-elevation-150);
+  margin: 0 4px;
+  flex-shrink: 0;
+}
+
+.tiptap-colors {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.tiptap-color-dot {
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  border-radius: 50% !important;
+  padding: 0 !important;
+  border: 2px solid transparent !important;
+}
+
+.tiptap-color-dot.active {
+  border-color: var(--theme-text) !important;
+  background-color: unset;
+}
+
+/* ── Área de edición ── */
+.tiptap-editor-content {
+  min-height: 400px;
+  padding: 24px 32px;
+  outline: none;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--theme-text);
+  font-family: var(--font-jakarta, sans-serif);
+}
+
+/* ── Tipografía del contenido ── */
+.tiptap-editor-content h1 { font-size: 2rem; font-weight: 900; margin: 1.4em 0 0.4em; }
+.tiptap-editor-content h2 { font-size: 1.5rem; font-weight: 800; margin: 1.2em 0 0.4em; }
+.tiptap-editor-content h3 { font-size: 1.25rem; font-weight: 700; margin: 1em 0 0.3em; }
+.tiptap-editor-content h4 { font-size: 1.1rem; font-weight: 700; margin: 1em 0 0.3em; }
+.tiptap-editor-content p { margin: 0.6em 0; }
+.tiptap-editor-content ul { list-style: disc; padding-left: 1.5em; margin: 0.6em 0; }
+.tiptap-editor-content ol { list-style: decimal; padding-left: 1.5em; margin: 0.6em 0; }
+.tiptap-editor-content li { margin: 0.2em 0; }
+.tiptap-editor-content blockquote {
+  border-left: 4px solid var(--theme-elevation-300);
+  padding-left: 1em;
+  margin: 1em 0;
+  color: var(--theme-elevation-500);
+  font-style: italic;
+}
+.tiptap-editor-content code {
+  background: var(--theme-elevation-100);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+  font-family: monospace;
+  font-size: 0.9em;
+}
+.tiptap-editor-content a { color: #079ACD; text-decoration: underline; }
+.tiptap-editor-content img { max-width: 100%; border-radius: 6px; margin: 1em 0; }
+
+/* Placeholder */
+.tiptap-editor-content p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--theme-elevation-400);
+  pointer-events: none;
+  height: 0;
+}
+
+/* Selección */
+.tiptap-editor-content ::selection { background: rgba(7, 154, 205, 0.2); }
